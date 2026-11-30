@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b65goplmy6of5"]
+
+[ext_resource type="Script" uid="uid://dom5nhqxfrb77" path="res://code/AutochessEngine.cs" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dcwedl4ftcu8" path="res://code/resources/BoardStateResource.cs" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="3_jyhfs"]
+
+[sub_resource type="Resource" id="Resource_tbgi4"]
+script = ExtResource("3_jyhfs")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
+
+[sub_resource type="Resource" id="Resource_tefeu"]
+script = ExtResource("3_jyhfs")
+Team = 2
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
+
+[sub_resource type="Resource" id="Resource_0wfyh"]
+script = ExtResource("2_sugp2")
+unitPositioning = Dictionary[Vector2i, ExtResource("3_jyhfs")]({
+Vector2i(0, 0): SubResource("Resource_tbgi4"),
+Vector2i(5, 5): SubResource("Resource_tefeu")
+})
+metadata/_custom_type_script = "uid://dcwedl4ftcu8"
+
+[node name="Node2D" type="Node2D" unique_id=1368167046]
+
+[node name="Node" type="Node" parent="." unique_id=183078944]
+script = ExtResource("1_o5qli")
+boardState = SubResource("Resource_0wfyh")

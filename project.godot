@@ -11,7 +11,8 @@ config_version=5
 [application]
 
 config/name="theme based autochess"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="uid://b65goplmy6of5"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]

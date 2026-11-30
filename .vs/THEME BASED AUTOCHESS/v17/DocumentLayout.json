@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\BEN\\Documents\\theme-based-autochess\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C920657C-388C-45E5-AF01-ABD60A9C7214}|theme based autochess.csproj|c:\\users\\ben\\documents\\theme-based-autochess\\code\\autochessengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C920657C-388C-45E5-AF01-ABD60A9C7214}|theme based autochess.csproj|solutionrelative:code\\autochessengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AutochessEngine.cs",
+              "DocumentMoniker": "C:\\Users\\BEN\\Documents\\theme-based-autochess\\code\\AutochessEngine.cs",
+              "RelativeDocumentMoniker": "code\\AutochessEngine.cs",
+              "ToolTip": "C:\\Users\\BEN\\Documents\\theme-based-autochess\\code\\AutochessEngine.cs",
+              "RelativeToolTip": "code\\AutochessEngine.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-30T18:40:49.187Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
