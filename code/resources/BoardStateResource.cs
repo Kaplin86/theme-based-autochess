@@ -3,6 +3,7 @@ using System;
 using System.Numerics;
 using Godot.Collections;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 
 [GlobalClass]
 public partial class BoardStateResource : Resource
@@ -49,5 +50,31 @@ public partial class BoardStateResource : Resource
             StringBuild += "\n";
         }
         return StringBuild;
+    }
+
+    public Array<UnitResource> UnitsOfTeam(int team)
+    {
+        Array<UnitResource> arr = [];
+        foreach (UnitResource unit in unitPositioning.Values)
+        {
+            if (unit.Team == team)
+            {
+                arr.Add(unit);
+            }
+        }
+        return arr;
+    }
+
+    public Vector2I PositionOfUnit(UnitResource unit)
+    {
+        foreach (Vector2I pos in unitPositioning.Keys)
+        {
+            if (unitPositioning[pos] == unit)
+            {
+                return pos;
+            }
+        }
+        
+        return new Vector2I(999,999);
     }
 }

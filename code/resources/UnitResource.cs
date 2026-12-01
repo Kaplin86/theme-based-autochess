@@ -42,4 +42,6 @@ public partial class UnitResource : Resource
     // The range the unit attacks from
     [Export]
     public int Range = 3;
+
+    public UnitResource target;
 }
