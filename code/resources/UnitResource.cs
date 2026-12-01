@@ -23,6 +23,8 @@ public partial class UnitResource : Resource
     [Export]
     public float Walkspeed = 0.35F;
 
+    public float _walkTickAccumulation = 0.0f;
+
     // The base damage the unit deals
     [Export]
     public int PhysicalDamageStat = 25;
@@ -44,4 +46,14 @@ public partial class UnitResource : Resource
     public int Range = 3;
 
     public UnitResource target;
+
+    public void takePhysicalDamage(int amount)
+    {
+        HP -= Convert.ToInt32(Math.Round(amount / (1 + (0.05 * PhysicalDefenseStat))));
+    }
+
+    public void basicAttack(UnitResource target)
+    {
+        target.takePhysicalDamage(PhysicalDamageStat);
+    }
 }

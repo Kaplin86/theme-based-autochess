@@ -20,17 +20,41 @@ public partial class AutochessEngine : Node
 
     public override async void _Ready()
     {
+        int tickNum = 0;
         while (boardState.IsCleared() == -1)
         {  
 
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-            
-            foreach (UnitResource unit in boardState.UnitsOfTeam(1))
+            tickNum += 1;
+            GD.Print("TICK #",tickNum, "--------------------------");            
+            foreach (UnitResource unit in boardState.unitPositioning.Values)
             {
-                GD.Print("start pathfind...");
-                pathfind(unit);
-                GD.Print("end pathfind!");
+                unit._walkTickAccumulation += unit.Walkspeed;
+                if (unit._walkTickAccumulation >= 1)
+                {
+                    pathfind(unit);
+                    unit._walkTickAccumulation -= 1;
+                    GD.Print(unit, " walked!");
+                }
             }
+            foreach (UnitResource unit in boardState.unitPositioning.Values)
+            {
+                if (boardState.attackerInRangeOfDefender(unit,unit.target))
+                {
+                    unit.target.basicAttack(unit.target);
+                    GD.Print(unit, " attacked ", unit.target);
+                }
+            }
+
+            foreach (UnitResource unit in boardState.unitPositioning.Values)
+            {
+                if (unit.HP <= 0)
+                {
+                    boardState.removeUnit(unit);
+                    GD.Print("unit ", unit, " died");
+                }
+            }
+
             GD.Print(boardState.ToString());
         }
     }
@@ -109,8 +133,6 @@ public partial class AutochessEngine : Node
         Array<Vector2I> path = [];
         Vector2I processingPos = end;
 
-        GD.Print(pointToSource);
-        GD.Print(pointsChecked.Contains(end));
         while (processingPos != start)
         {
             path.Insert(0,processingPos);

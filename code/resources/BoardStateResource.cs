@@ -96,4 +96,29 @@ public partial class BoardStateResource : Resource
         }
         return false;
     }
+
+    public bool attackerInRangeOfDefender(UnitResource attacker, UnitResource defender)
+    {
+        Vector2I attackerPos = PositionOfUnit(attacker);
+        Vector2I defenderPos = PositionOfUnit(defender);
+
+        int dist = Math.Abs(attackerPos.X - defenderPos.X) + Math.Abs(attackerPos.Y - defenderPos.Y);
+        if (dist <= attacker.Range) {
+            return true;
+        }
+        return false;
+
+    }
+
+    public void removeUnit(UnitResource unit)
+    {
+        foreach (Vector2I pos in unitPositioning.Keys)
+        {
+            if (unitPositioning[pos] == unit)
+            {
+                unitPositioning.Remove(pos);
+            }
+        }
+    }
+
 }
