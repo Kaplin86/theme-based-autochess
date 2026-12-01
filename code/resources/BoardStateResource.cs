@@ -4,6 +4,7 @@ using System.Numerics;
 using Godot.Collections;
 using System.Linq;
 using System.Reflection.Metadata.Ecma335;
+using System.Collections.Generic;
 
 [GlobalClass]
 public partial class BoardStateResource : Resource
@@ -76,5 +77,23 @@ public partial class BoardStateResource : Resource
         }
         
         return new Vector2I(999,999);
+    }
+
+    public bool moveUnitToPoint(UnitResource unit, Vector2I target)
+    {
+        if (unitPositioning.GetValueOrDefault(target,null) != null)
+        {
+            return false;
+        }
+        foreach (Vector2I pos in unitPositioning.Keys)
+        {
+            if (unitPositioning[pos] == unit)
+            {
+                unitPositioning.Remove(pos);
+                unitPositioning[target] = unit;
+                return true;
+            }
+        }
+        return false;
     }
 }
