@@ -57,16 +57,26 @@ public partial class UnitResource : Resource
     [Export]
     public BaseAction ability;
 
+    [Export]
+    public Array<BaseTrigger> addedTriggers = [];
+
     public UnitResource target;
 
-    public void takePhysicalDamage(int amount)
+
+    public void takePhysicalDamage(int amount, UnitResource source)
     {
         HP -= Convert.ToInt32(Math.Round(amount / (1 + (0.05 * PhysicalDefenseStat))));
+        
+        TriggerContext context = new TriggerContext();
+        context.addData("hostUnit",this);
+        context.addData("attackingUnit",this);
+        fireTriggers<OnHitTrigger>(context);
+    
     }
 
     public void basicAttack(UnitResource target)
     {
-        target.takePhysicalDamage(PhysicalDamageStat);
+        target.takePhysicalDamage(PhysicalDamageStat,this);
     }
 
      public void useAbility(UnitResource target)
@@ -78,5 +88,17 @@ public partial class UnitResource : Resource
             ability.run(context);
         }
         
+    }
+
+    public void fireTriggers<T>(TriggerContext context) where T : BaseTrigger
+    {
+        foreach (BaseTrigger trigger in addedTriggers)
+        {
+            if (trigger is T)
+            {
+                GD.Print(this.ResourceName," fired their ", trigger.GetType().Name);
+                trigger.Fire(context);
+            }
+        }
     }
 }

@@ -43,14 +43,14 @@ public partial class AutochessEngine : Node
 				unit.Mana = Math.Min(unit.MaxMana,unit.Mana + 5);
 				if (boardState.attackerInRangeOfDefender(unit,unit.target))
 				{
-					if (unit.Mana == unit.MaxMana)
+					if (unit.Mana == unit.MaxMana && IsInstanceValid(unit.ability))
 					{
 						GD.Print(unit.ResourceName, " casted their ability on ", unit.target);
 						unit.useAbility(unit.target);
 						
 					} else
 					{
-						GD.Print(unit.ResourceName, " attacked ", unit.target);
+						GD.Print(unit.ResourceName, " attacked ", unit.target.ResourceName);
 						unit.target.basicAttack(unit.target);
 						
 					}
