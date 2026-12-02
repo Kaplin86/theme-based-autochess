@@ -30,19 +30,31 @@ public partial class AutochessEngine : Node
 			foreach (UnitResource unit in boardState.unitPositioning.Values)
 			{
 				unit._walkTickAccumulation += unit.Walkspeed;
+				unit.boardState = boardState;
 				if (unit._walkTickAccumulation >= 1)
 				{
 					pathfind(unit);
 					unit._walkTickAccumulation -= 1;
-					GD.Print(unit, " walked!");
+					GD.Print(unit.ResourceName, " walked!");
 				}
 			}
 			foreach (UnitResource unit in boardState.unitPositioning.Values)
 			{
+				unit.Mana = Math.Min(unit.MaxMana,unit.Mana + 5);
 				if (boardState.attackerInRangeOfDefender(unit,unit.target))
 				{
-					unit.target.basicAttack(unit.target);
-					GD.Print(unit, " attacked ", unit.target);
+					if (unit.Mana == unit.MaxMana)
+					{
+						GD.Print(unit.ResourceName, " casted their ability on ", unit.target);
+						unit.useAbility(unit.target);
+						
+					} else
+					{
+						GD.Print(unit.ResourceName, " attacked ", unit.target);
+						unit.target.basicAttack(unit.target);
+						
+					}
+					
 				}
 			}
 
@@ -51,7 +63,7 @@ public partial class AutochessEngine : Node
 				if (unit.HP <= 0)
 				{
 					boardState.removeUnit(unit);
-					GD.Print("unit ", unit, " died");
+					GD.Print("unit ", unit.ResourceName, " died");
 				}
 			}
 

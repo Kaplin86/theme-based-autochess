@@ -19,11 +19,20 @@ public partial class UnitResource : Resource
     [Export]
     public int MaxHP = 100;
 
+    [Export]
+    public int Mana = 0;
+
+    [Export]
+    public int MaxMana = 0;
+
     // The amount of "walk per engine tick". For example, if this is 1, the unit will move every tick. If its 0.5, then they move every other tick.
     [Export]
     public float Walkspeed = 0.35F;
 
     public float _walkTickAccumulation = 0.0f;
+
+    [Export]
+    public BoardStateResource boardState;
 
     // The base damage the unit deals
     [Export]
@@ -45,6 +54,9 @@ public partial class UnitResource : Resource
     [Export]
     public int Range = 3;
 
+    [Export]
+    public BaseAction ability;
+
     public UnitResource target;
 
     public void takePhysicalDamage(int amount)
@@ -55,5 +67,16 @@ public partial class UnitResource : Resource
     public void basicAttack(UnitResource target)
     {
         target.takePhysicalDamage(PhysicalDamageStat);
+    }
+
+     public void useAbility(UnitResource target)
+    {
+        if (IsInstanceValid(ability))
+        {
+            TriggerContext context = new TriggerContext();
+            context.data["hostUnit"] = this;
+            ability.run(context);
+        }
+        
     }
 }
