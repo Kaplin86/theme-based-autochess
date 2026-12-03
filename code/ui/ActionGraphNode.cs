@@ -7,10 +7,11 @@ public partial class ActionGraphNode : GraphNode
 {
 
     [Export]
-    Resource associatedResource;
+    public Resource associatedResource;
 
     [Export]
-    Dictionary<int,Dictionary> PortToProperty = [];
+   public Dictionary<int,Dictionary> PortToProperty = [];
+
 
     public override async void _Ready()
     {
@@ -19,21 +20,26 @@ public partial class ActionGraphNode : GraphNode
 
     public void setup(Resource res)
     {
+        Title = res.GetType().Name;
         PortToProperty = [];
         foreach (Node node in GetChildren())
         {
             node.QueueFree();
         }
-        if (res is BaseTrigger)
-        {
-            triggerSetup((BaseTrigger)res);
-        }
-    }
 
-    public void triggerSetup(BaseTrigger trigger)
-    {
         int index = -1;
-        foreach (Dictionary property in trigger.GetPropertyList())
+
+        if (res is BaseAction)
+        {
+            Control node = new Control();
+            AddChild(node);
+            SetSlotEnabledLeft(0,true);
+            SetSlotTypeLeft(0,1);
+            index += 1;
+        }
+
+        
+        foreach (Dictionary property in res.GetPropertyList())
         {
             if ( ((PropertyUsageFlags)(int)property["usage"] & PropertyUsageFlags.Editor ) != 0)
             {
@@ -46,12 +52,28 @@ public partial class ActionGraphNode : GraphNode
                     AddChild(label);
                     
                     SetSlotEnabledRight(index, true);
-
-
+                    StringName classtype = (StringName)property["class_name"];
+                    
+                    PortToProperty[index] = property;
+                    GD.Print(GetResourceId(classtype));
 
                 }
                 
             }
         }
     }
+
+    public int GetResourceId(StringName name)
+    {
+
+        if (ClassDB.IsParentClass(name,"BaseTrigger") || name == "BaseTrigger") return 0;
+
+        if (ClassDB.IsParentClass(name,"BaseAction")|| name == "BaseAction") return 1;
+
+        if (ClassDB.IsParentClass(name,"TargetingConfig")|| name == "TargetingConfig") return 2;
+
+        return -1;
+    }
+
+    
 }
