@@ -125,5 +125,16 @@ title = "Trigger"
 script = ExtResource("1_w2ayx")
 associatedResource = SubResource("Resource_t5ejn")
 
+[node name="NewOption" type="PanelContainer" parent="." unique_id=487011220]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 164.0
+offset_bottom = 127.0
+
+[node name="OptionContainer" type="VBoxContainer" parent="NewOption" unique_id=1248561895]
+unique_name_in_owner = true
+layout_mode = 2
+
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
+[connection signal="connection_to_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_to_empty"]

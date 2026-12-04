@@ -36,4 +36,25 @@ public partial class MainGraphEdit : GraphEdit
             
         }
     }
+
+    public void _on_connection_to_empty(StringName from, int fromport, Vector2 release)
+    {
+        PanelContainer panel = GetNode<PanelContainer>("%NewOption");
+        panel.Position = GetGlobalMousePosition();
+        panel.Visible = true;
+    }
+
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionJustPressed("click"))
+        {
+            Control click = GetViewport().GuiGetHoveredControl();
+            GD.Print(click);
+            PanelContainer panel = GetNode<PanelContainer>("%NewOption");
+            if (!panel.IsAncestorOf(click))
+            {
+                panel.Visible = false;
+            }
+        }
+    }
 }

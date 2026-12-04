@@ -1,6 +1,8 @@
 using Godot;
 using Godot.Collections;
 using System;
+using System.Data.SqlTypes;
+using System.Linq;
 using System.Reflection.Metadata;
 
 public partial class ActionGraphNode : GraphNode
@@ -66,13 +68,33 @@ public partial class ActionGraphNode : GraphNode
     public int GetResourceId(StringName name)
     {
 
-        if (ClassDB.IsParentClass(name,"BaseTrigger") || name == "BaseTrigger") return 0;
+        if (isClassDescendant(name,"BaseTrigger")) return 0;
 
-        if (ClassDB.IsParentClass(name,"BaseAction")|| name == "BaseAction") return 1;
+        if (isClassDescendant(name,"BaseAction")) return 1;
 
-        if (ClassDB.IsParentClass(name,"TargetingConfig")|| name == "TargetingConfig") return 2;
+        if (isClassDescendant(name,"TargetingConfig")) return 2;
 
         return -1;
+    }
+
+    public bool isClassDescendant(StringName childClass, StringName parentClass)
+    {
+        Array<Dictionary> classList = ProjectSettings.GetGlobalClassList();
+        StringName current = childClass;
+
+        while (!string.IsNullOrEmpty(current))
+        {
+            if (current == parentClass) return true;
+            if (ClassDB.ClassExists(current)) return ClassDB.IsParentClass(current,parentClass);
+
+            var entry = classList.FirstOrDefault( c => c["class"].AsStringName() == current);
+            if (entry == null) break;
+            current = entry["base"].AsStringName();
+        }
+
+
+        return false;
+
     }
 
     
