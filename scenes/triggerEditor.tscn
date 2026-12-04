@@ -15,11 +15,6 @@ script = ExtResource("2_4sji4")
 action = SubResource("Resource_jfc3c")
 metadata/_custom_type_script = "uid://doou6n0u8ffa2"
 
-[sub_resource type="Resource" id="Resource_5wllo"]
-script = ExtResource("2_4sji4")
-action = SubResource("Resource_jfc3c")
-metadata/_custom_type_script = "uid://doou6n0u8ffa2"
-
 [sub_resource type="Resource" id="Resource_t5ejn"]
 resource_name = "cool name!"
 script = ExtResource("3_4sji4")
@@ -40,6 +35,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+right_disconnects = true
 type_names = {
 0: "Trigger",
 1: "Action",
@@ -75,32 +71,6 @@ layout_mode = 2
 text = "Action"
 horizontal_alignment = 2
 
-[node name="GraphNode4" type="GraphNode" parent="GraphEdit" unique_id=1207871935]
-layout_mode = 0
-offset_left = 82.0
-offset_top = 348.0
-offset_right = 305.0
-offset_bottom = 498.0
-mouse_filter = 1
-position_offset = Vector2(82, 348)
-title = "Trigger"
-slot/0/left_enabled = false
-slot/0/left_type = 0
-slot/0/left_color = Color(1, 1, 1, 1)
-slot/0/left_icon = null
-slot/0/right_enabled = true
-slot/0/right_type = 1
-slot/0/right_color = Color(1, 1, 1, 1)
-slot/0/right_icon = null
-slot/0/draw_stylebox = true
-script = ExtResource("1_w2ayx")
-associatedResource = SubResource("Resource_5wllo")
-
-[node name="Label" type="Label" parent="GraphEdit/GraphNode4" unique_id=1729420409]
-layout_mode = 2
-text = "Action"
-horizontal_alignment = 2
-
 [node name="GraphNode2" type="GraphNode" parent="GraphEdit" unique_id=1373193060]
 layout_mode = 0
 offset_left = 585.0
@@ -113,17 +83,6 @@ title = "Trigger"
 script = ExtResource("1_w2ayx")
 associatedResource = SubResource("Resource_t5ejn")
 
-[node name="GraphNode3" type="GraphNode" parent="GraphEdit" unique_id=1888886977]
-layout_mode = 0
-offset_left = 592.0
-offset_top = 356.0
-offset_right = 815.0
-offset_bottom = 506.0
-mouse_filter = 1
-position_offset = Vector2(592, 356)
-title = "Trigger"
-script = ExtResource("1_w2ayx")
-associatedResource = SubResource("Resource_t5ejn")
-
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
+[connection signal="disconnection_request" from="GraphEdit" to="GraphEdit" method="_on_disconnection_request"]
