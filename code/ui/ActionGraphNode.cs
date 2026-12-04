@@ -18,6 +18,7 @@ public partial class ActionGraphNode : GraphNode
     public override async void _Ready()
     {
         setup(associatedResource);
+        GD.Print("the result is ", ClassDB.IsParentClass("BaseAction","DamageAction"));
     }
 
     public void setup(Resource res)
@@ -36,7 +37,8 @@ public partial class ActionGraphNode : GraphNode
             Control node = new Control();
             AddChild(node);
             SetSlotEnabledLeft(0,true);
-            SetSlotTypeLeft(0,1);
+            SetSlotTypeLeft(0,GetResourceId( ((Script)associatedResource.GetScript()).GetGlobalName()));
+            GD.Print("outward type of ",GetResourceId(associatedResource.GetType().Name), " aka ", associatedResource.GetType().Name, " but we will try ", ((Script)associatedResource.GetScript()).GetGlobalName());
             index += 1;
         }
 
