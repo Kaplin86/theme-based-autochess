@@ -15,6 +15,11 @@ script = ExtResource("2_4sji4")
 action = SubResource("Resource_jfc3c")
 metadata/_custom_type_script = "uid://doou6n0u8ffa2"
 
+[sub_resource type="Resource" id="Resource_5wllo"]
+script = ExtResource("2_4sji4")
+action = SubResource("Resource_jfc3c")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"
+
 [sub_resource type="Resource" id="Resource_t5ejn"]
 resource_name = "cool name!"
 script = ExtResource("3_4sji4")
@@ -44,15 +49,16 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0
-offset_left = 85.0
-offset_top = 91.0
-offset_right = 308.0
-offset_bottom = 241.0
+offset_left = 109.0
+offset_top = 108.0
+offset_right = 332.0
+offset_bottom = 258.0
 mouse_filter = 1
-position_offset = Vector2(85, 91)
+position_offset = Vector2(109, 108)
 title = "Trigger"
 slot/0/left_enabled = false
 slot/0/left_type = 0
@@ -67,6 +73,32 @@ script = ExtResource("1_w2ayx")
 associatedResource = SubResource("Resource_jgdop")
 
 [node name="Label" type="Label" parent="GraphEdit/GraphNode" unique_id=256167034]
+layout_mode = 2
+text = "Action"
+horizontal_alignment = 2
+
+[node name="GraphNode4" type="GraphNode" parent="GraphEdit" unique_id=1203198972]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 372.0
+offset_right = 333.0
+offset_bottom = 522.0
+mouse_filter = 1
+position_offset = Vector2(110, 372)
+title = "Trigger"
+slot/0/left_enabled = false
+slot/0/left_type = 0
+slot/0/left_color = Color(1, 1, 1, 1)
+slot/0/left_icon = null
+slot/0/right_enabled = true
+slot/0/right_type = 1
+slot/0/right_color = Color(1, 1, 1, 1)
+slot/0/right_icon = null
+slot/0/draw_stylebox = true
+script = ExtResource("1_w2ayx")
+associatedResource = SubResource("Resource_5wllo")
+
+[node name="Label" type="Label" parent="GraphEdit/GraphNode4" unique_id=54819445]
 layout_mode = 2
 text = "Action"
 horizontal_alignment = 2

@@ -1,8 +1,61 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks.Dataflow;
 using Godot;
 using Godot.Collections;
+using Array = Godot.Collections.Array;
 
+[GlobalClass]
+[Tool]
 public partial class MainGraphEdit : GraphEdit
 {
+
+    [ExportToolButton("Update file paths")]
+    public Callable FileButton => Callable.From(updateFilepaths);
+
+    [Export]
+    public Array<string> filepaths = [];
+
+    public Godot.Collections.Dictionary<int,Array<CSharpScript> > typingToActionResourceList = [];
+
+    public override async void _Ready()
+    {
+        foreach(var thing in filepaths)
+        {
+            CSharpScript file = (CSharpScript)ResourceLoader.Load(thing);
+            int key = GetResourceId(file.GetGlobalName());
+            if (!typingToActionResourceList.ContainsKey(key))
+            {
+                typingToActionResourceList[key] = [];
+            }
+            typingToActionResourceList[key].Add(file);
+
+        }
+    }
+
+    public void updateFilepaths()
+    {
+        Array<string> subfolders = [
+            "code/resources/effectsystem/actions",
+            "code/resources/effectsystem/targetingTypes",
+            "code/resources/effectsystem/triggers"
+        ];
+
+        filepaths = [];
+
+        foreach (string folder in subfolders)
+        {
+            DirAccess access = DirAccess.Open("res://"+folder);
+            foreach (string file in access.GetFiles())
+            {
+                if (file.EndsWith(".cs"))
+                {
+                    filepaths.Add("res://" + folder +"/"+ file);
+                }
+            }
+        }
+    }
+
     public void _on_connection_request(StringName from, int fromport, StringName to, int toport)
     {
         foreach (Dictionary connection in GetConnectionListFromNode(from))
@@ -70,4 +123,38 @@ public partial class MainGraphEdit : GraphEdit
             }
         }
     }
+
+    public int GetResourceId(StringName name)
+    {
+
+        if (isClassDescendant(name,"BaseTrigger")) return 0;
+
+        if (isClassDescendant(name,"BaseAction")) return 1;
+
+        if (isClassDescendant(name,"TargetingConfig")) return 2;
+
+        return -1;
+    }
+
+    public bool isClassDescendant(StringName childClass, StringName parentClass)
+    {
+        Array<Dictionary> classList = ProjectSettings.GetGlobalClassList();
+        StringName current = childClass;
+
+        while (!string.IsNullOrEmpty(current))
+        {
+            if (current == parentClass) return true;
+            if (ClassDB.ClassExists(current)) return ClassDB.IsParentClass(current,parentClass);
+
+            var entry = classList.FirstOrDefault( c => c["class"].AsStringName() == current);
+            if (entry == null) break;
+            current = entry["base"].AsStringName();
+        }
+
+
+        return false;
+
+    }
+
+    
 }

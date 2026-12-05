@@ -5,6 +5,7 @@ using System.Data.SqlTypes;
 using System.Linq;
 using System.Reflection.Metadata;
 
+[GlobalClass]
 public partial class ActionGraphNode : GraphNode
 {
 
