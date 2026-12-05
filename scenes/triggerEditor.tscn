@@ -33,7 +33,7 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
-filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs"])
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0
@@ -84,4 +84,5 @@ root = NodePath("../GraphEdit/GraphNode")
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
 [connection signal="connection_to_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_to_empty"]
+[connection signal="disconnection_request" from="GraphEdit" to="GraphEdit" method="_on_disconnection_request"]
 [connection signal="pressed" from="Export" to="Export" method="_on_pressed"]

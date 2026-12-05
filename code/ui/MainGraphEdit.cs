@@ -22,9 +22,11 @@ public partial class MainGraphEdit : GraphEdit
 
     public override async void _Ready()
     {
+        GD.Print("filepaths", filepaths);
         foreach(var thing in filepaths)
         {
             CSharpScript file = (CSharpScript)ResourceLoader.Load(thing);
+            GD.Print("file is ", file);
             int key = GetResourceId(file.GetGlobalName());
             if (!typingToActionResourceList.ContainsKey(key))
             {
@@ -33,7 +35,7 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
-        GD.Print(typingToActionResourceList[3]);
+        GD.Print(typingToActionResourceList);
     }
 
     public void updateFilepaths()
@@ -41,7 +43,8 @@ public partial class MainGraphEdit : GraphEdit
         Array<string> subfolders = [
             "code/resources/effectsystem/actions",
             "code/resources/effectsystem/targetingTypes",
-            "code/resources/effectsystem/triggers"
+            "code/resources/effectsystem/triggers",
+            "code/resources/effectsystem/values"
         ];
 
         filepaths = [];
@@ -72,11 +75,11 @@ public partial class MainGraphEdit : GraphEdit
 
 
         ConnectNode(from,fromport,to,toport);
-        ActionGraphNode fromNode = (ActionGraphNode)FindChild(from);
-        ActionGraphNode toNode = (ActionGraphNode)FindChild(to);
+        ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
+        ActionGraphNode toNode = (ActionGraphNode)GetNode(new NodePath(to));
 
         StringName valueName = (StringName)fromNode.PortToProperty[fromport]["name"];
-        GD.Print("before", fromNode.associatedResource.Get(valueName));
+        GD.Print("before", fromNode.associatedResource.Get(valueName), " on ", valueName);
         fromNode.associatedResource.Set(valueName,toNode.associatedResource);
         GD.Print("after", fromNode.associatedResource.Get(valueName));
     }
@@ -88,7 +91,7 @@ public partial class MainGraphEdit : GraphEdit
             if ((StringName)connection["to_node"] == from && (int)connection["to_port"] == fromport)
             {
                 DisconnectNode((StringName)connection["from_node"], (int)connection["from_port"], (StringName)connection["to_node"], (int)connection["to_port"]);
-                ActionGraphNode fromNode = (ActionGraphNode)FindChild((string)connection["from_node"]);
+                ActionGraphNode fromNode = (ActionGraphNode)GetNode( new NodePath( (string)connection["from_node"] ));
                 StringName valueName = (StringName)fromNode.PortToProperty[(int)connection["to_port"]]["name"];
                 fromNode.associatedResource.Set(valueName,-1);
             }
@@ -99,11 +102,9 @@ public partial class MainGraphEdit : GraphEdit
     public void _on_disconnection_request(StringName from, int fromport, StringName to, int toport)
     {
         DisconnectNode(from,fromport,to,toport);
-        ActionGraphNode fromNode = (ActionGraphNode)FindChild(from);
+        ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
         StringName valueName = (StringName)fromNode.PortToProperty[fromport]["name"];
-        GD.Print("before, ", valueName, "was ", fromNode.associatedResource.Get(valueName));
         fromNode.associatedResource.Set(valueName,-1);
-        GD.Print(fromNode.associatedResource," the value of ", valueName, " is now ",fromNode.associatedResource.Get(valueName));
     }
 
     public void _on_connection_to_empty(StringName from, int fromport, Vector2 release)
@@ -139,7 +140,7 @@ public partial class MainGraphEdit : GraphEdit
                 newnode.setup();
                 panel.Visible = false;
 
-                ConnectNode(from,fromport,newnode.Name,0);
+                _on_connection_request(from,fromport,newnode.Name,0);
 
                 node.associatedResource.Set((StringName)node.PortToProperty[fromport]["name"], resource);
 
@@ -168,6 +169,8 @@ public partial class MainGraphEdit : GraphEdit
         if (isClassDescendant(name,"BaseTrigger")) return 0;
 
         if (isClassDescendant(name,"BaseAction")) return 1;
+
+        if (isClassDescendant(name,"BaseValueChunk")) return 2;
 
         if (isClassDescendant(name,"TargetingConfig")) return 3;
 

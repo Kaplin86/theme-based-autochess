@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Data.SqlTypes;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection.Metadata;
 
@@ -33,12 +34,13 @@ public partial class ActionGraphNode : GraphNode
 
         int index = -1;
 
-        if (associatedResource is BaseAction)
+        if (associatedResource is BaseAction || associatedResource is TargetingConfig || associatedResource is BaseValueChunk)
         {
             SetSlotEnabledLeft(0,true);
             SetSlotTypeLeft(0,GetResourceId( ((Script)associatedResource.GetScript()).GetGlobalName()));
             
         }
+       
 
         
         foreach (Dictionary property in associatedResource.GetPropertyList())
@@ -58,11 +60,15 @@ public partial class ActionGraphNode : GraphNode
                     
                     PortToProperty[index] = property;
                     SetSlotTypeRight(index,GetResourceId(classtype));
-                    GD.Print("im output slot", index, " and my value is ", GetResourceId(classtype));
+                    //GD.Print("im output slot", index, " and my value is ", GetResourceId(classtype));
 
                 }
                 
             }
+        }
+        if (index == -1)
+        {
+            AddChild(new Control() );
         }
     }
 
@@ -72,6 +78,8 @@ public partial class ActionGraphNode : GraphNode
         if (isClassDescendant(name,"BaseTrigger")) return 0;
 
         if (isClassDescendant(name,"BaseAction")) return 1;
+
+        if (isClassDescendant(name,"BaseValueChunk")) return 2;
 
         if (isClassDescendant(name,"TargetingConfig")) return 3;
 

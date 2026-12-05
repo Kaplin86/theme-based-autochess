@@ -13,7 +13,7 @@ public partial class DamageAction : BaseAction
     BaseAction action2;
 
     [Export]
-    int damage = 5;
+    BaseValueChunk damage;
     
     public override void run(TriggerContext triggerData)
     {
@@ -26,8 +26,8 @@ public partial class DamageAction : BaseAction
         Array<UnitResource> targets = target.getTargets(triggerData);
         foreach (UnitResource target in targets)
         {
-            GD.Print("KYA BOOOMM!!! ", damage, " DAMAGE!!");
-            target.takePhysicalDamage(damage, hostUnit);
+            GD.Print("KYA BOOOMM!!! ", (int)damage.calculate(triggerData), " DAMAGE!!");
+            target.takePhysicalDamage((int)damage.calculate(triggerData), hostUnit);
             
         }
     }
