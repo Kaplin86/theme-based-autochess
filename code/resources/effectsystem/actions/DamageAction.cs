@@ -10,6 +10,9 @@ public partial class DamageAction : BaseAction
     TargetingConfig target;
 
     [Export]
+    BaseAction action2;
+
+    [Export]
     int damage = 5;
     
     public override void run(TriggerContext triggerData)

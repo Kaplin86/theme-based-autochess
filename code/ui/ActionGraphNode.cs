@@ -18,13 +18,13 @@ public partial class ActionGraphNode : GraphNode
 
     public override async void _Ready()
     {
-        setup(associatedResource);
+        setup();
         GD.Print("the result is ", ClassDB.IsParentClass("BaseAction","DamageAction"));
     }
 
-    public void setup(Resource res)
+    public void setup()
     {
-        Title = res.GetType().Name;
+        Title = associatedResource.GetType().Name;
         PortToProperty = [];
         foreach (Node node in GetChildren())
         {
@@ -33,18 +33,15 @@ public partial class ActionGraphNode : GraphNode
 
         int index = -1;
 
-        if (res is BaseAction)
+        if (associatedResource is BaseAction)
         {
-            Control node = new Control();
-            AddChild(node);
             SetSlotEnabledLeft(0,true);
             SetSlotTypeLeft(0,GetResourceId( ((Script)associatedResource.GetScript()).GetGlobalName()));
-            GD.Print("outward type of ",GetResourceId(associatedResource.GetType().Name), " aka ", associatedResource.GetType().Name, " but we will try ", ((Script)associatedResource.GetScript()).GetGlobalName());
-            index += 1;
+            
         }
 
         
-        foreach (Dictionary property in res.GetPropertyList())
+        foreach (Dictionary property in associatedResource.GetPropertyList())
         {
             if ( ((PropertyUsageFlags)(int)property["usage"] & PropertyUsageFlags.Editor ) != 0)
             {
@@ -60,7 +57,8 @@ public partial class ActionGraphNode : GraphNode
                     StringName classtype = (StringName)property["class_name"];
                     
                     PortToProperty[index] = property;
-                    GD.Print(GetResourceId(classtype));
+                    SetSlotTypeRight(index,GetResourceId(classtype));
+                    GD.Print("im output slot", index, " and my value is ", GetResourceId(classtype));
 
                 }
                 
@@ -75,7 +73,7 @@ public partial class ActionGraphNode : GraphNode
 
         if (isClassDescendant(name,"BaseAction")) return 1;
 
-        if (isClassDescendant(name,"TargetingConfig")) return 2;
+        if (isClassDescendant(name,"TargetingConfig")) return 3;
 
         return -1;
     }

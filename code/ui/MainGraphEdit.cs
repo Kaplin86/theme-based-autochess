@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using System.Resources;
 using System.Threading.Tasks.Dataflow;
 using Godot;
 using Godot.Collections;
@@ -31,6 +33,7 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
+        GD.Print(typingToActionResourceList[3]);
     }
 
     public void updateFilepaths()
@@ -108,6 +111,42 @@ public partial class MainGraphEdit : GraphEdit
         PanelContainer panel = GetNode<PanelContainer>("%NewOption");
         panel.Position = GetGlobalMousePosition();
         panel.Visible = true;
+
+        ActionGraphNode node = GetNodeOrNull<ActionGraphNode>(new NodePath(from));
+        if (node == null )
+        {
+            GD.Print("NODE IS NULL!!");
+            return;
+        }
+        int type = node.GetSlotTypeRight(fromport);
+
+        foreach (Node child in GetNode<VBoxContainer>("%OptionContainer").GetChildren()) child.QueueFree();
+
+        foreach (CSharpScript file in typingToActionResourceList[type])
+        {
+            Button button = new Button();
+            button.Text = file.GetGlobalName();
+            
+            GetNode<VBoxContainer>("%OptionContainer").AddChild(button);
+
+            button.Pressed += async () => {
+                
+                Resource resource = (Resource)file.New();
+                ActionGraphNode newnode = new ActionGraphNode();
+                newnode.associatedResource = resource;
+                AddChild(newnode);
+                newnode.PositionOffset = (GetLocalMousePosition() + ScrollOffset) / Zoom;
+                newnode.setup();
+                panel.Visible = false;
+
+                ConnectNode(from,fromport,newnode.Name,0);
+
+                node.associatedResource.Set((StringName)node.PortToProperty[fromport]["name"], resource);
+
+            };
+
+        }
+
     }
 
     public override void _Process(double delta)
@@ -115,7 +154,6 @@ public partial class MainGraphEdit : GraphEdit
         if (Input.IsActionJustPressed("click"))
         {
             Control click = GetViewport().GuiGetHoveredControl();
-            GD.Print(click);
             PanelContainer panel = GetNode<PanelContainer>("%NewOption");
             if (!panel.IsAncestorOf(click))
             {
@@ -131,7 +169,7 @@ public partial class MainGraphEdit : GraphEdit
 
         if (isClassDescendant(name,"BaseAction")) return 1;
 
-        if (isClassDescendant(name,"TargetingConfig")) return 2;
+        if (isClassDescendant(name,"TargetingConfig")) return 3;
 
         return -1;
     }
