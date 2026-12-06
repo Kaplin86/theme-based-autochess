@@ -22,7 +22,6 @@ public partial class MainGraphEdit : GraphEdit
 
     public override async void _Ready()
     {
-        GD.Print("filepaths", filepaths);
         foreach(var thing in filepaths)
         {
             CSharpScript file = (CSharpScript)ResourceLoader.Load(thing);
@@ -35,7 +34,6 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
-        GD.Print(typingToActionResourceList);
     }
 
     public void updateFilepaths()
@@ -78,10 +76,9 @@ public partial class MainGraphEdit : GraphEdit
         ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
         ActionGraphNode toNode = (ActionGraphNode)GetNode(new NodePath(to));
 
-        StringName valueName = (StringName)fromNode.PortToProperty[fromport]["name"];
-        GD.Print("before", fromNode.associatedResource.Get(valueName), " on ", valueName);
+        Dictionary portdata = fromNode.PortToProperty[fromport];
+        StringName valueName = (StringName)portdata["name"];
         fromNode.associatedResource.Set(valueName,toNode.associatedResource);
-        GD.Print("after", fromNode.associatedResource.Get(valueName));
     }
 
     public void _on_connection_from_empty(StringName from, int fromport, Vector2 release) // i dont actually think this runs anymore after toggling right disconnect
@@ -152,13 +149,15 @@ public partial class MainGraphEdit : GraphEdit
 
     public override void _Process(double delta)
     {
-        if (Input.IsActionJustPressed("click"))
-        {
-            Control click = GetViewport().GuiGetHoveredControl();
-            PanelContainer panel = GetNode<PanelContainer>("%NewOption");
-            if (!panel.IsAncestorOf(click))
+        if (!Engine.IsEditorHint()) {
+            if (Input.IsActionJustPressed("click"))
             {
-                panel.Visible = false;
+                Control click = GetViewport().GuiGetHoveredControl();
+                PanelContainer panel = GetNode<PanelContainer>("%NewOption");
+                if (!panel.IsAncestorOf(click))
+                {
+                    panel.Visible = false;
+                }
             }
         }
     }

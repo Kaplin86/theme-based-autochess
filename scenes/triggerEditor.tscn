@@ -81,6 +81,11 @@ text = "EXPORT"
 script = ExtResource("5_jgdop")
 root = NodePath("../GraphEdit/GraphNode")
 
+[node name="SpinBox" type="SpinBox" parent="." unique_id=1077699236]
+layout_mode = 0
+offset_right = 86.5
+offset_bottom = 31.0
+
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
 [connection signal="connection_to_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_to_empty"]

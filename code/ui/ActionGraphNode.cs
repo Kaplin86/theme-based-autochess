@@ -53,13 +53,45 @@ public partial class ActionGraphNode : GraphNode
                     
                     Label label = new Label();
                     label.Text = (string)property["name"];
-                    AddChild(label);
+                    label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+
+                    HBoxContainer inline = new HBoxContainer();
+
+                    AddChild(inline);
+                    inline.AddChild(label);
                     
-                    SetSlotEnabledRight(index, true);
-                    StringName classtype = (StringName)property["class_name"];
-                    
-                    PortToProperty[index] = property;
-                    SetSlotTypeRight(index,GetResourceId(classtype));
+                   
+
+                    if ((int)property["type"] == 24) // resource
+                    {
+                        SetSlotEnabledRight(index, true);
+                        PortToProperty[index] = property;
+                        StringName classtype = (StringName)property["class_name"];
+                        SetSlotTypeRight(index,GetResourceId(classtype));
+                    } else if ((int)property["type"] == 3)
+                    {
+                        SpinBox newbox = new SpinBox();
+                        GD.Print("hint is ",property);
+                        
+                        if ((int)property["hint"] == 1)
+                        {
+                            string[] slices = ((string)property["hint_string"]).Split(",");
+                            newbox.MinValue = slices[0].ToFloat();
+                            newbox.MaxValue = slices[1].ToFloat();
+                            newbox.Step = slices[2].ToFloat();
+                            newbox.CustomArrowStep = 0.1;
+                            
+                        }
+
+                        newbox.Value = 0;
+                        inline.AddChild(newbox);
+                        newbox.ValueChanged += async (double newval) =>
+                        {
+                            GD.Print("newval is ", newval);
+                            associatedResource.Set((StringName)property["name"],Math.Round(newval/newbox.Step, MidpointRounding.AwayFromZero) * newbox.Step);
+                        };
+                    }
+                   
                     //GD.Print("im output slot", index, " and my value is ", GetResourceId(classtype));
 
                 }

@@ -5,7 +5,7 @@ using System;
 public partial class ConstantValueChunk : BaseValueChunk
 {
     
-    [Export]
+    [Export(PropertyHint.Range, "-999999999999,999999999999,0.01")]
     float value = 0;
 
     public override float calculate(TriggerContext triggerData)
