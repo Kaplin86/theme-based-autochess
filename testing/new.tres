@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://xcq5mq7gyl4n"]
 
-[ext_resource type="Script" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_e4358"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_fqb4i"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_4optc"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_e4358"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_fqb4i"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_4optc"]
 
 [sub_resource type="Resource" id="Resource_m742s"]
 script = ExtResource("1_e4358")
-value = 0.79999995
 
 [sub_resource type="Resource" id="Resource_wqvyl"]
 script = ExtResource("2_fqb4i")

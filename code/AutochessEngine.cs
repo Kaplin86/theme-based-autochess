@@ -18,14 +18,10 @@ public partial class AutochessEngine : Node
 	[Export]
 	public BoardStateResource boardState;
 
-	public override async void _Ready()
+	public void tick()
 	{
 		int tickNum = 0;
-		while (boardState.IsCleared() == -1)
-		{  
-
-			await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-			tickNum += 1;
+		tickNum += 1;
 			GD.Print("TICK #",tickNum, "--------------------------");            
 			foreach (UnitResource unit in boardState.unitPositioning.Values)
 			{
@@ -68,7 +64,6 @@ public partial class AutochessEngine : Node
 			}
 
 			GD.Print(boardState.ToString());
-		}
 	}
 
 	public void pathfind(UnitResource unit)

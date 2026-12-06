@@ -34,6 +34,7 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
+        GD.Print(typingToActionResourceList);
     }
 
     public void updateFilepaths()

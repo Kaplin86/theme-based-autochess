@@ -33,7 +33,7 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
-filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs"])
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0
@@ -80,11 +80,6 @@ offset_bottom = 35.0
 text = "EXPORT"
 script = ExtResource("5_jgdop")
 root = NodePath("../GraphEdit/GraphNode")
-
-[node name="SpinBox" type="SpinBox" parent="." unique_id=1077699236]
-layout_mode = 0
-offset_right = 86.5
-offset_bottom = 31.0
 
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
