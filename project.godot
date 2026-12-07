@@ -15,6 +15,10 @@ run/main_scene="uid://b65goplmy6of5"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalAccess="*uid://bogrwpmdthd85"
+
 [display]
 
 window/stretch/mode="canvas_items"
