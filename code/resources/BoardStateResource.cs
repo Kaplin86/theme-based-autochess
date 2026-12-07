@@ -44,7 +44,13 @@ public partial class BoardStateResource : Resource
                 string teamMember = "X";
                 if (unitPositioning.ContainsKey(new Vector2I(x,y)))
                 {
-                    teamMember = unitPositioning[new Vector2I(x,y)].Team.ToString();
+                    teamMember = "[color=blue]";
+                    if (unitPositioning[new Vector2I(x,y)].Team == 0 )
+                    {
+                        teamMember = "[color=red]";
+                    }
+                    teamMember += unitPositioning[new Vector2I(x,y)].Team.ToString();
+                    teamMember += "[/color]";
                 }
                 StringBuild += teamMember;
             }

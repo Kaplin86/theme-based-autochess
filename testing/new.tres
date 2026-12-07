@@ -1,17 +1,43 @@
 [gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://xcq5mq7gyl4n"]
 
-[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_e4358"]
-[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_fqb4i"]
-[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_4optc"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="1_m742s"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="2_wqvyl"]
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="3_qgotl"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="4_68oep"]
+[ext_resource type="Script" uid="uid://boi0ewboidt4t" path="res://code/resources/effectsystem/actions/MultiAction.cs" id="5_5bqic"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="6_v008w"]
 
-[sub_resource type="Resource" id="Resource_m742s"]
-script = ExtResource("1_e4358")
+[sub_resource type="Resource" id="Resource_2g6cv"]
+script = ExtResource("2_wqvyl")
 
-[sub_resource type="Resource" id="Resource_wqvyl"]
-script = ExtResource("2_fqb4i")
-damage = SubResource("Resource_m742s")
+[sub_resource type="Resource" id="Resource_pqg3s"]
+script = ExtResource("1_m742s")
+target = SubResource("Resource_2g6cv")
+
+[sub_resource type="Resource" id="Resource_3xrl0"]
+script = ExtResource("4_68oep")
+value = 1.8
+
+[sub_resource type="Resource" id="Resource_ycuxw"]
+script = ExtResource("4_68oep")
+value = 1.9
+
+[sub_resource type="Resource" id="Resource_ifkw8"]
+script = ExtResource("3_qgotl")
+value1 = SubResource("Resource_3xrl0")
+value2 = SubResource("Resource_ycuxw")
+
+[sub_resource type="Resource" id="Resource_5ilvm"]
+script = ExtResource("1_m742s")
+target = SubResource("Resource_2g6cv")
+damage = SubResource("Resource_ifkw8")
+
+[sub_resource type="Resource" id="Resource_svan8"]
+script = ExtResource("5_5bqic")
+action1 = SubResource("Resource_pqg3s")
+action2 = SubResource("Resource_5ilvm")
 
 [resource]
-script = ExtResource("3_4optc")
-action = SubResource("Resource_wqvyl")
+script = ExtResource("6_v008w")
+action = SubResource("Resource_svan8")
 metadata/_custom_type_script = "uid://doou6n0u8ffa2"

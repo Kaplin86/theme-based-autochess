@@ -4,35 +4,11 @@
 [ext_resource type="Script" uid="uid://dcwedl4ftcu8" path="res://code/resources/BoardStateResource.cs" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="4_tbgi4"]
-[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="5_o6xl0"]
-[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="5_tefeu"]
-[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="5_tipki"]
-[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="7_tipki"]
-
-[sub_resource type="Resource" id="Resource_jfc3c"]
-script = ExtResource("5_tipki")
-value = 5.0
-metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
-
-[sub_resource type="Resource" id="Resource_tipki"]
-script = ExtResource("5_tefeu")
-metadata/_custom_type_script = "uid://dtck20rn0ft4j"
-
-[sub_resource type="Resource" id="Resource_o6xl0"]
-script = ExtResource("5_o6xl0")
-target = SubResource("Resource_tipki")
-damage = SubResource("Resource_jfc3c")
-metadata/_custom_type_script = "uid://da1dlo6641w68"
-
-[sub_resource type="Resource" id="Resource_sugp2"]
-script = ExtResource("7_tipki")
-action = SubResource("Resource_o6xl0")
-metadata/_custom_type_script = "uid://doou6n0u8ffa2"
+[ext_resource type="Script" uid="uid://co18hrgt6wtx" path="res://code/ui/TempDisplay.cs" id="9_85g3d"]
 
 [sub_resource type="Resource" id="Resource_tbgi4"]
 resource_name = "spell caster"
 script = ExtResource("3_jyhfs")
-addedTriggers = Array[ExtResource("4_tbgi4")]([SubResource("Resource_sugp2")])
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_jyhfs"]
@@ -51,8 +27,124 @@ Vector2i(6, 8): SubResource("Resource_jyhfs")
 })
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 
+[sub_resource type="Gradient" id="Gradient_tbgi4"]
+colors = PackedColorArray(0.67058825, 0, 0, 1, 0.45, 0, 0.029999971, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mltvj"]
+gradient = SubResource("Gradient_tbgi4")
+
+[sub_resource type="FontVariation" id="FontVariation_wqvyl"]
+spacing_glyph = 41
+
 [node name="Node2D" type="Node2D" unique_id=1368167046]
 
 [node name="Node" type="Node" parent="." unique_id=183078944]
 script = ExtResource("1_o5qli")
 boardState = SubResource("Resource_0wfyh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1665166650]
+offset_left = 856.0
+offset_top = 330.0
+offset_right = 1493.0
+offset_bottom = 1021.0
+rotation = 0.75864774
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+offset_transform_scale = Vector2(1.405, 1.405)
+texture = SubResource("GradientTexture2D_mltvj")
+
+[node name="Button" type="Button" parent="." unique_id=1593822183]
+offset_left = 705.0
+offset_top = 390.0
+offset_right = 795.0
+offset_bottom = 460.0
+text = "DO FRAME"
+
+[node name="Button3" type="Button" parent="." unique_id=1627549435]
+offset_left = 915.0
+offset_top = 390.0
+offset_right = 1005.0
+offset_bottom = 460.0
+text = "RANDOMIZE"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1704141998]
+offset_right = 577.0
+offset_bottom = 647.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect" unique_id=250016251 node_paths=PackedStringArray("engine", "rotater")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 29.0
+offset_right = 8.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.035066, 0.90006614)
+theme_override_fonts/normal_font = SubResource("FontVariation_wqvyl")
+bbcode_enabled = true
+text = "[color=red]1[/color]XXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXX0XXX
+XXXXXXXXXX"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 3
+script = ExtResource("9_85g3d")
+engine = NodePath("../../Node")
+rotater = NodePath("../../TextureRect")
+
+[node name="Panel" type="Panel" parent="." unique_id=282051181]
+offset_left = 642.0
+offset_top = 6.0
+offset_right = 1064.0
+offset_bottom = 83.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=593561659]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "kaplins cool theme based auto chess"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1265053558]
+offset_left = 641.0
+offset_top = 90.0
+offset_right = 892.0
+offset_bottom = 255.0
+text = "Well theres on theme pack system yet or any real gameplay,
+just the underlying data side stuff.
+ive been working on a sorta pseudo-coding language for this
+using godot resources, you can access it using the button. 
+it only has a few of the nodes i plan on adding.
+
+
+
+on the left is a small demonstration of the autochess engine in 
+text form. just press \"do frame\" to progress the simulation.
+they walk every 3 frames, and attack every frame if in range (2)"
+
+[node name="Button2" type="Button" parent="." unique_id=409400105]
+offset_left = 767.0
+offset_top = 553.0
+offset_right = 978.0
+offset_bottom = 584.0
+text = "TRIGGER / ACTION EDITOR"
+
+[connection signal="pressed" from="Button" to="Node" method="tick"]
+[connection signal="pressed" from="Button3" to="Node" method="makeRandom"]
+[connection signal="pressed" from="Button2" to="ColorRect/RichTextLabel" method="change"]

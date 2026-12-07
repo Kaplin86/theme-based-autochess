@@ -18,6 +18,23 @@ public partial class AutochessEngine : Node
 	[Export]
 	public BoardStateResource boardState;
 
+	public void makeRandom()
+	{
+		boardState.unitPositioning.Clear();
+
+		GD.Print("makin random");
+		for (int i = 0; i<7;i++)
+		{
+			Vector2I pos = new Vector2I(new RandomNumberGenerator().RandiRange(0,9),new RandomNumberGenerator().RandiRange(0,9));
+			UnitResource newUnit = new UnitResource();
+			newUnit.Team = new RandomNumberGenerator().RandiRange(0,1);
+			boardState.unitPositioning[pos] = newUnit;
+			GD.Print("placing ", i , " at ", pos);
+		}
+
+	}
+
+
 	public void tick()
 	{
 		int tickNum = 0;

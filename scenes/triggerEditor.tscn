@@ -71,7 +71,7 @@ offset_bottom = 127.0
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Export" type="Button" parent="." unique_id=1685315581 node_paths=PackedStringArray("root")]
+[node name="Export" type="Button" parent="." unique_id=1685315581 node_paths=PackedStringArray("root", "fileDialog")]
 layout_mode = 0
 offset_left = 1070.0
 offset_top = 4.0
@@ -80,9 +80,16 @@ offset_bottom = 35.0
 text = "EXPORT"
 script = ExtResource("5_jgdop")
 root = NodePath("../GraphEdit/GraphNode")
+fileDialog = NodePath("FileDialog")
+
+[node name="FileDialog" type="FileDialog" parent="Export" unique_id=441792237]
+access = 2
+filters = PackedStringArray("*.tres")
+use_native_dialog = true
 
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
 [connection signal="connection_to_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_to_empty"]
 [connection signal="disconnection_request" from="GraphEdit" to="GraphEdit" method="_on_disconnection_request"]
 [connection signal="pressed" from="Export" to="Export" method="_on_pressed"]
+[connection signal="file_selected" from="Export/FileDialog" to="Export" method="_on_file_dialog_file_selected"]
