@@ -2,6 +2,8 @@
 
 A Godot 4.7 CSharp auto chess game where, over a match, random theme packs are thrown in that add new units, synergies, and items.
 
+![Main Menu Screen](mainmenu.PNG)
+
 ## Controls
 Temperary Main View:
 - Do Frame Button - Progresses the autochess simulation
@@ -13,7 +15,7 @@ Action tree Editor:
 Abilities, item effects, and synergys are / will be designed to use Godot Resources rather than being hardcoded, that way it lowers the bar-of-entry for user-made theme packs for future versions.
 
 ## The final goal
-You will be able to go through floors, each floor using a different theme pack of choice. All of your enemies (bots) would accurately 
+You will be able to go through floors, each floor using a different theme pack of choice. All of your enemies (bots) would accurately reflect which theme packs are chosen.
 
 ## How to use / Play
 - Download the latest .EXE from [Github Releases](https://github.com/Kaplin86/theme-based-autochess/releases/)
