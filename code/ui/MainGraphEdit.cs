@@ -25,7 +25,6 @@ public partial class MainGraphEdit : GraphEdit
         foreach(var thing in filepaths)
         {
             CSharpScript file = (CSharpScript)ResourceLoader.Load(thing);
-            GD.Print("file is ", file);
             int key = GetResourceId(file.GetGlobalName());
             if (!typingToActionResourceList.ContainsKey(key))
             {
@@ -34,7 +33,6 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
-        GD.Print(typingToActionResourceList);
     }
 
     public void updateFilepaths()
@@ -114,7 +112,6 @@ public partial class MainGraphEdit : GraphEdit
         ActionGraphNode node = GetNodeOrNull<ActionGraphNode>(new NodePath(from));
         if (node == null )
         {
-            GD.Print("NODE IS NULL!!");
             return;
         }
         int type = node.GetSlotTypeRight(fromport);

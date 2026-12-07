@@ -20,7 +20,6 @@ public partial class ActionGraphNode : GraphNode
     public override async void _Ready()
     {
         setup();
-        GD.Print("the result is ", ClassDB.IsParentClass("BaseAction","DamageAction"));
     }
 
     public void setup()
@@ -71,7 +70,6 @@ public partial class ActionGraphNode : GraphNode
                     } else if ((int)property["type"] == 3)
                     {
                         SpinBox newbox = new SpinBox();
-                        GD.Print("hint is ",property);
                         
                         if ((int)property["hint"] == 1)
                         {
@@ -87,7 +85,6 @@ public partial class ActionGraphNode : GraphNode
                         inline.AddChild(newbox);
                         newbox.ValueChanged += async (double newval) =>
                         {
-                            GD.Print("newval is ", newval);
                             associatedResource.Set((StringName)property["name"],Math.Round(newval/newbox.Step, MidpointRounding.AwayFromZero) * newbox.Step);
                         };
                     }
