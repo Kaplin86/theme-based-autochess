@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GlobalAccess="*uid://bogrwpmdthd85"
+GlobalAccessNode="*uid://bogrwpmdthd85"
 
 [display]
 

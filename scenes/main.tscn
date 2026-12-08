@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dcwedl4ftcu8" path="res://code/resources/BoardStateResource.cs" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="3_jyhfs"]
 [ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://dr25yus4d3syl" path="res://code/boardrelating/BoardRenderer.cs" id="5_tbgi4"]
 
 [sub_resource type="Resource" id="Resource_tbgi4"]
 resource_name = "spell caster"
@@ -33,3 +34,4 @@ script = ExtResource("1_o5qli")
 boardState = SubResource("Resource_0wfyh")
 
 [node name="BoardRenderer" type="Node2D" parent="." unique_id=882401843]
+script = ExtResource("5_tbgi4")

@@ -5,19 +5,20 @@ using System;
 using System.IO;
 using System.Linq;
 
+[GlobalClass]
 public partial class GlobalAccess : Node
 {
     public string getThemepackFolder(string themepack)
     {
-        if (ResourceLoader.ListDirectory("res://themepack").Contains(themepack+"/"))
+        if (ResourceLoader.ListDirectory("res://themepacks/").Contains(themepack+"/"))
         {
-            return "res://themepack/"+themepack;
+            return "res://themepacks/"+themepack;
         }
 
         return "";
     }
 
-    public Variant getThemepackFile(string themepack, string path, string[] validFileTypes = null)
+    public Variant getThemepackFileViaLOAD(string themepack, string path, string[] validFileTypes = null)
     {
         string packPath = getThemepackFolder(themepack);
         if (packPath != "")
@@ -36,15 +37,88 @@ public partial class GlobalAccess : Node
         return default;
     }
 
-    public Dictionary getThemepackStageData(string themepack)
+    public string getThemepackFileAsString(string themepack, string path)
     {
         string packPath = getThemepackFolder(themepack);
         if (packPath != "")
         {
-           
+            string test = Godot.FileAccess.GetFileAsString(themepack + " / " + path + ".txt");
+            if (test != "")
+            {
+                return test;
+            }
         }
 
 
-        return [];
+        return default;
+    }
+
+    public Dictionary getThemepackFileAsDictionary(string themepack, string path)
+    {
+        string packPath = getThemepackFolder(themepack);
+        if (packPath != "")
+        {
+            string test = Godot.FileAccess.GetFileAsString(themepack + " / " + path + ".json");
+            if (test != "")
+            {
+                return (Dictionary)Json.ParseString(test);
+            }
+        }
+
+
+        return default;
+    }
+
+    public Dictionary getThemepackStageData(string themepack)
+    {
+        return getThemepackFileAsDictionary(themepack,"stagedata");
+    }
+
+    public Resource getThemepackVisualAsset(string themepack, string subpath, int frames )
+    {
+        string packPath = getThemepackFolder(themepack);
+        if (packPath == "") return default;
+        if (frames > 1)
+        {
+            SpriteFrames sframes = new SpriteFrames();
+            for (int i = 0; i < frames; i++)
+            {
+                var result = getThemepackFileViaLOAD(themepack,subpath,[".png",".jpg",".svg"]);
+                if (!result.Equals(null))
+                {
+                    sframes.AddFrame("main", (Texture2D)result);
+                } 
+            }
+            return sframes;
+
+        } else
+        {
+            var result = getThemepackFileViaLOAD(themepack,subpath + "_0",[".png",".jpg",".svg"]);
+            if (!result.Equals(null))
+            {
+                return (Texture2D)result;
+            } 
+        }
+        return default;
+    }
+
+    public Texture2D extractTextureFromThemepackFile(Resource resource)
+    {
+        if (resource is Texture2D)
+        {
+            return (Texture2D)resource;
+        }
+        if (resource is SpriteFrames)
+        {
+            if (!resource.HasMeta("start"))
+            {
+                resource.SetMeta("start",Time.GetTicksUsec());
+            }
+            ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
+            float seconds = dist * 0.001f;
+            SpriteFrames frames = (SpriteFrames)resource;
+            return frames.GetFrameTexture("main", (int)(seconds % frames.GetFrameCount("main")));
+        }
+        return default;
     }
 }
