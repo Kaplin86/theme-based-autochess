@@ -117,10 +117,15 @@ public partial class GlobalAccess : Node
             }
             ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
             float seconds = dist / 1000000;
-            GD.Print("seconds are ", seconds);
             SpriteFrames frames = (SpriteFrames)resource;
             return frames.GetFrameTexture("main", (int)(seconds % frames.GetFrameCount("main")));
         }
         return default;
     }
+
+    internal Texture2D extractTextureFromThemepackFile(Variant variant)
+    {
+        throw new NotImplementedException();
+    }
+
 }

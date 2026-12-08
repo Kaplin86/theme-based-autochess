@@ -3,10 +3,150 @@
 [ext_resource type="Script" uid="uid://dom5nhqxfrb77" path="res://code/AutochessEngine.cs" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://dcwedl4ftcu8" path="res://code/resources/BoardStateResource.cs" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="4_choun"]
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://dr25yus4d3syl" path="res://code/boardrelating/BoardRenderer.cs" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="5_ya4ey"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="6_eb6dy"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="7_trceg"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="8_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://ws61qt5qahxh" path="res://themepacks/shapes/units/circle/assets/idle_0.png" id="11_ya4ey"]
+
+[sub_resource type="Resource" id="Resource_8u0jp"]
+script = ExtResource("5_ya4ey")
+value = 30.0
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_xwff0"]
+script = ExtResource("6_eb6dy")
+statName = "MagicDamageStat"
+treatAsMultiplier = true
+metadata/_custom_type_script = "uid://dbvppeca1oyjl"
+
+[sub_resource type="Resource" id="Resource_atgwh"]
+script = ExtResource("4_choun")
+value1 = SubResource("Resource_8u0jp")
+value2 = SubResource("Resource_xwff0")
+metadata/_custom_type_script = "uid://cyw126wcaecld"
+
+[sub_resource type="Resource" id="Resource_s0jml"]
+script = ExtResource("8_a8y0u")
+metadata/_custom_type_script = "uid://dtck20rn0ft4j"
+
+[sub_resource type="Resource" id="Resource_wflwt"]
+script = ExtResource("7_trceg")
+target = SubResource("Resource_s0jml")
+damage = SubResource("Resource_atgwh")
+metadata/_custom_type_script = "uid://da1dlo6641w68"
+
+[sub_resource type="Resource" id="Resource_jkv2x"]
+resource_local_to_scene = true
+script = ExtResource("3_jyhfs")
+Name = "Circle"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage to the main enemy."
+themepack = "shapes"
+baseName = "circle"
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+MagicDamageStat = 0
+ability = SubResource("Resource_wflwt")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
+
+[sub_resource type="Resource" id="Resource_choun"]
+script = ExtResource("5_ya4ey")
+value = 30.0
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_ya4ey"]
+script = ExtResource("6_eb6dy")
+statName = "MagicDamageStat"
+treatAsMultiplier = true
+metadata/_custom_type_script = "uid://dbvppeca1oyjl"
+
+[sub_resource type="Resource" id="Resource_eb6dy"]
+script = ExtResource("4_choun")
+value1 = SubResource("Resource_choun")
+value2 = SubResource("Resource_ya4ey")
+metadata/_custom_type_script = "uid://cyw126wcaecld"
+
+[sub_resource type="Resource" id="Resource_trceg"]
+script = ExtResource("8_a8y0u")
+metadata/_custom_type_script = "uid://dtck20rn0ft4j"
+
+[sub_resource type="Resource" id="Resource_a8y0u"]
+script = ExtResource("7_trceg")
+target = SubResource("Resource_trceg")
+damage = SubResource("Resource_eb6dy")
+metadata/_custom_type_script = "uid://da1dlo6641w68"
+
+[sub_resource type="Resource" id="Resource_jbj1t"]
+resource_local_to_scene = true
+script = ExtResource("3_jyhfs")
+Name = "Circle"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage to the main enemy."
+themepack = "shapes"
+baseName = "circle"
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+MagicDamageStat = 0
+ability = SubResource("Resource_a8y0u")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
+
+[sub_resource type="Resource" id="Resource_muem4"]
+resource_local_to_scene = true
+script = ExtResource("3_jyhfs")
+Name = "Circle"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage to the main enemy."
+themepack = "shapes"
+baseName = "circle"
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+MagicDamageStat = 0
+ability = SubResource("Resource_a8y0u")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
+
+[sub_resource type="Resource" id="Resource_dp3eg"]
+resource_local_to_scene = true
+script = ExtResource("3_jyhfs")
+Name = "Circle"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage to the main enemy."
+themepack = "shapes"
+baseName = "circle"
+Team = 0
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+MagicDamageStat = 0
+ability = SubResource("Resource_a8y0u")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_0wfyh"]
 script = ExtResource("2_sugp2")
+unitPositioning = Dictionary[Vector2i, ExtResource("3_jyhfs")]({
+Vector2i(0, 0): SubResource("Resource_jkv2x"),
+Vector2i(0, 5): SubResource("Resource_dp3eg"),
+Vector2i(5, 5): SubResource("Resource_muem4"),
+Vector2i(9, 9): SubResource("Resource_jbj1t")
+})
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 
 [node name="Node2D" type="Node2D" unique_id=1368167046]
@@ -15,8 +155,13 @@ metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 script = ExtResource("1_o5qli")
 boardState = SubResource("Resource_0wfyh")
 
-[node name="BoardRenderer" type="Node2D" parent="." unique_id=882401843 node_paths=PackedStringArray("boardReference")]
+[node name="Timer" type="Timer" parent="Node" unique_id=940175402]
+wait_time = 0.1
+autostart = true
+
+[node name="BoardRenderer" type="Node2D" parent="." unique_id=882401843 node_paths=PackedStringArray("engine", "boardReference")]
 script = ExtResource("5_tbgi4")
+engine = NodePath("../Node")
 boardReference = NodePath("Placeholder")
 
 [node name="Placeholder" type="ColorRect" parent="BoardRenderer" unique_id=551583452]
@@ -33,3 +178,11 @@ offset_bottom = 606.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.14117648, 0.14117648, 1, 0.47843137)
+
+[node name="TextureRect" type="TextureRect" parent="BoardRenderer" unique_id=1134583731]
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+texture = ExtResource("11_ya4ey")
+
+[connection signal="timeout" from="Node/Timer" to="Node" method="tick"]

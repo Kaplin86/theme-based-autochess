@@ -16,10 +16,10 @@ public partial class UnitResource : Resource
     public string AbilityDescription = ""; 
 
     [Export]
-    string themepack = "";
+    public string themepack = "";
 
     [Export]
-    string baseName = "";
+    public string baseName = "";
 
      [Export]
     public int Team = 1;

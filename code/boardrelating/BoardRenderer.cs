@@ -2,10 +2,13 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 [GlobalClass]
 public partial class BoardRenderer : Node2D
 {
+    [Export]
+    AutochessEngine engine;
 
     [Export]
     Control boardReference;
@@ -16,13 +19,20 @@ public partial class BoardRenderer : Node2D
 
     GlobalAccess global;
 
-    Godot.Collections.Dictionary<Resource,TextureRect> boardResToNode = [];
+    Godot.Collections.Dictionary<UnitResource,TextureRect> boardResToNode = [];
 
     public override void _Ready()
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         makeBG("shapes",0);
+        
     }
+
+    public override void _Process(double delta)
+    {
+        runUnitRender();
+    }
+
 
     public void makeBG(string themepack, int num)
     {
@@ -52,6 +62,67 @@ public partial class BoardRenderer : Node2D
         rect.GlobalPosition = -newPos + boardPos;
         AddChild(rect);
 
+    }
+
+    public void runUnitRender()
+    {
+        Array<UnitResource> unseenUnits = (Array<UnitResource>)boardResToNode.Keys;
+        foreach (UnitResource unit in engine.boardState.unitPositioning.Values)
+        {
+            Vector2I pos = engine.boardState.PositionOfUnit(unit);
+
+            TextureRect visual;
+
+            if (!boardResToNode.ContainsKey(unit))
+            {
+                visual = new TextureRect();
+                AddChild(visual);
+
+                visual.SetMeta("currentLoaded","");
+                visual.SetMeta("toPlay","idle");
+                visual.SetMeta("imageData","");
+                GetTree().ProcessFrame += () =>
+                {
+                    if (!IsInstanceValid(visual)) return;
+                    if ((string)visual.GetMeta("currentLoaded") != (string)visual.GetMeta("toPlay"))
+                    {
+                        var data = global.getThemepackVisualAsset(unit.themepack,"units/"+unit.baseName+"/assets/"+unit.GetMeta("toPlay","idle"),2);
+                        if (data == default)
+                        {
+                            visual.SetMeta("toPlay",visual.GetMeta("currentLoaded"));
+                            return;
+                        }
+                        visual.SetMeta("imageData",data);
+                        visual.SetMeta("currentLoaded",visual.GetMeta("toPlay"));
+                    }
+
+                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"));
+                };
+
+                visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
+                visual.Size = boardSize / 15;
+                visual.OffsetTransformEnabled = true;
+                visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
+                boardResToNode[unit] = visual;
+            }
+
+            Vector2 cellSize = (Vector2)boardSize / 10f;
+
+            Vector2 realPos = boardPos + pos * cellSize + cellSize / 2;
+            TextureRect vis = boardResToNode[unit];
+            vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos,0.5f);
+            if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
+
+        }
+        foreach (UnitResource unit in unseenUnits)
+        {
+            if (boardResToNode.ContainsKey(unit))
+            {
+                boardResToNode[unit].QueueFree();
+                boardResToNode.Remove(unit);
+            }
+            
+        }
     }
 
 }
