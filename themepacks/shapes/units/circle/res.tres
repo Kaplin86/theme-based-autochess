@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="UnitResource" format=3 uid="uid://cqtvdiux8s7dj"]
+
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_atgwh"]
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="1_wflwt"]
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="1_xwff0"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_8u0jp"]
+[ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="2_s0jml"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="3_gqhnm"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_xwff0"]
+
+[sub_resource type="Resource" id="Resource_8u0jp"]
+script = ExtResource("1_atgwh")
+value = 30.0
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_xwff0"]
+script = ExtResource("3_gqhnm")
+statName = "MagicDamageStat"
+treatAsMultiplier = true
+metadata/_custom_type_script = "uid://dbvppeca1oyjl"
+
+[sub_resource type="Resource" id="Resource_atgwh"]
+script = ExtResource("1_xwff0")
+value1 = SubResource("Resource_8u0jp")
+value2 = SubResource("Resource_xwff0")
+metadata/_custom_type_script = "uid://cyw126wcaecld"
+
+[sub_resource type="Resource" id="Resource_s0jml"]
+script = ExtResource("3_xwff0")
+metadata/_custom_type_script = "uid://dtck20rn0ft4j"
+
+[sub_resource type="Resource" id="Resource_wflwt"]
+script = ExtResource("2_8u0jp")
+target = SubResource("Resource_s0jml")
+damage = SubResource("Resource_atgwh")
+metadata/_custom_type_script = "uid://da1dlo6641w68"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_s0jml")
+Name = "Circle"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage to the main enemy."
+themepack = "shapes"
+baseName = "circle"
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+MagicDamageStat = 0
+ability = SubResource("Resource_wflwt")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"

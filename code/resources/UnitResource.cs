@@ -7,7 +7,19 @@ using Array = Godot.Collections.Array;
 public partial class UnitResource : Resource
 {
     [Export]
-    public String Name = "";
+    public string Name = "";
+
+    [Export]
+    public string AbilityName = "";
+
+    [Export(PropertyHint.MultilineText)]
+    public string AbilityDescription = ""; 
+
+    [Export]
+    string themepack = "";
+
+    [Export]
+    string baseName = "";
 
      [Export]
     public int Team = 1;

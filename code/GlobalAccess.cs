@@ -58,7 +58,7 @@ public partial class GlobalAccess : Node
         string packPath = getThemepackFolder(themepack);
         if (packPath != "")
         {
-            string test = Godot.FileAccess.GetFileAsString(themepack + " / " + path + ".json");
+            string test = Godot.FileAccess.GetFileAsString(packPath + "/" + path + ".json");
             if (test != "")
             {
                 return (Dictionary)Json.ParseString(test);
@@ -81,9 +81,10 @@ public partial class GlobalAccess : Node
         if (frames > 1)
         {
             SpriteFrames sframes = new SpriteFrames();
+            sframes.AddAnimation("main");
             for (int i = 0; i < frames; i++)
             {
-                var result = getThemepackFileViaLOAD(themepack,subpath,[".png",".jpg",".svg"]);
+                var result = getThemepackFileViaLOAD(themepack,subpath + "_" + i.ToString(),[".png",".jpg",".svg"]);
                 if (!result.Equals(null))
                 {
                     sframes.AddFrame("main", (Texture2D)result);
@@ -115,7 +116,8 @@ public partial class GlobalAccess : Node
                 resource.SetMeta("start",Time.GetTicksUsec());
             }
             ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
-            float seconds = dist * 0.001f;
+            float seconds = dist / 1000000;
+            GD.Print("seconds are ", seconds);
             SpriteFrames frames = (SpriteFrames)resource;
             return frames.GetFrameTexture("main", (int)(seconds % frames.GetFrameCount("main")));
         }
