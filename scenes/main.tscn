@@ -53,7 +53,7 @@ Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
-MagicDamageStat = 0
+Range = 1
 ability = SubResource("Resource_wflwt")
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
@@ -64,7 +64,7 @@ metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
 
 [sub_resource type="Resource" id="Resource_ya4ey"]
 script = ExtResource("6_eb6dy")
-statName = "MagicDamageStat"
+statName = "MagicPower"
 treatAsMultiplier = true
 metadata/_custom_type_script = "uid://dbvppeca1oyjl"
 
@@ -84,7 +84,7 @@ target = SubResource("Resource_trceg")
 damage = SubResource("Resource_eb6dy")
 metadata/_custom_type_script = "uid://da1dlo6641w68"
 
-[sub_resource type="Resource" id="Resource_jbj1t"]
+[sub_resource type="Resource" id="Resource_dp3eg"]
 resource_local_to_scene = true
 script = ExtResource("3_jyhfs")
 Name = "Circle"
@@ -92,13 +92,14 @@ AbilityName = "Roll Over"
 AbilityDescription = "Deal 30 Magic Damage to the main enemy."
 themepack = "shapes"
 baseName = "circle"
+Team = 0
 HP = 65
 MaxHP = 65
 Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
-MagicDamageStat = 0
+Range = 1
 ability = SubResource("Resource_a8y0u")
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
@@ -116,11 +117,11 @@ Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
-MagicDamageStat = 0
+Range = 1
 ability = SubResource("Resource_a8y0u")
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
-[sub_resource type="Resource" id="Resource_dp3eg"]
+[sub_resource type="Resource" id="Resource_jbj1t"]
 resource_local_to_scene = true
 script = ExtResource("3_jyhfs")
 Name = "Circle"
@@ -128,14 +129,13 @@ AbilityName = "Roll Over"
 AbilityDescription = "Deal 30 Magic Damage to the main enemy."
 themepack = "shapes"
 baseName = "circle"
-Team = 0
 HP = 65
 MaxHP = 65
 Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
-MagicDamageStat = 0
+Range = 1
 ability = SubResource("Resource_a8y0u")
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 

@@ -4,6 +4,7 @@ using Microsoft.VisualBasic;
 using System;
 using System.IO;
 using System.Linq;
+using System.Linq.Expressions;
 
 [GlobalClass]
 public partial class GlobalAccess : Node
@@ -103,8 +104,9 @@ public partial class GlobalAccess : Node
         return default;
     }
 
-    public Texture2D extractTextureFromThemepackFile(Resource resource)
+    public Texture2D extractTextureFromThemepackFile(Resource resource, bool loop = true)
     {
+        
         if (resource is Texture2D)
         {
             return (Texture2D)resource;
@@ -118,7 +120,14 @@ public partial class GlobalAccess : Node
             ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
             float seconds = dist / 1000000;
             SpriteFrames frames = (SpriteFrames)resource;
-            return frames.GetFrameTexture("main", (int)(seconds % frames.GetFrameCount("main")));
+            if (loop)
+            {
+                return frames.GetFrameTexture("main", (int)(seconds % frames.GetFrameCount("main")));
+            } else
+            {
+                return frames.GetFrameTexture("main", (int)Math.Min(seconds,frames.GetFrameCount("main") - 1) );
+            }
+            
         }
         return default;
     }

@@ -51,6 +51,7 @@ public partial class BoardRenderer : Node2D
         GetTree().ProcessFrame += () =>
         {
             rect.Texture = global.extractTextureFromThemepackFile(stageImageData);
+            GD.Print("im background, and im using ", stageImageData, " which gives ", global.extractTextureFromThemepackFile(stageImageData));
         };
 
         float horizontalMult = boardSize.X / horizontalImageSize;
@@ -81,6 +82,7 @@ public partial class BoardRenderer : Node2D
                 visual.SetMeta("currentLoaded","");
                 visual.SetMeta("toPlay","idle");
                 visual.SetMeta("imageData","");
+                visual.SetMeta("loop",true);
                 GetTree().ProcessFrame += () =>
                 {
                     if (!IsInstanceValid(visual)) return;
@@ -96,7 +98,7 @@ public partial class BoardRenderer : Node2D
                         visual.SetMeta("currentLoaded",visual.GetMeta("toPlay"));
                     }
 
-                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"));
+                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"), (bool)visual.GetMeta("stayAtLastFrame"));
                 };
 
                 visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
@@ -112,6 +114,35 @@ public partial class BoardRenderer : Node2D
             TextureRect vis = boardResToNode[unit];
             vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos,0.5f);
             if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
+
+            if (unit.lastAction == UnitResource.actionContext.idle)
+            {
+                vis.SetMeta("toPlay","idle");
+                vis.SetMeta("loop",true);
+            } else if (unit.lastAction == UnitResource.actionContext.attack)
+            {
+                Vector2I direction = engine.boardState.PositionOfUnit(unit) - engine.boardState.PositionOfUnit(unit.target);
+                //the final string must be "Lattack", "LU" attack, or just "U"
+                string chosenAnim = "";
+                if (direction.X != 0 && direction.X > 0)
+                {
+                    chosenAnim += "L";
+
+                    
+                } else if  (direction.X != 0 && direction.X < 0)
+                {
+                    chosenAnim += "R";
+                } 
+
+                if (direction.Y > 0)
+                {
+                    chosenAnim += "U"; 
+                } else if (direction.Y < 0)
+                {
+                    chosenAnim += "D";    
+                }
+
+            }
 
         }
         foreach (UnitResource unit in unseenUnits)

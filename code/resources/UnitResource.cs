@@ -56,7 +56,7 @@ public partial class UnitResource : Resource
 
     // The base damage the unit deals for spells
     [Export]
-    public int MagicDamageStat = 25;
+    public int MagicPower = 25;
 
     // The defensive shield of the unit
     [Export]
@@ -72,7 +72,38 @@ public partial class UnitResource : Resource
     [Export]
     public Array<BaseTrigger> addedTriggers = [];
 
+    [ExportGroup("Config")]
+    [Export]
+    public int idle_animLength = 1;
+    [Export]
+    public int Lattack_animLength = 1;
+
+    [Export]
+    public int LUattack_animLength = 1;
+
+    [Export]
+    public int Uattack_animLength = 1;
+
+    [Export]
+    public int RUattack_animLength = 1;
+
+    [Export]
+    public int Rattack_animLength = 1;
+
+    [Export]
+    public int RDattack_animLength = 1;
+
+    [Export]
+    public int Dattack_animLength = 1;
+
+    [Export]
+    public int LDattack_animLength = 1;
+
+
     public UnitResource target;
+
+    public enum actionContext {idle, walk, attack, cast}
+    public actionContext lastAction = actionContext.idle;
 
 
     public void takePhysicalDamage(int amount, UnitResource source)
@@ -93,6 +124,7 @@ public partial class UnitResource : Resource
 
      public void useAbility(UnitResource target)
     {
+        Mana = 0;
         if (IsInstanceValid(ability))
         {
             TriggerContext context = new TriggerContext();
