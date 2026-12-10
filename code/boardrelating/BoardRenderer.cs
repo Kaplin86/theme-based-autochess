@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 [GlobalClass]
-public partial class BoardRenderer : Node2D
+public partial class BoardRenderer : Control
 {
     [Export]
     AutochessEngine engine;
@@ -21,11 +21,13 @@ public partial class BoardRenderer : Node2D
 
     Godot.Collections.Dictionary<UnitResource,TextureRect> boardResToNode = [];
 
-    public override void _Ready()
+    public override async void _Ready()
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
         makeBG("shapes",0);
-        
+        boardReference.Resized += updateBoardLayout;
     }
 
     public override void _Process(double delta)
@@ -40,7 +42,6 @@ public partial class BoardRenderer : Node2D
         boardSize = (Vector2I)sizing.Size;
         boardPos = (Vector2I)sizing.GlobalPosition;
 
-
         Dictionary data = (Dictionary)global.getThemepackFileAsDictionary(themepack,"stagedata")[num.ToString()];
 
         float horizontalImageSize = Math.Abs((float)data.GetValueOrDefault("boardTopX",0) - (float)data.GetValueOrDefault("boardBottomX",0));
@@ -50,8 +51,8 @@ public partial class BoardRenderer : Node2D
         var stageImageData = global.getThemepackVisualAsset(themepack,"stages/" + num.ToString(),(int)data.GetValueOrDefault("frames",1));
         GetTree().ProcessFrame += () =>
         {
-            rect.Texture = global.extractTextureFromThemepackFile(stageImageData);
-            GD.Print("im background, and im using ", stageImageData, " which gives ", global.extractTextureFromThemepackFile(stageImageData));
+            rect.Texture = global.extractTextureFromThemepackFile(stageImageData,true,false, (float)data.GetValueOrDefault("fps",1));
+            //GD.Print("im background, and im using ", stageImageData, " which gives ", global.extractTextureFromThemepackFile(stageImageData));
         };
 
         float horizontalMult = boardSize.X / horizontalImageSize;
@@ -63,6 +64,13 @@ public partial class BoardRenderer : Node2D
         rect.GlobalPosition = -newPos + boardPos;
         AddChild(rect);
 
+    }
+
+    public void updateBoardLayout()
+    {
+        Control sizing = boardReference;
+        boardSize = (Vector2I)sizing.Size;
+        boardPos = (Vector2I)sizing.GlobalPosition;
     }
 
     public void runUnitRender()
@@ -83,14 +91,17 @@ public partial class BoardRenderer : Node2D
                 visual.SetMeta("toPlay","idle");
                 visual.SetMeta("imageData","");
                 visual.SetMeta("loop",true);
+                visual.SetMeta("restartLoop",true);
                 GetTree().ProcessFrame += () =>
                 {
                     if (!IsInstanceValid(visual)) return;
                     if ((string)visual.GetMeta("currentLoaded") != (string)visual.GetMeta("toPlay"))
                     {
-                        var data = global.getThemepackVisualAsset(unit.themepack,"units/"+unit.baseName+"/assets/"+unit.GetMeta("toPlay","idle"),2);
+                        
+                        var data = global.getThemepackVisualAsset(unit.themepack,"units/"+unit.baseName+"/assets/"+visual.GetMeta("toPlay","idle"),2);
                         if (data == default)
                         {
+                            GD.Print("couldnt find", unit.GetMeta("toPlay","idle"));
                             visual.SetMeta("toPlay",visual.GetMeta("currentLoaded"));
                             return;
                         }
@@ -98,7 +109,8 @@ public partial class BoardRenderer : Node2D
                         visual.SetMeta("currentLoaded",visual.GetMeta("toPlay"));
                     }
 
-                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"), (bool)visual.GetMeta("stayAtLastFrame"));
+                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"), (bool)visual.GetMeta("loop"), (bool)visual.GetMeta("restartLoop"),unit.FPS);
+                    visual.SetMeta("restartLoop",false);
                 };
 
                 visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
@@ -141,10 +153,28 @@ public partial class BoardRenderer : Node2D
                 {
                     chosenAnim += "D";    
                 }
+                
+                string finalAnim = chosenAnim;
+                int frames = (int)unit.Get(finalAnim+"attack_animLength");
+                if (frames == 0)
+                {
+                    finalAnim = chosenAnim.Remove(1,1);
+                    frames = (int)unit.Get(finalAnim+"attack_animLength");
+                }
 
+                vis.SetMeta("toPlay",finalAnim+"attack");
+                vis.SetMeta("loop",false);
+                
+                if (engine.resetAnimNotifier)
+                {
+                    vis.SetMeta("restartLoop",true);
+                }
+
+                GD.Print("playing", finalAnim, " attack", " with a framecount of ", frames);
             }
 
         }
+        engine.resetAnimNotifier = false;
         foreach (UnitResource unit in unseenUnits)
         {
             if (boardResToNode.ContainsKey(unit))

@@ -2,10 +2,12 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.InteropServices.Marshalling;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Threading.Tasks;
@@ -17,6 +19,9 @@ public partial class AutochessEngine : Node
 {
 	[Export]
 	public BoardStateResource boardState;
+
+	[Export]
+	public BoardStateResource beforeBattleState;
 
 	public void makeRandom()
 	{
@@ -32,10 +37,24 @@ public partial class AutochessEngine : Node
 
 	}
 
+	public bool resetAnimNotifier = false;
+
+	public void start()
+	{
+		boardState = (BoardStateResource)beforeBattleState.DuplicateDeep(Resource.DeepDuplicateMode.All);
+		Godot.Timer timer = (Godot.Timer)GetChild(0);
+		timer.Start();
+	}
 
 	public void tick()
 	{
-		if (boardState.IsCleared() != -1) return;
+		if (boardState.IsCleared() != -1)
+		{
+			boardState = beforeBattleState;
+			return;
+		}
+
+		resetAnimNotifier = true;
 		foreach (UnitResource unit in boardState.unitPositioning.Values)
 		{
 			unit.lastAction = UnitResource.actionContext.idle;

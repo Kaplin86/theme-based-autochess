@@ -104,7 +104,7 @@ public partial class GlobalAccess : Node
         return default;
     }
 
-    public Texture2D extractTextureFromThemepackFile(Resource resource, bool loop = true)
+    public Texture2D extractTextureFromThemepackFile(Resource resource, bool loop = true, bool reset = false, float FPS = 3.0f)
     {
         
         if (resource is Texture2D)
@@ -117,8 +117,14 @@ public partial class GlobalAccess : Node
             {
                 resource.SetMeta("start",Time.GetTicksUsec());
             }
+            if (reset)
+            {
+                resource.SetMeta("start",Time.GetTicksUsec());
+                GD.Print("reseting it");
+            }
             ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
-            float seconds = dist / 1000000;
+            float seconds = dist / 1000000f;
+            seconds = seconds * FPS;
             SpriteFrames frames = (SpriteFrames)resource;
             if (loop)
             {

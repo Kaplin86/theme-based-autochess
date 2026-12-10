@@ -74,6 +74,9 @@ public partial class UnitResource : Resource
 
     [ExportGroup("Config")]
     [Export]
+    public int FPS = 3;
+
+    [Export]
     public int idle_animLength = 1;
     [Export]
     public int Lattack_animLength = 1;

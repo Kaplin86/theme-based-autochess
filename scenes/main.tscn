@@ -55,6 +55,15 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_wflwt")
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_choun"]
@@ -101,6 +110,15 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_muem4"]
@@ -119,6 +137,15 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_jbj1t"]
@@ -137,6 +164,16 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
+FPS = 9
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_0wfyh"]
@@ -150,39 +187,53 @@ Vector2i(9, 9): SubResource("Resource_jbj1t")
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 
 [node name="Node2D" type="Node2D" unique_id=1368167046]
+texture_filter = 1
 
 [node name="Node" type="Node" parent="." unique_id=183078944]
 script = ExtResource("1_o5qli")
 boardState = SubResource("Resource_0wfyh")
 
 [node name="Timer" type="Timer" parent="Node" unique_id=940175402]
-wait_time = 0.1
-autostart = true
+wait_time = 0.5
 
-[node name="BoardRenderer" type="Node2D" parent="." unique_id=882401843 node_paths=PackedStringArray("engine", "boardReference")]
+[node name="BoardRenderer" type="Control" parent="." unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 773.0
+offset_bottom = 531.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
 script = ExtResource("5_tbgi4")
 engine = NodePath("../Node")
-boardReference = NodePath("Placeholder")
-
-[node name="Placeholder" type="ColorRect" parent="BoardRenderer" unique_id=551583452]
-z_index = 4
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 38.0
-offset_top = 36.0
-offset_right = 608.0
-offset_bottom = 606.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.14117648, 0.14117648, 1, 0.47843137)
+boardReference = NodePath("AspectRatioContainer/Placeholder")
+metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="BoardRenderer" unique_id=1134583731]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 offset_transform_enabled = true
 texture = ExtResource("11_ya4ey")
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="BoardRenderer" unique_id=648917071]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.04519774
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Placeholder" type="ColorRect" parent="BoardRenderer/AspectRatioContainer" unique_id=551583452]
+z_index = 4
+layout_mode = 2
+color = Color(0.14117648, 0.14117648, 1, 0.47843137)
+
+[node name="Panel" type="Panel" parent="." unique_id=1813651733]
+offset_left = 789.0
+offset_top = 6.0
+offset_right = 829.0
+offset_bottom = 46.0
 
 [connection signal="timeout" from="Node/Timer" to="Node" method="tick"]
