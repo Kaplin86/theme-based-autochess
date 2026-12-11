@@ -24,6 +24,7 @@ public partial class MainGraphEdit : GraphEdit
     {
         foreach(var thing in filepaths)
         {
+            GD.Print(thing);
             CSharpScript file = (CSharpScript)ResourceLoader.Load(thing);
             int key = GetResourceId(file.GetGlobalName());
             if (!typingToActionResourceList.ContainsKey(key))
@@ -33,6 +34,7 @@ public partial class MainGraphEdit : GraphEdit
             typingToActionResourceList[key].Add(file);
 
         }
+        GD.Print(typingToActionResourceList);
     }
 
     public void updateFilepaths()
@@ -57,6 +59,9 @@ public partial class MainGraphEdit : GraphEdit
                 }
             }
         }
+
+        NotifyPropertyListChanged();
+
     }
 
     public void _on_connection_request(StringName from, int fromport, StringName to, int toport)

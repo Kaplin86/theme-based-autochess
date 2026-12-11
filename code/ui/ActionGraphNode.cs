@@ -67,7 +67,7 @@ public partial class ActionGraphNode : GraphNode
                         PortToProperty[index] = property;
                         StringName classtype = (StringName)property["class_name"];
                         SetSlotTypeRight(index,GetResourceId(classtype));
-                    } else if ((int)property["type"] == 3)
+                    } else if ((int)property["type"] == 3) // float
                     {
                         SpinBox newbox = new SpinBox();
                         
@@ -81,11 +81,28 @@ public partial class ActionGraphNode : GraphNode
                             
                         }
 
-                        newbox.Value = 0;
+                        newbox.Value = (double)associatedResource.Get((StringName)property["name"]);
                         inline.AddChild(newbox);
                         newbox.ValueChanged += async (double newval) =>
                         {
                             associatedResource.Set((StringName)property["name"],Math.Round(newval/newbox.Step, MidpointRounding.AwayFromZero) * newbox.Step);
+                        };
+                    } else if ((int)property["type"] == 1) //bool
+                    {
+                        CheckBox newbox = new CheckBox();
+                        newbox.ButtonPressed = (bool)associatedResource.Get((StringName)property["name"]);
+                        inline.AddChild(newbox);
+                        newbox.Toggled += async (bool state) =>
+                        {
+                            associatedResource.Set((StringName)property["name"],newbox.ButtonPressed);
+                        };
+                    } else if ((int)property["type"] == 4)
+                    {
+                        LineEdit line = new LineEdit();
+                        line.Text = (string)associatedResource.Get((StringName)property["name"]);
+                        inline.AddChild(line);
+                        line.TextChanged += async (string newtext) => {
+                            associatedResource.Set((StringName)property["name"],newtext);
                         };
                     }
                    

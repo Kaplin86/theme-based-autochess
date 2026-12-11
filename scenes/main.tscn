@@ -10,7 +10,8 @@
 [ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="7_trceg"]
 [ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="8_a8y0u"]
-[ext_resource type="Texture2D" uid="uid://ws61qt5qahxh" path="res://themepacks/shapes/units/circle/assets/idle_0.png" id="11_ya4ey"]
+[ext_resource type="Shader" uid="uid://dc573l1uwqygq" path="res://visualAssets/shaders/earthbound.gdshader" id="11_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://bwtu42f0nr7o0" path="res://visualAssets/bg2.png" id="12_trceg"]
 
 [sub_resource type="Resource" id="Resource_8u0jp"]
 script = ExtResource("5_ya4ey")
@@ -55,15 +56,6 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_wflwt")
-idle_animLength = 2
-Lattack_animLength = 2
-LUattack_animLength = 0
-Uattack_animLength = 2
-RUattack_animLength = 0
-Rattack_animLength = 2
-RDattack_animLength = 0
-Dattack_animLength = 2
-LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_choun"]
@@ -110,15 +102,6 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
-idle_animLength = 2
-Lattack_animLength = 2
-LUattack_animLength = 0
-Uattack_animLength = 2
-RUattack_animLength = 0
-Rattack_animLength = 2
-RDattack_animLength = 0
-Dattack_animLength = 2
-LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_muem4"]
@@ -137,15 +120,6 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
-idle_animLength = 2
-Lattack_animLength = 2
-LUattack_animLength = 0
-Uattack_animLength = 2
-RUattack_animLength = 0
-Rattack_animLength = 2
-RDattack_animLength = 0
-Dattack_animLength = 2
-LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_jbj1t"]
@@ -164,16 +138,6 @@ PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
 Range = 1
 ability = SubResource("Resource_a8y0u")
-FPS = 9
-idle_animLength = 2
-Lattack_animLength = 2
-LUattack_animLength = 0
-Uattack_animLength = 2
-RUattack_animLength = 0
-Rattack_animLength = 2
-RDattack_animLength = 0
-Dattack_animLength = 2
-LDattack_animLength = 0
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Resource" id="Resource_0wfyh"]
@@ -186,8 +150,36 @@ Vector2i(9, 9): SubResource("Resource_jbj1t")
 })
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 
-[node name="Node2D" type="Node2D" unique_id=1368167046]
+[sub_resource type="Gradient" id="Gradient_a8y0u"]
+offsets = PackedFloat32Array(0.0014450867, 0.54479766, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.54, 0.39258, 0.11880002, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_choun"]
+gradient = SubResource("Gradient_a8y0u")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jkv2x"]
+shader = ExtResource("11_eb6dy")
+shader_parameter/screen_height = 640.0
+shader_parameter/amplitude = 0.075
+shader_parameter/frequency = 10.0
+shader_parameter/speed = 0.3
+shader_parameter/amplitude_vertical = 0.0
+shader_parameter/frequency_vertical = 0.0
+shader_parameter/speed_vertical = 0.0
+shader_parameter/scroll_direction = Vector2(0, 0)
+shader_parameter/scrolling_speed = 0.08
+shader_parameter/enable_palette_cycling = true
+shader_parameter/palette = SubResource("GradientTexture2D_choun")
+shader_parameter/palette_speed = 0.1
+
+[node name="Node2D" type="Control" unique_id=508522527]
 texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Node" type="Node" parent="." unique_id=183078944]
 script = ExtResource("1_o5qli")
@@ -196,26 +188,30 @@ boardState = SubResource("Resource_0wfyh")
 [node name="Timer" type="Timer" parent="Node" unique_id=940175402]
 wait_time = 0.5
 
-[node name="BoardRenderer" type="Control" parent="." unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference")]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 773.0
-offset_bottom = 531.0
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=31144679]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=2138086387]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.1
+
+[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference")]
+layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 3.97
 script = ExtResource("5_tbgi4")
-engine = NodePath("../Node")
+engine = NodePath("../../../Node")
 boardReference = NodePath("AspectRatioContainer/Placeholder")
 metadata/_edit_use_anchors_ = true
 
-[node name="TextureRect" type="TextureRect" parent="BoardRenderer" unique_id=1134583731]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-offset_transform_enabled = true
-texture = ExtResource("11_ya4ey")
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="BoardRenderer" unique_id=648917071]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer" unique_id=648917071]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.04519774
@@ -225,15 +221,53 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Placeholder" type="ColorRect" parent="BoardRenderer/AspectRatioContainer" unique_id=551583452]
+[node name="Placeholder" type="ColorRect" parent="HBoxContainer/VBoxContainer/BoardRenderer/AspectRatioContainer" unique_id=551583452]
 z_index = 4
 layout_mode = 2
 color = Color(0.14117648, 0.14117648, 1, 0.47843137)
 
-[node name="Panel" type="Panel" parent="." unique_id=1813651733]
-offset_left = 789.0
-offset_top = 6.0
-offset_right = 829.0
-offset_bottom = 46.0
+[node name="Panel" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=160297650]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_bottom = 3
+
+[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/Panel" unique_id=322626714]
+layout_mode = 2
+
+[node name="Panel" type="SubViewportContainer" parent="HBoxContainer" unique_id=331238447]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/Panel" unique_id=1021852742]
+size = Vector2i(371, 648)
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1184619419]
+material = SubResource("ShaderMaterial_jkv2x")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("12_trceg")
+
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Panel/SubViewport/TextureRect" unique_id=1940659996]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Button" type="Button" parent="HBoxContainer/Panel/SubViewport" unique_id=12973156]
+offset_left = 156.0
+offset_top = 520.0
+offset_right = 202.0
+offset_bottom = 564.0
+text = "Spot 1"
 
 [connection signal="timeout" from="Node/Timer" to="Node" method="tick"]

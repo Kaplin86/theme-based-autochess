@@ -5,6 +5,15 @@
 [ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="2_4sji4"]
 [ext_resource type="Script" uid="uid://bt7guixp67r2s" path="res://code/ui/ActionGraphExport.cs" id="5_jgdop"]
 
+[sub_resource type="DPITexture" id="DPITexture_jfc3c"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
+"
+
+[sub_resource type="Theme" id="Theme_jfc3c"]
+CheckBox/colors/checkbox_checked_color = Color(0.28235295, 1, 0, 1)
+CheckBox/colors/checkbox_unchecked_color = Color(4.6613135, 0, 0, 1)
+CheckBox/icons/unchecked = SubResource("DPITexture_jfc3c")
+
 [sub_resource type="Resource" id="Resource_jfc3c"]
 script = ExtResource("2_4sji4")
 metadata/_custom_type_script = "uid://doou6n0u8ffa2"
@@ -16,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_jfc3c")
 
 [node name="GraphEdit" type="GraphEdit" parent="." unique_id=2005535370]
 layout_mode = 1
@@ -33,7 +43,7 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
-filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/GetHolderStat.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0
@@ -86,6 +96,11 @@ fileDialog = NodePath("FileDialog")
 access = 2
 filters = PackedStringArray("*.tres")
 use_native_dialog = true
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1522430177]
+layout_mode = 0
+offset_right = 68.5
+offset_bottom = 31.0
 
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]

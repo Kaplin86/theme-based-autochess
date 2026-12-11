@@ -19,6 +19,9 @@ public partial class BoardRenderer : Control
 
     GlobalAccess global;
 
+    Dictionary bgdata;
+    TextureRect bgText;
+
     Godot.Collections.Dictionary<UnitResource,TextureRect> boardResToNode = [];
 
     public override async void _Ready()
@@ -28,6 +31,7 @@ public partial class BoardRenderer : Control
 
         makeBG("shapes",0);
         boardReference.Resized += updateBoardLayout;
+        ((Control)boardReference.GetParent()).Resized += updateBoardLayout;
     }
 
     public override void _Process(double delta)
@@ -42,27 +46,27 @@ public partial class BoardRenderer : Control
         boardSize = (Vector2I)sizing.Size;
         boardPos = (Vector2I)sizing.GlobalPosition;
 
-        Dictionary data = (Dictionary)global.getThemepackFileAsDictionary(themepack,"stagedata")[num.ToString()];
+        bgdata = (Dictionary)global.getThemepackFileAsDictionary(themepack,"stagedata")[num.ToString()];
 
-        float horizontalImageSize = Math.Abs((float)data.GetValueOrDefault("boardTopX",0) - (float)data.GetValueOrDefault("boardBottomX",0));
-        float verticalImageSize = Math.Abs((float)data.GetValueOrDefault("boardTopY",0) - (float)data.GetValueOrDefault("boardBottomY",0));
+        float horizontalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopX",0) - (float)bgdata.GetValueOrDefault("boardBottomX",0));
+        float verticalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopY",0) - (float)bgdata.GetValueOrDefault("boardBottomY",0));
 
-        TextureRect rect = new TextureRect();
-        var stageImageData = global.getThemepackVisualAsset(themepack,"stages/" + num.ToString(),(int)data.GetValueOrDefault("frames",1));
+        bgText = new TextureRect();
+        var stageImageData = global.getThemepackVisualAsset(themepack,"stages/" + num.ToString(),(int)bgdata.GetValueOrDefault("frames",1));
         GetTree().ProcessFrame += () =>
         {
-            rect.Texture = global.extractTextureFromThemepackFile(stageImageData,true,false, (float)data.GetValueOrDefault("fps",1));
+            bgText.Texture = global.extractTextureFromThemepackFile(stageImageData,true,false, (float)bgdata.GetValueOrDefault("fps",1));
             //GD.Print("im background, and im using ", stageImageData, " which gives ", global.extractTextureFromThemepackFile(stageImageData));
         };
 
         float horizontalMult = boardSize.X / horizontalImageSize;
         float verticalMult = boardSize.Y / verticalImageSize;
-        rect.Scale = new Vector2(horizontalMult,verticalMult);
+        bgText.Scale = new Vector2(horizontalMult,verticalMult);
 
-        Vector2 newPos = new Vector2((float)data.GetValueOrDefault("boardTopX",0) * horizontalMult,(float)data.GetValueOrDefault("boardTopY",0) * verticalMult);
+        Vector2 newPos = new Vector2((float)bgdata.GetValueOrDefault("boardTopX",0) * horizontalMult,(float)bgdata.GetValueOrDefault("boardTopY",0) * verticalMult);
 
-        rect.GlobalPosition = -newPos + boardPos;
-        AddChild(rect);
+        bgText.GlobalPosition = -newPos + boardPos;
+        AddChild(bgText);
 
     }
 
@@ -71,6 +75,19 @@ public partial class BoardRenderer : Control
         Control sizing = boardReference;
         boardSize = (Vector2I)sizing.Size;
         boardPos = (Vector2I)sizing.GlobalPosition;
+        GD.Print(boardPos);
+        
+        float horizontalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopX",0) - (float)bgdata.GetValueOrDefault("boardBottomX",0));
+        float verticalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopY",0) - (float)bgdata.GetValueOrDefault("boardBottomY",0));
+
+        float horizontalMult = boardSize.X / horizontalImageSize;
+        float verticalMult = boardSize.Y / verticalImageSize;
+
+        bgText.Scale = new Vector2(horizontalMult,verticalMult);
+
+        Vector2 newPos = new Vector2((float)bgdata.GetValueOrDefault("boardTopX",0) * horizontalMult,(float)bgdata.GetValueOrDefault("boardTopY",0) * verticalMult);
+        bgText.GlobalPosition = -newPos + boardPos;
+
     }
 
     public void runUnitRender()

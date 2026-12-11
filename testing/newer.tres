@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+
+[ext_resource type="Script" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_lacdp"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_r37fx"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_q45hy"]
+
+[sub_resource type="Resource" id="Resource_iog3s"]
+script = ExtResource("1_lacdp")
+statName = "MagicPower"
+treatAsMultiplier = true
+
+[sub_resource type="Resource" id="Resource_qrgv8"]
+script = ExtResource("2_r37fx")
+damage = SubResource("Resource_iog3s")
+
+[resource]
+script = ExtResource("3_q45hy")
+action = SubResource("Resource_qrgv8")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"
