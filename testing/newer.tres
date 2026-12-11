@@ -1,8 +1,8 @@
-[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://dok2g6c6dj8oj"]
 
-[ext_resource type="Script" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_lacdp"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_r37fx"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_q45hy"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_lacdp"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_r37fx"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_q45hy"]
 
 [sub_resource type="Resource" id="Resource_iog3s"]
 script = ExtResource("1_lacdp")

@@ -20,6 +20,7 @@ public partial class ActionGraphNode : GraphNode
     public override async void _Ready()
     {
         setup();
+        Resizable = true;
     }
 
     public void setup()
@@ -100,6 +101,7 @@ public partial class ActionGraphNode : GraphNode
                     {
                         LineEdit line = new LineEdit();
                         line.Text = (string)associatedResource.Get((StringName)property["name"]);
+                        line.ExpandToTextLength = true;
                         inline.AddChild(line);
                         line.TextChanged += async (string newtext) => {
                             associatedResource.Set((StringName)property["name"],newtext);

@@ -1,10 +1,10 @@
 {
-    "0":{
-        "frames":2,
-        "fps":1,
-        "boardTopX":234,
-        "boardTopY":149,
-        "boardBottomX":545,
-        "boardBottomY":459
-    }
+	"0":{
+		"frames":2,
+		"fps":1,
+		"boardTopX":234,
+		"boardTopY":149,
+		"boardBottomX":545,
+		"boardBottomY":459
+	}
 }

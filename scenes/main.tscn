@@ -242,7 +242,9 @@ size_flags_horizontal = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="HBoxContainer/Panel" unique_id=1021852742]
+handle_input_locally = false
 size = Vector2i(371, 648)
+render_target_update_mode = 4
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1184619419]
 material = SubResource("ShaderMaterial_jkv2x")

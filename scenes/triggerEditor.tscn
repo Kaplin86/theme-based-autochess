@@ -101,6 +101,8 @@ use_native_dialog = true
 layout_mode = 0
 offset_right = 68.5
 offset_bottom = 31.0
+text = "gfshfghfsghsfgh"
+expand_to_text_length = true
 
 [connection signal="connection_from_empty" from="GraphEdit" to="GraphEdit" method="_on_connection_from_empty"]
 [connection signal="connection_request" from="GraphEdit" to="GraphEdit" method="_on_connection_request"]
