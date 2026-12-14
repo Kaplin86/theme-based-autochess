@@ -10,6 +10,9 @@ public partial class UnitResource : Resource
     public string Name = "";
 
     [Export]
+    public Array<string> Synergies = [];
+
+    [Export]
     public string AbilityName = "";
 
     [Export(PropertyHint.MultilineText)]

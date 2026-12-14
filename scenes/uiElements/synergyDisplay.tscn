@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://pd1xdd3nrlm4"]
+
+[ext_resource type="Script" uid="uid://ctbgepq5d4ks2" path="res://code/ui/SynergyElementDisplay.cs" id="1_j81wx"]
+[ext_resource type="Resource" uid="uid://d4ggrvaw6vi8v" path="res://themepacks/shapes/synergies/spherical.tres" id="2_6mvdi"]
+[ext_resource type="Texture2D" uid="uid://x3bnbeum3sa7" path="res://themepacks/shapes/synergies/spherical.png" id="3_5aofw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mvdi"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.60784316, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 3
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Theme" id="Theme_phhuk"]
+Label/colors/font_color = Color(0.85, 0.85, 0.85, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 5
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_6mvdi")
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1006123389]
+texture_filter = 1
+offset_right = 198.0
+offset_bottom = 68.0
+theme = SubResource("Theme_phhuk")
+script = ExtResource("1_j81wx")
+synergy = ExtResource("2_6mvdi")
+currentTier = 5
+mainColor = Color(0.60784316, 1, 1, 1)
+secondaryColor = Color(0.85, 0.85, 0.85, 1)
+
+[node name="Central" type="HBoxContainer" parent="." unique_id=196270108]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="IconAndBigNum" type="HBoxContainer" parent="Central" unique_id=153796978]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Central/IconAndBigNum" unique_id=1160776783]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("3_5aofw")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Central/IconAndBigNum" unique_id=1540707317]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 41
+text = "5"
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Central" unique_id=1456582627]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tiers" type="HBoxContainer" parent="Central/HBoxContainer" unique_id=337888313]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Central/HBoxContainer" unique_id=234225040]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Central/HBoxContainer" unique_id=791695946]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 6
+text = "Spherical"
+horizontal_alignment = 1

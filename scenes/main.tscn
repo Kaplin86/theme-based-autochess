@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="7_trceg"]
 [ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="8_a8y0u"]
+[ext_resource type="Script" uid="uid://ldsddhfh2q1v" path="res://code/ui/TeamSynergyDisplay.cs" id="11_a8y0u"]
 [ext_resource type="Shader" uid="uid://dc573l1uwqygq" path="res://visualAssets/shaders/earthbound.gdshader" id="11_eb6dy"]
 [ext_resource type="Texture2D" uid="uid://bwtu42f0nr7o0" path="res://visualAssets/bg2.png" id="12_trceg"]
 
@@ -181,12 +182,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Node" type="Node" parent="." unique_id=183078944]
+[node name="Engine" type="Node" parent="." unique_id=183078944]
 script = ExtResource("1_o5qli")
 boardState = SubResource("Resource_0wfyh")
 
-[node name="Timer" type="Timer" parent="Node" unique_id=940175402]
+[node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
+autostart = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=31144679]
 layout_mode = 1
@@ -207,24 +209,42 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 3.97
 script = ExtResource("5_tbgi4")
-engine = NodePath("../../../Node")
-boardReference = NodePath("AspectRatioContainer/Placeholder")
+engine = NodePath("../../../Engine")
+boardReference = NodePath("VBoxContainer/BoardRow/BoardPositioner/Placeholder")
 metadata/_edit_use_anchors_ = true
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer" unique_id=648917071]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer" unique_id=241582393]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.04519774
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-metadata/_edit_use_anchors_ = true
 
-[node name="Placeholder" type="ColorRect" parent="HBoxContainer/VBoxContainer/BoardRenderer/AspectRatioContainer" unique_id=551583452]
+[node name="Spacer" type="Control" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer" unique_id=318629733]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.08
+
+[node name="BoardRow" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer" unique_id=205583916]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BoardPositioner" type="AspectRatioContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=648917071]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.59
+
+[node name="Placeholder" type="ColorRect" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/BoardPositioner" unique_id=551583452]
 z_index = 4
 layout_mode = 2
 color = Color(0.14117648, 0.14117648, 1, 0.47843137)
+
+[node name="SynergyContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=62650849]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("11_a8y0u")
 
 [node name="Panel" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=160297650]
 layout_mode = 2
@@ -272,4 +292,28 @@ offset_right = 202.0
 offset_bottom = 564.0
 text = "Spot 1"
 
-[connection signal="timeout" from="Node/Timer" to="Node" method="tick"]
+[node name="Button2" type="Button" parent="HBoxContainer/Panel/SubViewport" unique_id=1822991890]
+offset_left = 156.0
+offset_top = 309.0
+offset_right = 213.0
+offset_bottom = 353.0
+text = "Spot 1"
+
+[node name="Button3" type="Button" parent="HBoxContainer/Panel/SubViewport" unique_id=923870887]
+offset_left = 156.0
+offset_top = 89.0
+offset_right = 213.0
+offset_bottom = 133.0
+text = "Spot 1"
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel/SubViewport" unique_id=2066483322]
+offset_left = 47.0
+offset_top = 140.99997
+offset_right = 263.0
+offset_bottom = 215.99997
+scale = Vector2(1.1963865, 1.8823503)
+text = "this space right here doesnt
+work this ship.
+Q_Q"
+
+[connection signal="timeout" from="Engine/Timer" to="Engine" method="tick"]

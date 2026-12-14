@@ -44,6 +44,13 @@ public partial class AutochessEngine : Node
 		boardState = (BoardStateResource)beforeBattleState.DuplicateDeep(Resource.DeepDuplicateMode.All);
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Start();
+
+		foreach (UnitResource unit in boardState.unitPositioning.Values)
+		{
+			TriggerContext context = new TriggerContext();
+			context.addData("hostUnit",unit);
+			unit.fireTriggers<OnCombatStart>(context);
+		} 
 	}
 
 	public void tick()

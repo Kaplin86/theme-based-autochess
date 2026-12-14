@@ -11,16 +11,26 @@ public partial class SynergyResource : Resource
 {
     
     [Export]
-    string name = "";
+    public string name = "";
     
     [Export(PropertyHint.MultilineText)]
-    string mainDescription = "";
+    public string mainDescription = "";
 
     [Export]
-    Godot.Collections.Dictionary<int, Godot.Collections.Dictionary<string, Variant> > synergyProperties = [];
+    public Texture2D icon;
 
     [Export]
-    int newTarget = 0;
+    public Color mainColor;
+
+    [Export]
+    public Color secondaryColor;
+
+    [Export]
+    public Godot.Collections.Dictionary<int, Godot.Collections.Dictionary<string, Variant> > synergyProperties = [];
+
+    [Export]
+    public int newTarget = 0;
+
 
     [ExportToolButton("Add New Row")]
     public Callable NewRow => Callable.From(addNewRow);

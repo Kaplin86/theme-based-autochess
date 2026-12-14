@@ -1,9 +1,111 @@
 [gd_resource type="Resource" script_class="SynergyResource" format=3 uid="uid://d4ggrvaw6vi8v"]
 
 [ext_resource type="Script" uid="uid://rcpgcdu8x1qh" path="res://code/resources/SynergyResource.cs" id="1_kue5v"]
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="1_w0cfq"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="2_jmiqm"]
+[ext_resource type="Script" uid="uid://bb084xh2r7pyb" path="res://code/resources/effectsystem/actions/StatChangeAction.cs" id="3_rb8g8"]
+[ext_resource type="Script" uid="uid://cse4k3yj8o6hh" path="res://code/resources/effectsystem/targetingTypes/TriggerHostTarget.cs" id="4_1dv2a"]
+[ext_resource type="Script" uid="uid://cmlemv8eq3vbr" path="res://code/resources/effectsystem/triggers/OnCombatStart.cs" id="5_sqxoj"]
+[ext_resource type="Texture2D" uid="uid://x3bnbeum3sa7" path="res://themepacks/shapes/synergies/spherical.png" id="6_jmiqm"]
+
+[sub_resource type="Resource" id="Resource_xxjk7"]
+script = ExtResource("2_jmiqm")
+value = 0.099975586
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_vbxv3"]
+script = ExtResource("4_1dv2a")
+metadata/_custom_type_script = "uid://cse4k3yj8o6hh"
+
+[sub_resource type="Resource" id="Resource_rnmpo"]
+script = ExtResource("3_rb8g8")
+target = SubResource("Resource_vbxv3")
+stat = "Walkspeed"
+change = SubResource("Resource_xxjk7")
+metadata/_custom_type_script = "uid://bb084xh2r7pyb"
+
+[sub_resource type="Resource" id="Resource_p3xhw"]
+script = ExtResource("5_sqxoj")
+action = SubResource("Resource_rnmpo")
+metadata/_custom_type_script = "uid://cmlemv8eq3vbr"
+
+[sub_resource type="Resource" id="Resource_npmgr"]
+script = ExtResource("2_jmiqm")
+value = 0.19995117
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_5wde7"]
+script = ExtResource("4_1dv2a")
+metadata/_custom_type_script = "uid://cse4k3yj8o6hh"
+
+[sub_resource type="Resource" id="Resource_qxcq3"]
+script = ExtResource("3_rb8g8")
+target = SubResource("Resource_5wde7")
+stat = "Walkspeed"
+change = SubResource("Resource_npmgr")
+metadata/_custom_type_script = "uid://bb084xh2r7pyb"
+
+[sub_resource type="Resource" id="Resource_s53fc"]
+script = ExtResource("5_sqxoj")
+action = SubResource("Resource_qxcq3")
+metadata/_custom_type_script = "uid://cmlemv8eq3vbr"
+
+[sub_resource type="Resource" id="Resource_w0cfq"]
+script = ExtResource("2_jmiqm")
+value = 0.3499756
+metadata/_custom_type_script = "uid://dg5kpcgyl4y1b"
+
+[sub_resource type="Resource" id="Resource_jmiqm"]
+script = ExtResource("4_1dv2a")
+metadata/_custom_type_script = "uid://cse4k3yj8o6hh"
+
+[sub_resource type="Resource" id="Resource_rb8g8"]
+script = ExtResource("3_rb8g8")
+target = SubResource("Resource_jmiqm")
+stat = "Walkspeed"
+change = SubResource("Resource_w0cfq")
+metadata/_custom_type_script = "uid://bb084xh2r7pyb"
+
+[sub_resource type="Resource" id="Resource_1dv2a"]
+script = ExtResource("5_sqxoj")
+action = SubResource("Resource_rb8g8")
+metadata/_custom_type_script = "uid://cmlemv8eq3vbr"
 
 [resource]
 script = ExtResource("1_kue5v")
 name = "Spherical"
 mainDescription = "Spherical units \"Roll Into Action\", gaining additional movement speed on combat start."
+icon = ExtResource("6_jmiqm")
+mainColor = Color(0.60784316, 1, 1, 1)
+secondaryColor = Color(0.85, 0.85, 0.85, 1)
+synergyProperties = Dictionary[int, Dictionary]({
+2: Dictionary[String, Variant]({
+"description": "Gain 10 Additional Movement Speed",
+"effects": Array[ExtResource("1_w0cfq")]([SubResource("Resource_p3xhw")]),
+"title": "Roll Out!"
+}),
+4: Dictionary[String, Variant]({
+"description": "Gain 20 Additional Movement Speed",
+"effects": Array[ExtResource("1_w0cfq")]([SubResource("Resource_s53fc")]),
+"title": "Speeding Up"
+}),
+6: Dictionary[String, Variant]({
+"description": "Gain 35 Additional Movement Speed",
+"effects": Array[ExtResource("1_w0cfq")]([SubResource("Resource_1dv2a")]),
+"title": "Spinning Spinning!"
+})
+})
+newTarget = 6
+2/RemoveSynergyMark = Callable()
+2/description = "Gain 10 Additional Movement Speed"
+2/effects = Array[ExtResource("1_w0cfq")]([SubResource("Resource_p3xhw")])
+2/title = "Roll Out!"
+4/RemoveSynergyMark = Callable()
+4/description = "Gain 20 Additional Movement Speed"
+4/effects = Array[ExtResource("1_w0cfq")]([SubResource("Resource_s53fc")])
+4/title = "Speeding Up"
+6/RemoveSynergyMark = Callable()
+6/description = "Gain 35 Additional Movement Speed"
+6/effects = Array[ExtResource("1_w0cfq")]([SubResource("Resource_1dv2a")])
+6/title = "Spinning Spinning!"
 metadata/_custom_type_script = "uid://rcpgcdu8x1qh"
