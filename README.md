@@ -2,12 +2,11 @@
 
 A Godot 4.7 CSharp auto chess game where, over a match, random theme packs are thrown in that add new units, synergies, and items.
 
-![Main Menu Screen](mainmenu.PNG)
+![Main Menu Screen](gameplay.PNG)
 
 ## Controls
-Temperary Main View:
-- Do Frame Button - Progresses the autochess simulation
-- Randomize - Puts 7 random units on the field
+Cool Autochess Engine Demonstration:
+- Nothing! Automatic.
 Action tree Editor:
 - Drag out from right slots on nodes - Creates a new node or attaches it to another
 

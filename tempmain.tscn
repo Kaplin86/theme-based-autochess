@@ -1,9 +1,70 @@
-[gd_scene format=3 uid="uid://db42775gq2avk"]
+[gd_scene format=3 uid="uid://di56awg6ogaqw"]
 
-[node name="Control" type="Control" unique_id=1009223362]
-layout_mode = 3
+[ext_resource type="Script" uid="uid://co18hrgt6wtx" path="res://code/ui/TempDisplay.cs" id="9_85g3d"]
+
+[sub_resource type="Gradient" id="Gradient_tbgi4"]
+colors = PackedColorArray(0.67058825, 0, 0, 1, 0.45, 0, 0.029999971, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mltvj"]
+gradient = SubResource("Gradient_tbgi4")
+
+[node name="Node2D" type="Node2D" unique_id=1368167046 node_paths=PackedStringArray("rotater")]
+script = ExtResource("9_85g3d")
+rotater = NodePath("TextureRect")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1665166650]
+offset_left = 567.00006
+offset_top = 330.0
+offset_right = 1204.0
+offset_bottom = 1021.0
+rotation = 0.75864774
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -0.5)
+offset_transform_scale = Vector2(2.74, 2.74)
+texture = SubResource("GradientTexture2D_mltvj")
+
+[node name="Panel" type="Panel" parent="." unique_id=282051181]
+offset_left = 387.0
+offset_top = 6.0
+offset_right = 809.0
+offset_bottom = 83.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=593561659]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 23
+text = "kaplins cool theme based auto chess"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1265053558]
+offset_left = 158.0
+offset_top = 90.0
+offset_right = 1036.0
+offset_bottom = 373.0
+text = "Second week in. I dont have gameplay yet. This week ive worked on a lot more underlying processes and features.
+Such as loading units from theme packs, and figuring out how animations
+should be handled.
+You can play around with the \"Super Use Friendly Wacky programming-esque language thing\" that will work with
+items and abilities. They work but its hard to notice it inside of the demonstration."
+
+[node name="Button2" type="Button" parent="." unique_id=409400105]
+offset_left = 758.0
+offset_top = 569.0
+offset_right = 969.0
+offset_bottom = 600.0
+text = "TRIGGER / ACTION EDITOR"
+
+[node name="Button3" type="Button" parent="." unique_id=971498136]
+offset_left = 184.0
+offset_top = 576.0
+offset_right = 395.0
+offset_bottom = 607.0
+text = "DEMONSTRATION"
+
+[connection signal="pressed" from="Button2" to="." method="change1"]
+[connection signal="pressed" from="Button3" to="." method="change2"]

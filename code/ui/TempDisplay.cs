@@ -2,22 +2,24 @@ using Godot;
 using System;
 using System.IO;
 
-public partial class TempDisplay : RichTextLabel
+public partial class TempDisplay : Node
 {
-    [Export]
-    AutochessEngine engine;
 
     [Export]
     Control rotater;
 
     public override void _Process(double delta)
     {
-        Text = engine.boardState.ToString();
         rotater.Rotation += (float)(delta * 1.2);
     }
 
-    public void change()
+    public void change1()
     {
         GetTree().ChangeSceneToFile("scenes/triggerEditor.tscn");
+    }
+
+    public void change2()
+    {
+        GetTree().ChangeSceneToFile("scenes/main.tscn");
     }
 }
