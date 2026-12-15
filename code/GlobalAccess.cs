@@ -149,6 +149,7 @@ public partial class GlobalAccess : Node
     public override void _Ready()
     {
         addedSynergies["spherical"] = (SynergyResource)GD.Load("res://themepacks/shapes/synergies/spherical.tres");
+        addedSynergies["simplistic"] = (SynergyResource)GD.Load("res://themepacks/shapes/synergies/simplistic.tres");
     }
 
 

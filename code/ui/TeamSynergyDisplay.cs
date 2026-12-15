@@ -32,8 +32,7 @@ public partial class TeamSynergyDisplay : VBoxContainer
 
         foreach (string synergy in SynergyToCount.Keys)
         {
-            GD.Print(synergy);
-            GD.Print(global.addedSynergies);
+           
             if (!global.addedSynergies.ContainsKey(synergy))
             {
                 continue;

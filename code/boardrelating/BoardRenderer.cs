@@ -31,6 +31,11 @@ public partial class BoardRenderer : Control
 
         makeBG("shapes",0);
         boardReference.Resized += updateBoardLayout;
+        GetTree().Root.SizeChanged += async () =>
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            updateBoardLayout();
+        };
         ((Control)boardReference.GetParent()).Resized += updateBoardLayout;
     }
 

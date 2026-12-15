@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SynergyResource" format=3 uid="uid://ct7ay7mahq72u"]
+
+[ext_resource type="Script" uid="uid://rcpgcdu8x1qh" path="res://code/resources/SynergyResource.cs" id="1_r6w1x"]
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="1_uyihn"]
+[ext_resource type="Texture2D" uid="uid://17krdpnuuo4q" path="res://themepacks/shapes/synergies/simplistic.png" id="2_jblff"]
+
+[resource]
+script = ExtResource("1_r6w1x")
+name = "Simplistic"
+mainDescription = "Simplistic units gain additional Attack at combat start for each empty space surrounding them."
+icon = ExtResource("2_jblff")
+mainColor = Color(1, 1, 1, 1)
+secondaryColor = Color(0.7, 0.7, 0.7, 1)
+synergyProperties = Dictionary[int, Dictionary]({
+3: Dictionary[String, Variant]({
+"description": "description for 3",
+"effects": Array[ExtResource("1_uyihn")]([]),
+"title": "title for 3"
+})
+})
+newTarget = 3
+3/RemoveSynergyMark = Callable()
+3/title = "title for 3"
+3/description = "description for 3"
+3/effects = Array[ExtResource("1_uyihn")]([])
+metadata/_custom_type_script = "uid://rcpgcdu8x1qh"
