@@ -91,6 +91,7 @@ metadata/_custom_type_script = "uid://da1dlo6641w68"
 resource_local_to_scene = true
 script = ExtResource("3_jyhfs")
 Name = "Circle"
+Synergies = Array[String](["spherical"])
 AbilityName = "Roll Over"
 AbilityDescription = "Deal 30 Magic Damage to the main enemy."
 themepack = "shapes"
@@ -242,15 +243,13 @@ z_index = 4
 layout_mode = 2
 color = Color(0.14117648, 0.14117648, 1, 0.47843137)
 
-[node name="SynergyContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=62650849]
+[node name="SynergyContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=62650849 node_paths=PackedStringArray("engine")]
 z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("11_a8y0u")
-
-[node name="PanelContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/SynergyContainer" unique_id=1006123389 instance=ExtResource("12_jkv2x")]
-layout_mode = 2
-currentTier = 4
+engine = NodePath("../../../../../../Engine")
+synergyDisplay = ExtResource("12_jkv2x")
 
 [node name="Panel" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=160297650]
 layout_mode = 2

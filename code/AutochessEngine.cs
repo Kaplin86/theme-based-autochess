@@ -42,6 +42,7 @@ public partial class AutochessEngine : Node
 	public void start()
 	{
 		boardState = (BoardStateResource)beforeBattleState.DuplicateDeep(Resource.DeepDuplicateMode.All);
+		boardState.synergyUpdateFire();
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Start();
 

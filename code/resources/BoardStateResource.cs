@@ -9,11 +9,21 @@ using System.Collections.Generic;
 [GlobalClass]
 public partial class BoardStateResource : Resource
 {
+
+    [Signal]
+    public delegate void SynergyUpdateEventHandler();
+
     [Export]
     public Godot.Collections.Dictionary<Godot.Vector2I,UnitResource> unitPositioning = [];
 
     [Export]
     public Godot.Vector2I Size = new Vector2I(10,10);
+
+    public void synergyUpdateFire()
+    {
+        EmitSignal(SignalName.SynergyUpdate);
+    }
+
 
     public int IsCleared() // Returns -1 if not cleared, otherwise, returns the team number
     {

@@ -43,7 +43,7 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
-filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/GetHolderStat.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/actions/StatChangeAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/targetingTypes/TriggerHostTarget.cs", "res://code/resources/effectsystem/triggers/OnCombatStart.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/GetHolderStat.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0

@@ -9,6 +9,9 @@ using System.Linq.Expressions;
 [GlobalClass]
 public partial class GlobalAccess : Node
 {
+
+    public Dictionary<string,SynergyResource> addedSynergies = [];
+
     public string getThemepackFolder(string themepack)
     {
         if (ResourceLoader.ListDirectory("res://themepacks/").Contains(themepack+"/"))
@@ -142,5 +145,11 @@ public partial class GlobalAccess : Node
     {
         throw new NotImplementedException();
     }
+
+    public override void _Ready()
+    {
+        addedSynergies["spherical"] = (SynergyResource)GD.Load("res://themepacks/shapes/synergies/spherical.tres");
+    }
+
 
 }
