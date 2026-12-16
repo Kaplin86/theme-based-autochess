@@ -1,0 +1,214 @@
+using Godot;
+using Godot.Collections;
+using System;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.InteropServices.Marshalling;
+
+public partial class GameloopManager : Node
+{
+    [Export]
+    AutochessEngine engine;
+    GlobalAccess global;
+
+    public enum state
+    {
+        ChoosingNode,
+        Battle,
+        InNode,
+    }
+
+    public state currentState = state.ChoosingNode;
+
+    [Export]
+    SubViewport sideScreen;
+
+    [Export]
+    public string currentThemePack;
+
+    const float nodeSizeRatio = 0.08f;
+
+    public Array<Array<Button>> rowToNodes = [];
+
+    public Dictionary<Button,Array<Button>> treeConnections = [];
+
+    public override async void _Ready()
+    {
+        global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
+        makeTree();
+        makeTreeConnections();
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        renderTree();
+    }
+
+    public void makeTree()
+    {
+        foreach (Node node in sideScreen.GetChildren())
+        {
+            if (node is TextureRect || node.Name.ToString().Contains("!"))
+            {
+               continue; 
+            }
+            node.QueueFree();
+        }
+
+        Button root = makeTreeNode(new Vector2(0.5f,0.9f));
+        root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
+        root.ExpandIcon = true;
+
+        int count = 3;
+        int maxwidth = 3;
+
+        float currentY = 0.9f;
+
+        for (int row = 0; row < count; row++)
+        {
+
+            int rowCount = (int)(GD.Randi() % maxwidth) + 1;
+
+            currentY -= 0.20f;
+
+            Array<Button> rowArr = [];
+
+            for (int num = 0; num < rowCount; num++)
+            {
+                float posePercent = num / (float)Math.Max(1,rowCount - 1);
+                if (rowCount == 1) posePercent = 0.5f;
+                float offset = (float)Mathf.Lerp(-0.3,0.3,posePercent);
+                Button newbutton = makeTreeNode(new Vector2(0.5f + offset,currentY));
+                newbutton.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
+                newbutton.ExpandIcon = true;
+                rowArr.Add(newbutton);
+            }
+            rowToNodes.Add(rowArr);
+            
+        }
+
+        GD.Print(currentY);
+
+        Button end = makeTreeNode(new Vector2(0.5f,0.1f));
+        root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
+        root.ExpandIcon = true;
+
+    }
+
+    public Button makeTreeNode(Vector2 pos)
+    {
+        AspectRatioContainer container = new AspectRatioContainer();
+        container.SetAnchor(Side.Bottom,pos.Y + nodeSizeRatio / 2);
+        container.SetAnchor(Side.Top,pos.Y - nodeSizeRatio / 2);
+        container.SetAnchor(Side.Left,pos.X - nodeSizeRatio);
+        container.SetAnchor(Side.Right,pos.X + nodeSizeRatio);
+
+        Button newButton = new Button();
+        newButton.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
+        sideScreen.AddChild(container);
+        container.AddChild(newButton);
+        return newButton;
+    }
+
+    public void makeTreeConnections()
+    {
+        for (int row = 0; row < rowToNodes.Count - 1;row++)
+        {
+            GD.Print("im doing row ", row, " which has a count of ", rowToNodes[row].Count, rowToNodes);
+            int columnCountAfter = rowToNodes[row + 1].Count;
+            int columnCountNow = rowToNodes[row].Count;
+
+            Array<Button> eligableNodes = rowToNodes[row+1].Duplicate();
+
+            for (int column = 0; column < rowToNodes[row].Count; column ++)
+            {
+                Button relevant = rowToNodes[row][column];
+
+                if (columnCountNow == 1 || columnCountAfter == 1)
+                {
+                    Array<Button> nodes = [];
+                    foreach (Button button in rowToNodes[row+1])
+                    {
+                        nodes.Add(button);
+                    }
+                    treeConnections[relevant] = nodes;
+                }
+
+                if (columnCountNow == 2 && columnCountAfter == 2)
+                {
+                    Array<Button> nodes = [];
+                    nodes.Add(rowToNodes[row+1][column]);
+                    if (GD.Randf() <= 0.5f)
+                    {
+                        nodes.Add(rowToNodes[row+1][ (column + 1)%2]);
+                    }
+                    treeConnections[relevant] = nodes;
+                }
+
+                if (columnCountNow == 2 && columnCountAfter == 3)
+                {
+                    Array<Button> nodes = [];
+                    Array<Button> unusedNodesTemp = rowToNodes[row+1].Duplicate();
+                    Button guaranteed = eligableNodes[(int)(column * 2f)];
+                    nodes.Add(guaranteed);
+                    if (GD.Randf() <= 0.5f)
+                    {
+                        Button second = unusedNodesTemp[0];
+                        nodes.Add(second);
+                    }
+                    treeConnections[relevant] = nodes;
+                }
+
+                if (columnCountNow == 3 && columnCountAfter == 2)
+                {
+                    Array<Button> nodes = [];
+                    Array<Button> unusedNodesTemp = rowToNodes[row+1].Duplicate();
+                    if (column == 0 || column == 2)
+                    {
+                        Button chosen = rowToNodes[row+1][(int)(column * 0.5f)];
+                        nodes.Add(chosen);
+                        unusedNodesTemp.Remove(chosen);
+                    }
+
+                    if (nodes.Count == 0)
+                    {
+                        Button chosen = unusedNodesTemp.PickRandom();
+                        unusedNodesTemp.Remove(chosen);
+                        nodes.Add(chosen);
+                    }
+
+                    if (GD.Randf() <= 0.5f)
+                    {
+                        Button chosen = unusedNodesTemp.PickRandom();
+                        unusedNodesTemp.Remove(chosen);
+                        nodes.Add(chosen);
+                    }
+                   
+                    treeConnections[relevant] = nodes;
+
+                }
+
+                if (columnCountNow == 3 && columnCountAfter == 3) //rework later
+                {
+                    Array<Button> nodes = [];
+                    nodes.Add(rowToNodes[row+1][column]);
+                    
+                    treeConnections[relevant] = nodes;
+                }
+
+
+            }
+        }
+    }
+    
+    public void renderTree()
+    {
+        foreach (Button source in treeConnections.Keys)
+        {
+            foreach (Button target in treeConnections[source])
+            {
+                Line2D line = new Line2D();
+                line.AddPoint(source.GlobalPosition + source.Size / 2.0f);
+                line.AddPoint(target.GlobalPosition + target.Size / 2.0f);
+                sideScreen.AddChild(line);
+            }
+        }
+    }
+}

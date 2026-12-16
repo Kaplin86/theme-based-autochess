@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="6_eb6dy"]
 [ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="7_trceg"]
 [ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="8_a8y0u"]
+[ext_resource type="Script" uid="uid://cp5td46vxvhjp" path="res://code/GameloopManager.cs" id="10_jkv2x"]
 [ext_resource type="Script" uid="uid://ldsddhfh2q1v" path="res://code/ui/TeamSynergyDisplay.cs" id="11_a8y0u"]
 [ext_resource type="Shader" uid="uid://dc573l1uwqygq" path="res://visualAssets/shaders/earthbound.gdshader" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://pd1xdd3nrlm4" path="res://scenes/uiElements/synergyDisplay.tscn" id="12_jkv2x"]
@@ -187,6 +188,9 @@ shader_parameter/enable_palette_cycling = true
 shader_parameter/palette = SubResource("GradientTexture2D_choun")
 shader_parameter/palette_speed = 0.1
 
+[sub_resource type="FontVariation" id="FontVariation_jkv2x"]
+spacing_glyph = 20
+
 [node name="Node2D" type="Control" unique_id=508522527]
 texture_filter = 1
 layout_mode = 3
@@ -202,7 +206,12 @@ boardState = SubResource("Resource_0wfyh")
 
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
-autostart = true
+
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "sideScreen")]
+script = ExtResource("10_jkv2x")
+engine = NodePath("../Engine")
+sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
+currentThemePack = "shapes"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=31144679]
 layout_mode = 1
@@ -261,12 +270,16 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_a8y0u")
 
-[node name="SynergyContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/Control" unique_id=62650849 node_paths=PackedStringArray("engine")]
+[node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/Control" unique_id=731674525]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SynergyContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/Control/ScrollContainer" unique_id=62650849 node_paths=PackedStringArray("engine")]
 z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("11_a8y0u")
-engine = NodePath("../../../../../../../Engine")
+engine = NodePath("../../../../../../../../Engine")
 synergyDisplay = ExtResource("12_jkv2x")
 
 [node name="Panel" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=160297650]
@@ -289,16 +302,20 @@ handle_input_locally = false
 size = Vector2i(371, 648)
 render_target_update_mode = 4
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1184619419]
+[node name="BG" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1184619419]
 material = SubResource("ShaderMaterial_jkv2x")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -690.0
+offset_top = -332.5
+offset_right = 690.0
+offset_bottom = 332.5
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("12_trceg")
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Panel/SubViewport/TextureRect" unique_id=1940659996]
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/Panel/SubViewport/BG" unique_id=1940659996]
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -308,12 +325,36 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="!UI" type="Control" parent="HBoxContainer/Panel/SubViewport" unique_id=761473682]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/Panel/SubViewport/!UI" unique_id=1440701450]
+layout_mode = 0
+anchor_right = 0.33261713
+anchor_bottom = 0.053445935
+offset_right = 243.59904
+offset_bottom = 68.367035
+scale = Vector2(0.33624238, 0.33624238)
+theme_override_fonts/font = SubResource("FontVariation_jkv2x")
+theme_override_font_sizes/font_size = 75
+text = "Floor 2"
+metadata/_edit_use_anchors_ = true
+
 [node name="Button" type="Button" parent="HBoxContainer/Panel/SubViewport" unique_id=12973156]
-offset_left = 156.0
-offset_top = 520.0
-offset_right = 202.0
-offset_bottom = 564.0
+anchors_preset = -1
+anchor_left = 0.42318058
+anchor_top = 0.8472222
+anchor_right = 0.5768194
+anchor_bottom = 0.91512346
+grow_horizontal = 2
+grow_vertical = 2
 text = "Spot 1"
+metadata/_edit_use_anchors_ = true
 
 [node name="Button2" type="Button" parent="HBoxContainer/Panel/SubViewport" unique_id=1822991890]
 offset_left = 156.0
