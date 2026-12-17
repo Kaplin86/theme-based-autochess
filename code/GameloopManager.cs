@@ -4,6 +4,7 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices.Marshalling;
+using System.Threading;
 
 public partial class GameloopManager : Node
 {
@@ -35,13 +36,13 @@ public partial class GameloopManager : Node
     public override async void _Ready()
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
-        makeTree();
-        makeTreeConnections();
+        Array<Button> ends = makeTree();
+        makeTreeConnections(ends[0],ends[1]);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         renderTree();
     }
 
-    public void makeTree()
+    public Array<Button> makeTree()
     {
         foreach (Node node in sideScreen.GetChildren())
         {
@@ -89,7 +90,7 @@ public partial class GameloopManager : Node
         Button end = makeTreeNode(new Vector2(0.5f,0.1f));
         root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
         root.ExpandIcon = true;
-
+        return [root,end];
     }
 
     public Button makeTreeNode(Vector2 pos)
@@ -107,8 +108,21 @@ public partial class GameloopManager : Node
         return newButton;
     }
 
-    public void makeTreeConnections()
+    public void makeTreeConnections(Button start, Button end)
     {
+
+        Array<Button> startNodes = [];
+        foreach (Button button in rowToNodes[0])
+        {
+            startNodes.Add(button);
+        }
+        treeConnections[start] = startNodes;
+
+        foreach (Button button in rowToNodes[rowToNodes.Count - 1])
+        {
+            treeConnections[button] = [end];
+        }
+
         for (int row = 0; row < rowToNodes.Count - 1;row++)
         {
             GD.Print("im doing row ", row, " which has a count of ", rowToNodes[row].Count, rowToNodes);
@@ -200,6 +214,14 @@ public partial class GameloopManager : Node
     
     public void renderTree()
     {
+        foreach (Node child in sideScreen.GetChildren())
+        {
+            if (child is Line2D)
+            {
+                child.QueueFree();
+            }
+        }
+
         foreach (Button source in treeConnections.Keys)
         {
             foreach (Button target in treeConnections[source])
