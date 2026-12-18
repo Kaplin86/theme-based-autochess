@@ -13,6 +13,9 @@ public partial class BoardRenderer : Control
     [Export]
     Control boardReference;
 
+    [Export]
+    PackedScene healthBar;
+
     Vector2I boardSize;
 
     Vector2I boardPos;
@@ -98,8 +101,11 @@ public partial class BoardRenderer : Control
     public void runUnitRender()
     {
         Array<UnitResource> unseenUnits = (Array<UnitResource>)boardResToNode.Keys;
+        GD.Print("unit positioning is ", engine.boardState.unitPositioning);
         foreach (UnitResource unit in engine.boardState.unitPositioning.Values)
         {
+
+
             Vector2I pos = engine.boardState.PositionOfUnit(unit);
 
             TextureRect visual;
@@ -140,6 +146,9 @@ public partial class BoardRenderer : Control
                 visual.OffsetTransformEnabled = true;
                 visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
                 boardResToNode[unit] = visual;
+                UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
+                newHPBar.bindedUnit = unit;
+                visual.AddChild(newHPBar);
             }
 
             Vector2 cellSize = (Vector2)boardSize / 10f;
@@ -149,7 +158,7 @@ public partial class BoardRenderer : Control
             vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos,0.5f);
             if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
 
-            if (unit.lastAction == UnitResource.actionContext.idle)
+            if (unit.lastAction == UnitResource.actionContext.idle || engine.boardState.IsCleared() != -1)
             {
                 vis.SetMeta("toPlay","idle");
                 vis.SetMeta("loop",true);

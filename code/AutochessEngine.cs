@@ -41,7 +41,7 @@ public partial class AutochessEngine : Node
 
 	public void start()
 	{
-		boardState = (BoardStateResource)beforeBattleState.DuplicateDeep(Resource.DeepDuplicateMode.All);
+		beforeBattleState = (BoardStateResource)boardState.DuplicateDeep(Resource.DeepDuplicateMode.All);
 		boardState.synergyUpdateFire();
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Start();
@@ -54,11 +54,18 @@ public partial class AutochessEngine : Node
 		} 
 	}
 
+	public void finished()
+	{
+		boardState = beforeBattleState;
+		Godot.Timer timer = (Godot.Timer)GetChild(0);
+		timer.Stop();
+	}
+
 	public void tick()
 	{
 		if (boardState.IsCleared() != -1)
 		{
-			boardState = beforeBattleState;
+			finished();
 			return;
 		}
 

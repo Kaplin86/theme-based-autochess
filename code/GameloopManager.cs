@@ -83,6 +83,14 @@ public partial class GameloopManager : Node
 
             int rowCount = (int)(GD.Randi() % maxwidth) + 1;
 
+            if (rowCount == 1)
+            {
+                if (GD.Randf() < 0.5f)
+                {
+                    rowCount += 1;
+                }
+            }
+
             currentY -= 0.20f;
 
             Array<Button> rowArr = [];
@@ -262,16 +270,20 @@ public partial class GameloopManager : Node
         int currentRow = returnRowOfTreeNode(currentNode);
         int targetRow = returnRowOfTreeNode(button);
 
-        if (targetRow == currentRow + 1)
+        if (currentState == state.ChoosingNode)
         {
-            GD.Print(treeConnections, currentNode);
-            if (treeConnections[currentNode].Contains(button))
+            if (targetRow == currentRow + 1)
             {
-                currentNode = button;
-                GD.Print("valid!");
+                GD.Print(treeConnections, currentNode);
+                if (treeConnections[currentNode].Contains(button))
+                {
+                    currentNode = button;
+                    doTreeNode(button);
+                }
+                
             }
-            
         }
+        
     }
 
     public int returnRowOfTreeNode(Node node)
@@ -284,5 +296,10 @@ public partial class GameloopManager : Node
             }
         }
         return -1;
+    }
+
+    public void doTreeNode(Button button)
+    {
+        //fill this once unit ui is done. put the battle start stuff here.
     }
 }

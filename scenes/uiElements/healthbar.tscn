@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cnwa3kd5xp2xg"]
+
+[ext_resource type="Script" uid="uid://33ybn2oyn7ld" path="res://code/ui/UnitStatbar.cs" id="1_i0blq"]
+
+[sub_resource type="Gradient" id="Gradient_ufbey"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i0blq"]
+gradient = SubResource("Gradient_ufbey")
+
+[node name="Control" type="Panel" unique_id=13348728 node_paths=PackedStringArray("StatToBar")]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.21450618
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i0blq")
+StatToBar = {
+&"HP": NodePath("VBoxContainer/HP"),
+&"Mana": NodePath("VBoxContainer/MANA")
+}
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=254163784]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 1
+
+[node name="HP" type="TextureProgressBar" parent="VBoxContainer" unique_id=1545358993]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+value = 21.0
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_i0blq")
+texture_progress = SubResource("GradientTexture2D_i0blq")
+tint_under = Color(0.072616674, 0.1, 0.069, 1)
+tint_progress = Color(7.70092e-07, 0.76821834, 0.33776698, 1)
+
+[node name="MANA" type="TextureProgressBar" parent="VBoxContainer" unique_id=1092818707]
+layout_mode = 2
+size_flags_vertical = 3
+value = 21.0
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_i0blq")
+texture_progress = SubResource("GradientTexture2D_i0blq")
+tint_under = Color(0.0644693, 6.930828e-06, 0.31551617, 1)
+tint_progress = Color(0.44940537, 0.62997544, 1, 1)
