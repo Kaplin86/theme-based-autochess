@@ -15,6 +15,7 @@
 [ext_resource type="Shader" uid="uid://dc573l1uwqygq" path="res://visualAssets/shaders/earthbound.gdshader" id="11_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://pd1xdd3nrlm4" path="res://scenes/uiElements/synergyDisplay.tscn" id="12_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://bwtu42f0nr7o0" path="res://visualAssets/bg2.png" id="12_trceg"]
+[ext_resource type="Texture2D" uid="uid://bbsxomw66tvxe" path="res://visualAssets/treeUI/pointer.png" id="16_jbj1t"]
 
 [sub_resource type="Resource" id="Resource_8u0jp"]
 script = ExtResource("5_ya4ey")
@@ -207,11 +208,12 @@ boardState = SubResource("Resource_0wfyh")
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
 
-[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "sideScreen")]
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "sideScreen", "indicator")]
 script = ExtResource("10_jkv2x")
 engine = NodePath("../Engine")
 sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
 currentThemePack = "shapes"
+indicator = NodePath("../HBoxContainer/Panel/SubViewport/!Indicator")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=31144679]
 layout_mode = 1
@@ -379,5 +381,22 @@ scale = Vector2(1.1963865, 1.8823503)
 text = "this space right here doesnt
 work this ship.
 Q_Q"
+
+[node name="!Indicator" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=2000504101]
+z_index = 2
+anchors_preset = -1
+anchor_left = 0.41509435
+anchor_top = 0.4537037
+anchor_right = 0.5849057
+anchor_bottom = 0.5462963
+offset_right = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(-0.5, -1.02)
+texture = ExtResource("16_jbj1t")
+expand_mode = 2
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="Engine/Timer" to="Engine" method="tick"]

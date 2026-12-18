@@ -3,8 +3,10 @@ using Godot.Collections;
 using System;
 using System.ComponentModel;
 using System.Linq;
+using System.Numerics;
 using System.Runtime.InteropServices.Marshalling;
 using System.Threading;
+using Vector2 = Godot.Vector2;
 
 public partial class GameloopManager : Node
 {
@@ -27,19 +29,33 @@ public partial class GameloopManager : Node
     [Export]
     public string currentThemePack;
 
+    [Export]
+    public Control indicator;
+
     const float nodeSizeRatio = 0.08f;
 
     public Array<Array<Button>> rowToNodes = [];
 
     public Dictionary<Button,Array<Button>> treeConnections = [];
 
+    public Button currentNode = null;
+
     public override async void _Ready()
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         Array<Button> ends = makeTree();
+        currentNode = ends[0];
         makeTreeConnections(ends[0],ends[1]);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         renderTree();
+    }
+
+    double dt = 0.0;
+    public override async void _Process(double delta)
+    {
+        indicator.GlobalPosition = indicator.GlobalPosition.Lerp(currentNode.GlobalPosition + currentNode.Size / 2.0f, (float)delta * 3.0f);
+        dt += delta;
+        indicator.Rotation = (float)Math.Sin(dt * 5) * 0.2f;
     }
 
     public Array<Button> makeTree()
@@ -105,6 +121,10 @@ public partial class GameloopManager : Node
         newButton.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         sideScreen.AddChild(container);
         container.AddChild(newButton);
+        newButton.Pressed += () =>
+        {
+            newButtonChosen(newButton);
+        };
         return newButton;
     }
 
@@ -117,6 +137,7 @@ public partial class GameloopManager : Node
             startNodes.Add(button);
         }
         treeConnections[start] = startNodes;
+        
 
         foreach (Button button in rowToNodes[rowToNodes.Count - 1])
         {
@@ -210,6 +231,8 @@ public partial class GameloopManager : Node
 
             }
         }
+
+        rowToNodes.Add([end]);
     }
     
     public void renderTree()
@@ -232,5 +255,34 @@ public partial class GameloopManager : Node
                 sideScreen.AddChild(line);
             }
         }
+    }
+
+    public void newButtonChosen(Button button)
+    {
+        int currentRow = returnRowOfTreeNode(currentNode);
+        int targetRow = returnRowOfTreeNode(button);
+
+        if (targetRow == currentRow + 1)
+        {
+            GD.Print(treeConnections, currentNode);
+            if (treeConnections[currentNode].Contains(button))
+            {
+                currentNode = button;
+                GD.Print("valid!");
+            }
+            
+        }
+    }
+
+    public int returnRowOfTreeNode(Node node)
+    {
+       for (int row = 0; row < rowToNodes.Count;row++)
+        {
+            if (rowToNodes[row].Contains(node))
+            {
+                return row;
+            }
+        }
+        return -1;
     }
 }
