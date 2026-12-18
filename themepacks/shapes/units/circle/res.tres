@@ -49,6 +49,5 @@ Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4
-MagicDamageStat = 0
 ability = SubResource("Resource_wflwt")
 metadata/_custom_type_script = "uid://t7e2o4gcfny7"

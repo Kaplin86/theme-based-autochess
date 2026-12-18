@@ -351,6 +351,7 @@ size_flags_stretch_ratio = 3.59
 [node name="Placeholder" type="ColorRect" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/BoardPositioner" unique_id=551583452]
 z_index = 4
 layout_mode = 2
+mouse_filter = 2
 color = Color(0.14117648, 0.14117648, 1, 0.47843137)
 
 [node name="Control" type="PanelContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=894184414]

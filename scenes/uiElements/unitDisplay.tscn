@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dgo8iyoe4i31s"]
 
 [ext_resource type="Texture2D" uid="uid://dgv2sl5ppcg3d" path="res://themepacks/shapes/units/circle/assets/portrait.png" id="1_8f1j1"]
+[ext_resource type="Script" uid="uid://bpye6e0fl0at2" path="res://code/ui/UnitDisplay.cs" id="1_i7vuq"]
+[ext_resource type="Resource" uid="uid://cqtvdiux8s7dj" path="res://themepacks/shapes/units/circle/res.tres" id="2_b1y2g"]
 [ext_resource type="Texture2D" uid="uid://17krdpnuuo4q" path="res://themepacks/shapes/synergies/simplistic.png" id="2_bs125"]
 [ext_resource type="Texture2D" uid="uid://x3bnbeum3sa7" path="res://themepacks/shapes/synergies/spherical.png" id="3_ljvjj"]
 [ext_resource type="Texture2D" uid="uid://dwekmqqnblres" path="res://visualAssets/icons/sword.svg" id="4_b1otu"]
@@ -29,18 +31,29 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_b1y2g"]
 gradient = SubResource("Gradient_i7vuq")
 
-[node name="Control" type="PanelContainer" unique_id=363300231]
+[node name="Control" type="PanelContainer" unique_id=363300231 node_paths=PackedStringArray("nameLabel", "rarityLabel", "hpBar", "manaBar", "miscStatContainer", "abilityName", "abilityDescription")]
 texture_filter = 1
+custom_minimum_size = Vector2(264.015, 0)
 anchors_preset = -1
 anchor_right = 0.22743055
 anchor_bottom = 0.52469134
-grow_horizontal = 2
-grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_b1otu")
+script = ExtResource("1_i7vuq")
+unit = ExtResource("2_b1y2g")
+nameLabel = NodePath("VBoxContainer/TitleArea/VBoxContainer/Name")
+rarityLabel = NodePath("VBoxContainer/TitleArea/VBoxContainer/Rarity")
+hpBar = NodePath("VBoxContainer/StatArea/HP")
+manaBar = NodePath("VBoxContainer/StatArea/Mana")
+miscStatContainer = NodePath("VBoxContainer/StatArea/GridContainer")
+abilityName = NodePath("VBoxContainer/AbilityName")
+abilityDescription = NodePath("VBoxContainer/Description")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=551477240]
 layout_mode = 2
+size_flags_vertical = 0
 
 [node name="TitleArea" type="HBoxContainer" parent="VBoxContainer" unique_id=18345216]
 layout_mode = 2
@@ -90,10 +103,10 @@ layout_mode = 2
 
 [node name="StatArea" type="VBoxContainer" parent="VBoxContainer" unique_id=140532533]
 layout_mode = 2
-size_flags_vertical = 3
 
 [node name="HP" type="TextureProgressBar" parent="VBoxContainer/StatArea" unique_id=762185574]
 custom_minimum_size = Vector2(0, 21.505)
+custom_maximum_size = Vector2(-1, 21.505)
 layout_mode = 2
 size_flags_vertical = 3
 value = 21.0
@@ -114,8 +127,9 @@ text = "HP : 30/30"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MANA" type="TextureProgressBar" parent="VBoxContainer/StatArea" unique_id=1852371243]
+[node name="Mana" type="TextureProgressBar" parent="VBoxContainer/StatArea" unique_id=1852371243]
 custom_minimum_size = Vector2(0, 21.505)
+custom_maximum_size = Vector2(-1, 21.505)
 layout_mode = 2
 size_flags_vertical = 3
 value = 21.0
@@ -125,7 +139,7 @@ texture_progress = SubResource("GradientTexture2D_b1y2g")
 tint_under = Color(0.0644693, 6.930828e-06, 0.31551617, 1)
 tint_progress = Color(0.44940537, 0.62997544, 1, 1)
 
-[node name="ManaLabel" type="Label" parent="VBoxContainer/StatArea/MANA" unique_id=1202742603]
+[node name="ManaLabel" type="Label" parent="VBoxContainer/StatArea/Mana" unique_id=1202742603]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,98 +154,98 @@ vertical_alignment = 1
 layout_mode = 2
 columns = 4
 
-[node name="ATK" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=242718865]
+[node name="PhysicalDamageStat" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=242718865]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/ATK" unique_id=464925204]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/PhysicalDamageStat" unique_id=464925204]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/ATK/HBoxContainer" unique_id=2021816026]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/PhysicalDamageStat/HBoxContainer" unique_id=2021816026]
 layout_mode = 2
 texture = ExtResource("4_b1otu")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/ATK/HBoxContainer" unique_id=317225971]
+[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/PhysicalDamageStat/HBoxContainer" unique_id=317225971]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 horizontal_alignment = 1
 
-[node name="DEF" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=525949373]
+[node name="PhysicalDefenseStat" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=525949373]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/DEF" unique_id=1321007393]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/PhysicalDefenseStat" unique_id=1321007393]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/DEF/HBoxContainer" unique_id=1356179329]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/PhysicalDefenseStat/HBoxContainer" unique_id=1356179329]
 layout_mode = 2
 texture = ExtResource("5_h8dy3")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/DEF/HBoxContainer" unique_id=1964793901]
+[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/PhysicalDefenseStat/HBoxContainer" unique_id=1964793901]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 horizontal_alignment = 1
 
-[node name="Panel3" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=1256610294]
+[node name="MagicPower" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=1256610294]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/Panel3" unique_id=909654099]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/MagicPower" unique_id=909654099]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/Panel3/HBoxContainer" unique_id=1326629280]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/MagicPower/HBoxContainer" unique_id=1326629280]
 modulate = Color(0.61499983, 0.45, 1, 1)
 layout_mode = 2
 texture = ExtResource("4_b1otu")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/Panel3/HBoxContainer" unique_id=715824555]
+[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/MagicPower/HBoxContainer" unique_id=715824555]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 horizontal_alignment = 1
 
-[node name="Panel4" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=858313438]
+[node name="MagicDefenseStat" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=858313438]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/Panel4" unique_id=348320985]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/MagicDefenseStat" unique_id=348320985]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/Panel4/HBoxContainer" unique_id=2037813061]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/MagicDefenseStat/HBoxContainer" unique_id=2037813061]
 modulate = Color(0.61499983, 0.45, 1, 1)
 layout_mode = 2
 texture = ExtResource("5_h8dy3")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/Panel4/HBoxContainer" unique_id=1455783496]
+[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/MagicDefenseStat/HBoxContainer" unique_id=1455783496]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
 horizontal_alignment = 1
 
-[node name="Panel5" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=1820986377]
+[node name="Walkspeed" type="PanelContainer" parent="VBoxContainer/StatArea/GridContainer" unique_id=1820986377]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/Panel5" unique_id=1387262902]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/StatArea/GridContainer/Walkspeed" unique_id=1387262902]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/Panel5/HBoxContainer" unique_id=1715751003]
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/StatArea/GridContainer/Walkspeed/HBoxContainer" unique_id=1715751003]
 layout_mode = 2
 texture = ExtResource("6_h8dy3")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/Panel5/HBoxContainer" unique_id=1966769748]
+[node name="Label" type="Label" parent="VBoxContainer/StatArea/GridContainer/Walkspeed/HBoxContainer" unique_id=1966769748]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "3"
@@ -245,7 +259,8 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 23
 text = "Ability Name Here Twin"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=240172064]
+[node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=240172064]
+custom_minimum_size = Vector2(163.445, 0)
 layout_mode = 2
 bbcode_enabled = true
 text = "Deal 30 Magic Damage to the enemy, Then do a backflip, then do a handstand. 

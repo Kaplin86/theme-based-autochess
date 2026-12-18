@@ -101,19 +101,21 @@ public partial class BoardRenderer : Control
     public void runUnitRender()
     {
         Array<UnitResource> unseenUnits = (Array<UnitResource>)boardResToNode.Keys;
-        GD.Print("unit positioning is ", engine.boardState.unitPositioning);
         foreach (UnitResource unit in engine.boardState.unitPositioning.Values)
         {
 
 
             Vector2I pos = engine.boardState.PositionOfUnit(unit);
 
-            TextureRect visual;
+            UnitBoardTextureRect visual;
 
             if (!boardResToNode.ContainsKey(unit))
             {
-                visual = new TextureRect();
+                visual = new UnitBoardTextureRect();
+                visual.associatedUnit = unit;
+                visual.MouseFilter = MouseFilterEnum.Stop;
                 AddChild(visual);
+                
 
                 visual.SetMeta("currentLoaded","");
                 visual.SetMeta("toPlay","idle");
@@ -143,8 +145,8 @@ public partial class BoardRenderer : Control
 
                 visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
                 visual.Size = boardSize / 15;
-                visual.OffsetTransformEnabled = true;
-                visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
+                //visual.OffsetTransformEnabled = true;
+                //visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
                 boardResToNode[unit] = visual;
                 UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
                 newHPBar.bindedUnit = unit;
@@ -155,7 +157,7 @@ public partial class BoardRenderer : Control
 
             Vector2 realPos = boardPos + pos * cellSize + cellSize / 2;
             TextureRect vis = boardResToNode[unit];
-            vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos,0.5f);
+            vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos - vis.Size / 2.0f,0.5f);
             if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
 
             if (unit.lastAction == UnitResource.actionContext.idle || engine.boardState.IsCleared() != -1)
