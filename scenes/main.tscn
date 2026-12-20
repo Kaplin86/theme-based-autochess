@@ -368,6 +368,7 @@ horizontal_scroll_mode = 0
 z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 script = ExtResource("11_a8y0u")
 engine = NodePath("../../../../../../../../Engine")
 synergyDisplay = ExtResource("12_jkv2x")

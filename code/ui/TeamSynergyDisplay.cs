@@ -14,10 +14,10 @@ public partial class TeamSynergyDisplay : VBoxContainer
     [Export]
     public PackedScene synergyDisplay;
 
-
-
     public void render()
     {
+
+        GD.Print("renderin synergys");
 
         foreach (Node child in GetChildren()) child.QueueFree();
 
@@ -30,6 +30,7 @@ public partial class TeamSynergyDisplay : VBoxContainer
             }
         }
 
+
         foreach (string synergy in SynergyToCount.Keys)
         {
            
@@ -38,10 +39,10 @@ public partial class TeamSynergyDisplay : VBoxContainer
                 continue;
             }
             int count = SynergyToCount[synergy];
-            GD.Print("theres a count of ", synergy, " at ", count);
             SynergyElementDisplay instance = synergyDisplay.Instantiate<SynergyElementDisplay>();
             AddChild(instance);
             instance.currentTier = count;
+            instance.synergy = global.addedSynergies[synergy];
             instance.render();
         }
     }

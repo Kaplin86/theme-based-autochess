@@ -74,6 +74,8 @@ public partial class BoardRenderer : Control
         Vector2 newPos = new Vector2((float)bgdata.GetValueOrDefault("boardTopX",0) * horizontalMult,(float)bgdata.GetValueOrDefault("boardTopY",0) * verticalMult);
 
         bgText.GlobalPosition = -newPos + boardPos;
+        bgText.Name = "BG";
+        bgText.MouseFilter = MouseFilterEnum.Ignore;
         AddChild(bgText);
 
     }

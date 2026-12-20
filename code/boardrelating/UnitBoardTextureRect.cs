@@ -17,7 +17,7 @@ public partial class UnitBoardTextureRect : TextureRect
 
     public override GodotObject _MakeCustomTooltip(string forText)
     {
-        PackedScene tooltipScene = (PackedScene)GD.Load("res://scenes/uiElements/UnitDisplay.tscn");
+        PackedScene tooltipScene = (PackedScene)GD.Load("res://scenes/uiElements/unitDisplay.tscn");
         UnitDisplay unitDisplay = (UnitDisplay)tooltipScene.Instantiate();
         unitDisplay.unit = associatedUnit;
         unitDisplay.global = GetNode<GlobalAccess>("/root/GlobalAccessNode");

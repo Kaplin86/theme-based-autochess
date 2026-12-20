@@ -26,6 +26,7 @@ public partial class SynergyElementDisplay : PanelContainer
     {
         
         render();
+        TooltipText = " ";
     }
 
     public void render()
@@ -58,6 +59,19 @@ public partial class SynergyElementDisplay : PanelContainer
         Theme.SetColor("font_color","Label",secondaryColor);
         StyleBoxFlat box = (StyleBoxFlat)Theme.GetStylebox("panel","PanelContainer");
         box.BgColor = mainColor;
+    }
+
+    public override GodotObject _MakeCustomTooltip(string forText)
+    {
+        PackedScene tooltipScene = (PackedScene)GD.Load("res://scenes/uiElements/synergyInformationPanel.tscn");
+        SynergyInfoDisplay unitDisplay = (SynergyInfoDisplay)tooltipScene.Instantiate();
+
+        unitDisplay.synergy = synergy;
+        unitDisplay.rank = currentTier;
+        unitDisplay.render();
+        GD.Print("hi");
+        //unitDisplay.Size = Vector2.Zero;
+        return unitDisplay;
     }
 
 }
