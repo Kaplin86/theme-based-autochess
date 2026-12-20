@@ -27,14 +27,20 @@ public partial class UnitDisplay : PanelContainer
     public Control miscStatContainer;
 
     [Export]
+    public Control synergyContainer;
+
+    [Export]
     public Label abilityName;
 
     [Export]
     public RichTextLabel abilityDescription;
 
+    public GlobalAccess global;
+
     public override void _Ready()
     {
         base._Ready();
+        
     }
 
     public void render()
@@ -57,6 +63,25 @@ public partial class UnitDisplay : PanelContainer
 
         abilityName.Text = unit.AbilityName;
         abilityDescription.Text = unit.AbilityDescription;
+
+        foreach (Node node in synergyContainer.GetChildren()) node.QueueFree();
+
+        GD.Print("global is ", global);
+        if (global != default)
+        {
+            foreach (string synergyName in unit.Synergies)
+            {
+                if (global.addedSynergies.ContainsKey(synergyName))
+                {
+                    TextureRect newIcon = new TextureRect();
+                    newIcon.ExpandMode = TextureRect.ExpandModeEnum.FitWidthProportional;
+                    newIcon.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
+                    synergyContainer.AddChild(newIcon);
+                    newIcon.Texture = global.addedSynergies[synergyName].icon;
+                }
+            }
+        }
+        
     }
 
     public override async void _Process(double delta)

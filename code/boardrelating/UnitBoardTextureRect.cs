@@ -20,6 +20,7 @@ public partial class UnitBoardTextureRect : TextureRect
         PackedScene tooltipScene = (PackedScene)GD.Load("res://scenes/uiElements/UnitDisplay.tscn");
         UnitDisplay unitDisplay = (UnitDisplay)tooltipScene.Instantiate();
         unitDisplay.unit = associatedUnit;
+        unitDisplay.global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         unitDisplay.render();
         //unitDisplay.Size = Vector2.Zero;
         return unitDisplay;

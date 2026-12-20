@@ -31,7 +31,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_b1y2g"]
 gradient = SubResource("Gradient_i7vuq")
 
-[node name="Control" type="PanelContainer" unique_id=363300231 node_paths=PackedStringArray("nameLabel", "rarityLabel", "hpBar", "manaBar", "miscStatContainer", "abilityName", "abilityDescription")]
+[node name="Control" type="PanelContainer" unique_id=363300231 node_paths=PackedStringArray("nameLabel", "rarityLabel", "hpBar", "manaBar", "miscStatContainer", "synergyContainer", "abilityName", "abilityDescription")]
 texture_filter = 1
 custom_minimum_size = Vector2(264.015, 0)
 anchors_preset = -1
@@ -47,6 +47,7 @@ rarityLabel = NodePath("VBoxContainer/TitleArea/VBoxContainer/Rarity")
 hpBar = NodePath("VBoxContainer/StatArea/HP")
 manaBar = NodePath("VBoxContainer/StatArea/Mana")
 miscStatContainer = NodePath("VBoxContainer/StatArea/GridContainer")
+synergyContainer = NodePath("VBoxContainer/TitleArea/VBoxContainer/Synergy")
 abilityName = NodePath("VBoxContainer/AbilityName")
 abilityDescription = NodePath("VBoxContainer/Description")
 metadata/_edit_use_anchors_ = true
@@ -86,14 +87,12 @@ alignment = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/TitleArea/VBoxContainer/Synergy" unique_id=1955842199]
 layout_mode = 2
-size_flags_stretch_ratio = 0.5
 texture = ExtResource("2_bs125")
 expand_mode = 3
 stretch_mode = 5
 
 [node name="TextureRect2" type="TextureRect" parent="VBoxContainer/TitleArea/VBoxContainer/Synergy" unique_id=371959699]
 layout_mode = 2
-size_flags_stretch_ratio = 0.5
 texture = ExtResource("3_ljvjj")
 expand_mode = 3
 stretch_mode = 5
