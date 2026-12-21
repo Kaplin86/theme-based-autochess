@@ -294,9 +294,10 @@ beforeBattleState = SubResource("Resource_0ld40")
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
 
-[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "sideScreen", "indicator")]
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator")]
 script = ExtResource("10_jkv2x")
 engine = NodePath("../Engine")
+boardRenderer = NodePath("../HBoxContainer/VBoxContainer/BoardRenderer")
 sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
 currentThemePack = "shapes"
 indicator = NodePath("../HBoxContainer/Panel/SubViewport/!Indicator")
@@ -314,7 +315,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.1
 
-[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference")]
+[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference", "gameloopManager")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -322,6 +323,7 @@ size_flags_stretch_ratio = 3.97
 script = ExtResource("5_tbgi4")
 engine = NodePath("../../../Engine")
 boardReference = NodePath("VBoxContainer/BoardRow/BoardPositioner/Placeholder")
+gameloopManager = NodePath("../../../GameloopManager")
 healthBar = ExtResource("12_muem4")
 metadata/_edit_use_anchors_ = true
 
@@ -498,4 +500,5 @@ text = "start fight button (temp)"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="timeout" from="Engine/Timer" to="Engine" method="tick"]
+[connection signal="unitClicked" from="HBoxContainer/VBoxContainer/BoardRenderer" to="GameloopManager" method="_on_board_renderer_unit_clicked"]
 [connection signal="pressed" from="Button" to="Engine" method="start"]

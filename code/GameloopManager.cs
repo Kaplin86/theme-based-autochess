@@ -14,6 +14,9 @@ public partial class GameloopManager : Node
     AutochessEngine engine;
     GlobalAccess global;
 
+    [Export]
+    BoardRenderer boardRenderer;
+
     public enum state
     {
         ChoosingNode,
@@ -56,7 +59,23 @@ public partial class GameloopManager : Node
         indicator.GlobalPosition = indicator.GlobalPosition.Lerp(currentNode.GlobalPosition + currentNode.Size / 2.0f, (float)delta * 3.0f);
         dt += delta;
         indicator.Rotation = (float)Math.Sin(dt * 5) * 0.2f;
+
+        GD.Print("board renderer says we at ", boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
+
     }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton mouseEvent && mouseEvent.ButtonIndex == MouseButton.Left && !mouseEvent.Pressed)
+        {
+            if (heldUnit != null)
+            {
+                engine.boardState.moveUnitToPoint(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
+                heldUnit = null;
+            }
+        }
+    }
+
 
     public Array<Button> makeTree()
     {
@@ -109,7 +128,6 @@ public partial class GameloopManager : Node
             
         }
 
-        GD.Print(currentY);
 
         Button end = makeTreeNode(new Vector2(0.5f,0.1f));
         root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
@@ -300,6 +318,20 @@ public partial class GameloopManager : Node
 
     public void doTreeNode(Button button)
     {
-        //fill this once unit ui is done. put the battle start stuff here.
+        RandomNumberGenerator rng = new RandomNumberGenerator();
+        Vector2I pos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,9));
+        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(false);
+        engine.boardState.synergyUpdateFire();
+    }
+
+
+    public UnitResource heldUnit = null;
+    public void _on_board_renderer_unit_clicked(UnitResource unit)
+    {
+        if (heldUnit == null)
+        {
+            heldUnit = unit;
+            GD.Print(heldUnit);
+        }
     }
 }

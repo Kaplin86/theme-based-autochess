@@ -3,6 +3,8 @@ using Godot.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
+using Vector2 = Godot.Vector2;
 
 [GlobalClass]
 public partial class BoardRenderer : Control
@@ -12,6 +14,9 @@ public partial class BoardRenderer : Control
 
     [Export]
     Control boardReference;
+
+    [Export]
+    GameloopManager gameloopManager;
 
     [Export]
     PackedScene healthBar;
@@ -26,6 +31,10 @@ public partial class BoardRenderer : Control
     TextureRect bgText;
 
     Godot.Collections.Dictionary<UnitResource,TextureRect> boardResToNode = [];
+
+    [Signal]
+    public delegate void unitClickedEventHandler(UnitResource unit);
+
 
     public override async void _Ready()
     {
@@ -100,6 +109,16 @@ public partial class BoardRenderer : Control
 
     }
 
+    public Vector2I getTileFromGlobal(Vector2 Gposition)
+    {
+        Vector2 distFromTopLeft = Gposition - boardPos;
+
+        Vector2 cellSize = (Vector2)boardSize / 10f;
+        Vector2I pos = new Vector2I(Math.Clamp((int)Math.Floor(distFromTopLeft.X / cellSize.X),0,9), Math.Clamp((int)Math.Floor(distFromTopLeft.Y / cellSize.Y),0,9));
+
+        return pos;
+    }
+
     public void runUnitRender()
     {
         Array<UnitResource> unseenUnits = (Array<UnitResource>)boardResToNode.Keys;
@@ -153,13 +172,25 @@ public partial class BoardRenderer : Control
                 UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
                 newHPBar.bindedUnit = unit;
                 visual.AddChild(newHPBar);
+
+                visual.clicked += () => {
+                    EmitSignal(SignalName.unitClicked,unit);
+                };
             }
 
             Vector2 cellSize = (Vector2)boardSize / 10f;
 
             Vector2 realPos = boardPos + pos * cellSize + cellSize / 2;
             TextureRect vis = boardResToNode[unit];
-            vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos - vis.Size / 2.0f,0.5f);
+            
+            if (gameloopManager.heldUnit == unit)
+            {
+                vis.GlobalPosition = vis.GlobalPosition.Lerp(GetGlobalMousePosition() - vis.Size / 2.0f,0.5f);
+            } else
+            {
+                vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos - vis.Size / 2.0f,0.5f);
+            }
+            
             if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
 
             if (unit.lastAction == UnitResource.actionContext.idle || engine.boardState.IsCleared() != -1)

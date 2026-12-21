@@ -9,6 +9,9 @@ public partial class UnitBoardTextureRect : TextureRect
     [Export]
     public UnitResource associatedUnit;
 
+    [Signal]
+    public delegate void clickedEventHandler();
+
     public override void _Ready()
     {
         base._Ready();
@@ -25,4 +28,14 @@ public partial class UnitBoardTextureRect : TextureRect
         //unitDisplay.Size = Vector2.Zero;
         return unitDisplay;
     }
+
+    public override void _GuiInput(InputEvent inputEvent)
+    {
+        if (inputEvent is InputEventMouseButton mouseEvent && mouseEvent.ButtonIndex == MouseButton.Left && mouseEvent.Pressed)
+        {
+            EmitSignal(SignalName.clicked);
+            AcceptEvent();
+        }
+    }
+
 }
