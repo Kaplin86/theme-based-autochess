@@ -320,7 +320,10 @@ public partial class GameloopManager : Node
     {
         RandomNumberGenerator rng = new RandomNumberGenerator();
         Vector2I pos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,9));
-        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(false);
+        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(true);
+        engine.boardState.synergyUpdateFire();
+        pos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,9));
+        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(true);
         engine.boardState.synergyUpdateFire();
     }
 
@@ -331,7 +334,6 @@ public partial class GameloopManager : Node
         if (heldUnit == null)
         {
             heldUnit = unit;
-            GD.Print(heldUnit);
         }
     }
 }

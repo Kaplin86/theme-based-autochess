@@ -47,6 +47,22 @@ public partial class SynergyResource : Resource
         NotifyPropertyListChanged();
     }
 
+    public int floorValueToHighestTier(int inputVal)
+    {
+        int highest = 0;
+        foreach (int tier in synergyProperties.Keys)
+        {
+            if (tier >= highest)
+            {
+                if (inputVal >= tier)
+                {
+                    highest = tier;
+                }
+            }
+        }
+        return highest;
+    }
+
 
     public override Array<Dictionary> _GetPropertyList()
     {

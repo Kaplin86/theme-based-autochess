@@ -46,11 +46,10 @@ offset_left = 158.0
 offset_top = 90.0
 offset_right = 1036.0
 offset_bottom = 373.0
-text = "Second week in. I dont have gameplay yet. This week ive worked on a lot more underlying processes and features.
-Such as loading units from theme packs, and figuring out how animations
-should be handled.
-You can play around with the \"Super Use Friendly Wacky programming-esque language thing\" that will work with
-items and abilities. They work but its hard to notice it inside of the demonstration."
+text = "Hi guys its me kaplin. 
+Third week of the project, still very tech demo-y but now theres the really cool path tree on the right in the
+main gameplay!! yay!! that is how you will go between fights :)
+Also added things such as synergy and unit displays so you can see the individual numbers and such"
 
 [node name="Button2" type="Button" parent="." unique_id=409400105]
 offset_left = 758.0

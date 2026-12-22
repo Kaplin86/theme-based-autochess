@@ -23,6 +23,14 @@ public partial class AutochessEngine : Node
 	[Export]
 	public BoardStateResource beforeBattleState;
 
+	GlobalAccess global;
+
+    public override void _Ready()
+    {
+        global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
+    }
+
+
 	public void makeRandom()
 	{
 		boardState.unitPositioning.Clear();
@@ -43,6 +51,8 @@ public partial class AutochessEngine : Node
 	{
 		beforeBattleState = (BoardStateResource)boardState.DuplicateDeep(Resource.DeepDuplicateMode.All);
 		boardState.synergyUpdateFire();
+		applySynergys(0);
+		applySynergys(1);
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Start();
 
@@ -59,6 +69,39 @@ public partial class AutochessEngine : Node
 		boardState = beforeBattleState;
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Stop();
+	}
+
+	public void applySynergys(int team)
+	{
+		Godot.Collections.Dictionary<string, int> SynergyToCount = [];
+        foreach (UnitResource unit in boardState.UnitsOfTeam(team))
+        {
+            foreach (string synergy in unit.Synergies)
+            {
+                SynergyToCount[synergy] = SynergyToCount.GetValueOrDefault(synergy,0) + 1;
+            }
+        }
+		foreach (string synergy in SynergyToCount.Keys)
+		{
+			if (global.addedSynergies.ContainsKey(synergy))
+			{
+				SynergyResource synergyRes = global.addedSynergies[synergy];
+
+				int highestTier = synergyRes.floorValueToHighestTier(SynergyToCount[synergy]);
+				
+				Array<BaseTrigger> effects = (Array<BaseTrigger>)synergyRes.synergyProperties[highestTier]["effects"];
+
+				foreach (UnitResource unit in boardState.UnitsOfTeam(team))
+				{
+					foreach (BaseTrigger trigger in effects)
+					{
+						unit.addedTriggers.Add(trigger);
+					}
+					
+				}
+
+			}
+		}
 	}
 
 	public void tick()

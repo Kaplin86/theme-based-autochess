@@ -118,7 +118,7 @@ public partial class BoardStateResource : Resource
         Vector2I attackerPos = PositionOfUnit(attacker);
         Vector2I defenderPos = PositionOfUnit(defender);
 
-        int dist = Math.Abs(attackerPos.X - defenderPos.X) + Math.Abs(attackerPos.Y - defenderPos.Y);
+        int dist = Math.Max(Math.Abs(attackerPos.X - defenderPos.X), Math.Abs(attackerPos.Y - defenderPos.Y));
         if (dist <= attacker.Range) {
             return true;
         }
