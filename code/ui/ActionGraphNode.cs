@@ -49,8 +49,8 @@ public partial class ActionGraphNode : GraphNode
             {
                 if ( ((PropertyUsageFlags)(int)property["usage"] & PropertyUsageFlags.ScriptVariable ) != 0)
                 {
-                    index += 1;
                     
+                    index += 1;
                     Label label = new Label();
                     label.Text = (string)property["name"];
                     label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -64,10 +64,12 @@ public partial class ActionGraphNode : GraphNode
 
                     if ((int)property["type"] == 24) // resource
                     {
+                        
                         SetSlotEnabledRight(index, true);
                         PortToProperty[index] = property;
                         StringName classtype = (StringName)property["class_name"];
                         SetSlotTypeRight(index,GetResourceId(classtype));
+                        
                     } else if ((int)property["type"] == 3) // float
                     {
                         SpinBox newbox = new SpinBox();

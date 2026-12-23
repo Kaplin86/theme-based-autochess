@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+
+[ext_resource type="Script" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_ftkc1"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_ypfwc"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_idqhu"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_euglj"]
+
+[sub_resource type="Resource" id="Resource_63ckw"]
+script = ExtResource("1_ftkc1")
+
+[sub_resource type="Resource" id="Resource_5p0gg"]
+script = ExtResource("3_idqhu")
+
+[sub_resource type="Resource" id="Resource_t0fhn"]
+script = ExtResource("2_ypfwc")
+target = SubResource("Resource_5p0gg")
+damage = SubResource("Resource_63ckw")
+
+[resource]
+script = ExtResource("4_euglj")
+action = SubResource("Resource_t0fhn")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"

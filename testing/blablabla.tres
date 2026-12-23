@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+
+[ext_resource type="Script" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_oxmbw"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/actions/StatChangeAction.cs" id="2_wnrah"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_1mohy"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_qkhjn"]
+
+[sub_resource type="Resource" id="Resource_1lqgi"]
+script = ExtResource("1_oxmbw")
+statName = "3234"
+
+[sub_resource type="Resource" id="Resource_fg61x"]
+script = ExtResource("3_1mohy")
+
+[sub_resource type="Resource" id="Resource_r6p7n"]
+script = ExtResource("2_wnrah")
+target = SubResource("Resource_fg61x")
+change = SubResource("Resource_1lqgi")
+
+[resource]
+script = ExtResource("4_qkhjn")
+action = SubResource("Resource_r6p7n")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"

@@ -80,7 +80,8 @@ public partial class MainGraphEdit : GraphEdit
         ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
         ActionGraphNode toNode = (ActionGraphNode)GetNode(new NodePath(to));
 
-        Dictionary portdata = fromNode.PortToProperty[fromport];
+        int trueportnum = fromNode.GetOutputPortSlot(fromport);
+        Dictionary portdata = fromNode.PortToProperty[trueportnum];
         StringName valueName = (StringName)portdata["name"];
         fromNode.associatedResource.Set(valueName,toNode.associatedResource);
     }
@@ -119,7 +120,9 @@ public partial class MainGraphEdit : GraphEdit
         {
             return;
         }
-        int type = node.GetSlotTypeRight(fromport);
+        int trueportnum = node.GetOutputPortSlot(fromport);
+        int type = node.GetSlotTypeRight(trueportnum);
+        GD.Print("me when the port is ",fromport, " vs ", trueportnum, " while theres also ", node.PortToProperty.Keys);
 
         foreach (Node child in GetNode<VBoxContainer>("%OptionContainer").GetChildren()) child.QueueFree();
 
@@ -142,7 +145,7 @@ public partial class MainGraphEdit : GraphEdit
 
                 _on_connection_request(from,fromport,newnode.Name,0);
 
-                node.associatedResource.Set((StringName)node.PortToProperty[fromport]["name"], resource);
+                node.associatedResource.Set((StringName)node.PortToProperty[trueportnum]["name"], resource);
 
             };
 
