@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Resources;
+using System.Security.Cryptography.X509Certificates;
 using System.Threading.Tasks.Dataflow;
 using Godot;
 using Godot.Collections;
@@ -20,6 +21,10 @@ public partial class MainGraphEdit : GraphEdit
 
     public Godot.Collections.Dictionary<int,Array<CSharpScript> > typingToActionResourceList = [];
 
+    public Array<Dictionary> history = [];
+    int currentHistoryIndex = 0;
+    
+
     public override async void _Ready()
     {
         foreach(var thing in filepaths)
@@ -36,6 +41,7 @@ public partial class MainGraphEdit : GraphEdit
         }
         GD.Print(typingToActionResourceList);
     }
+
 
     public void updateFilepaths()
     {
@@ -64,13 +70,31 @@ public partial class MainGraphEdit : GraphEdit
 
     }
 
+    public void addHistoryEntry(Dictionary entry)
+    {
+        history.Resize(currentHistoryIndex + 1);
+        history.Add(entry);
+        currentHistoryIndex += 1;
+        GD.Print(history);
+    }
+
     public void _on_connection_request(StringName from, int fromport, StringName to, int toport)
     {
+        connectMyNodes(from,fromport,to,toport,true);
+    }
+
+    public void connectMyNodes(StringName from, int fromport, StringName to, int toport, bool historyBool = false)
+    {
+        Dictionary newEntry = [];
+        newEntry["type"] = "connection";
+        newEntry["disconnects"] = new Array();
+
         foreach (Dictionary connection in GetConnectionListFromNode(from))
         {
             if ((StringName)connection["from_node"] == from && (int)connection["from_port"] == fromport)
             {
                 DisconnectNode((StringName)connection["from_node"], (int)connection["from_port"], (StringName)connection["to_node"], (int)connection["to_port"]);
+                ((Array)newEntry["disconnects"]).Add(connection);
             }
             
         }
@@ -84,6 +108,11 @@ public partial class MainGraphEdit : GraphEdit
         Dictionary portdata = fromNode.PortToProperty[trueportnum];
         StringName valueName = (StringName)portdata["name"];
         fromNode.associatedResource.Set(valueName,toNode.associatedResource);
+        newEntry["from"] = from;
+        newEntry["fromport"] = fromport;
+        newEntry["to"] = to;
+        newEntry["toport"] = toport;
+        if (historyBool) addHistoryEntry(newEntry);
     }
 
     public void _on_connection_from_empty(StringName from, int fromport, Vector2 release) // i dont actually think this runs anymore after toggling right disconnect
@@ -103,11 +132,24 @@ public partial class MainGraphEdit : GraphEdit
 
     public void _on_disconnection_request(StringName from, int fromport, StringName to, int toport)
     {
+        disconnectMyNodes(from,fromport,to,toport,true);
+    }
+    public void disconnectMyNodes(StringName from, int fromport, StringName to, int toport, bool historyBool = false) {
+        Dictionary newEntry = [];
+        newEntry["type"] = "disconnect";
+        newEntry["from"] = from;
+        newEntry["fromport"] = fromport;
+        newEntry["to"] = to;
+        newEntry["toport"] = toport;
+
+        
         DisconnectNode(from,fromport,to,toport);
         ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
         int realFromPort = fromNode.GetOutputPortSlot(fromport);
         StringName valueName = (StringName)fromNode.PortToProperty[realFromPort]["name"];
         fromNode.associatedResource.Set(valueName,default);
+
+        if (historyBool) addHistoryEntry(newEntry);
     }
 
     public void _on_connection_to_empty(StringName from, int fromport, Vector2 release)
@@ -143,8 +185,14 @@ public partial class MainGraphEdit : GraphEdit
                 newnode.PositionOffset = (GetLocalMousePosition() + ScrollOffset) / Zoom;
                 newnode.setup();
                 panel.Visible = false;
+                Dictionary newEntry = [];
+                newEntry["type"] = "createNode";
+                newEntry["node"] = newnode;
+                newEntry["from"] = from;
+                newEntry["fromport"] = fromport;
+                addHistoryEntry(newEntry);
 
-                _on_connection_request(from,fromport,newnode.Name,0);
+                connectMyNodes(from,fromport,newnode.Name,0);
 
                 node.associatedResource.Set((StringName)node.PortToProperty[trueportnum]["name"], resource);
 
@@ -166,6 +214,39 @@ public partial class MainGraphEdit : GraphEdit
                     panel.Visible = false;
                 }
             }
+            if (Input.IsActionJustPressed("undo"))
+            {
+                Dictionary command = history[currentHistoryIndex];
+                currentHistoryIndex -= 1;
+                if (command != null)
+                {
+                    undo(command);
+                }
+                
+            }
+        }
+    }
+
+    public void undo(Dictionary command)
+    {
+        GD.Print(command);
+        if ((string)command["type"] == "connection")
+        {
+            disconnectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["disconnects"])
+            {
+                connectMyNodes((StringName)subcommand["from"], (int)subcommand["from_port"], (StringName)subcommand["to"], (int)subcommand["to_port"]);
+            }
+            
+        }
+        if ((string)command["type"] == "disconnect")
+        {
+            connectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
+        }
+        if ((string)command["type"] == "createNode")
+        {
+            disconnectALLonnode(((Node)command["node"]).Name);
+            RemoveChild((Node)command["node"]);
         }
     }
 
@@ -213,11 +294,16 @@ public partial class MainGraphEdit : GraphEdit
                 theNode.QueueFree();
             }
 
-            foreach (Dictionary connection in GetConnectionListFromNode(node))
-            {
-                _on_disconnection_request((StringName)connection["from_node"], (int)connection["from_port"], (StringName)connection["to_node"], (int)connection["to_port"]);
+            disconnectALLonnode(node);
+        }
+    }
 
-            }
+    public void disconnectALLonnode(StringName node)
+    {
+        foreach (Dictionary connection in GetConnectionListFromNode(node))
+        {
+            disconnectMyNodes((StringName)connection["from_node"], (int)connection["from_port"], (StringName)connection["to_node"], (int)connection["to_port"]);
+
         }
     }
 

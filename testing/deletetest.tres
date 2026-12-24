@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+
+[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="1_s2tt1"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="2_cooxh"]
+
+[sub_resource type="Resource" id="Resource_xwxt1"]
+script = ExtResource("1_s2tt1")
+
+[resource]
+script = ExtResource("2_cooxh")
+action = SubResource("Resource_xwxt1")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"
