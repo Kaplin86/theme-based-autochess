@@ -28,4 +28,9 @@ public partial class StatChangeAction : BaseAction
         }
     }
 
+    public override string getDescription()
+    {
+        return "Modifies the specified stat for all inputted units by change";
+    }
+
 }

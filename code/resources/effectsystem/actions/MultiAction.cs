@@ -18,4 +18,9 @@ public partial class MultiAction : BaseAction
         action2.run(triggerData);
     }
 
+    public override string getDescription()
+    {
+        return "Fires both actions\n(Action 1 goes first)";
+    }
+
 }

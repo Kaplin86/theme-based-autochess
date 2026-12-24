@@ -16,4 +16,9 @@ public partial class AddValueChunk : BaseValueChunk
         return value2.calculate(triggerData) + value2.calculate(triggerData);
     }
 
+    public override string getDescription()
+    {
+        return "Adds two value chunks.";
+    }
+
 }

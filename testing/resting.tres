@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://dll8onhmqnuie"]
+
+[ext_resource type="Script" uid="uid://dn3h18meuboeq" path="res://code/resources/effectsystem/values/AddValueChunk.cs" id="1_6swmc"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="2_bdswv"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="3_4vahy"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_orpoh"]
+
+[sub_resource type="Resource" id="Resource_887lw"]
+script = ExtResource("2_bdswv")
+
+[sub_resource type="Resource" id="Resource_2lc8p"]
+script = ExtResource("2_bdswv")
+
+[sub_resource type="Resource" id="Resource_v58q5"]
+script = ExtResource("1_6swmc")
+value1 = SubResource("Resource_887lw")
+value2 = SubResource("Resource_2lc8p")
+
+[sub_resource type="Resource" id="Resource_lihrf"]
+script = ExtResource("3_4vahy")
+damage = SubResource("Resource_v58q5")
+
+[resource]
+script = ExtResource("4_orpoh")
+action = SubResource("Resource_lihrf")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"

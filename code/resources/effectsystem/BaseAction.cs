@@ -3,7 +3,7 @@ using Godot.Collections;
 using System;
 
 [GlobalClass]
-public abstract partial class BaseAction : Resource
+public abstract partial class BaseAction : EffectSystemResource
 {
     /// A base effect is apart of the action pipeline
     /// For example:

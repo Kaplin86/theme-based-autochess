@@ -118,7 +118,7 @@ public partial class UnitResource : Resource
         
         TriggerContext context = new TriggerContext();
         context.addData("hostUnit",this);
-        context.addData("attackingUnit",this);
+        context.addData("attackingUnit",source);
         fireTriggers<OnHitTrigger>(context);
     
     }

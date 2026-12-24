@@ -2,7 +2,7 @@ using Godot;
 using System;
 
 [GlobalClass]
-public abstract partial class BaseTrigger : Resource
+public abstract partial class BaseTrigger : EffectSystemResource
 {
     /// Triggers. Have their own critera, which each need to be hardcoded sadly
     [Export]

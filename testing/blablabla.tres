@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://xoklhne8lhcg"]
 
-[ext_resource type="Script" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_oxmbw"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/actions/StatChangeAction.cs" id="2_wnrah"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_1mohy"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_qkhjn"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="1_oxmbw"]
+[ext_resource type="Script" uid="uid://bb084xh2r7pyb" path="res://code/resources/effectsystem/actions/StatChangeAction.cs" id="2_wnrah"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_1mohy"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_qkhjn"]
 
 [sub_resource type="Resource" id="Resource_1lqgi"]
 script = ExtResource("1_oxmbw")

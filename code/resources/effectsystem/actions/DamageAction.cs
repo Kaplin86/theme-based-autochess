@@ -27,4 +27,9 @@ public partial class DamageAction : BaseAction
         }
     }
 
+    public override string getDescription()
+    {
+        return "Deals physical damage to all inputted units based on damage.\nDoes not ignore defenses.";
+    }
+
 }

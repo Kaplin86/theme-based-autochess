@@ -105,8 +105,9 @@ public partial class MainGraphEdit : GraphEdit
     {
         DisconnectNode(from,fromport,to,toport);
         ActionGraphNode fromNode = (ActionGraphNode)GetNode(new NodePath(from));
-        StringName valueName = (StringName)fromNode.PortToProperty[fromport]["name"];
-        fromNode.associatedResource.Set(valueName,-1);
+        int realFromPort = fromNode.GetOutputPortSlot(fromport);
+        StringName valueName = (StringName)fromNode.PortToProperty[realFromPort]["name"];
+        fromNode.associatedResource.Set(valueName,default);
     }
 
     public void _on_connection_to_empty(StringName from, int fromport, Vector2 release)
@@ -200,6 +201,24 @@ public partial class MainGraphEdit : GraphEdit
 
         return false;
 
+    }
+
+    public void _on_delete_nodes_request(Array<StringName> nodes)
+    {
+        foreach (StringName node in nodes)
+        {
+            if (GetConnectionListFromNode(node).Count == 0)
+            {
+                ActionGraphNode theNode = (ActionGraphNode)GetNode(new NodePath(node));
+                theNode.QueueFree();
+            }
+
+            foreach (Dictionary connection in GetConnectionListFromNode(node))
+            {
+                _on_disconnection_request((StringName)connection["from_node"], (int)connection["from_port"], (StringName)connection["to_node"], (int)connection["to_port"]);
+
+            }
+        }
     }
 
     

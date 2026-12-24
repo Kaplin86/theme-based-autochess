@@ -14,4 +14,9 @@ public partial class TriggerHostTarget : TargetingConfig
         }
         return [];
     }
+
+    public override string getDescription()
+    {
+        return "Returns the host unit of this chain.\nReturns nothing if no host unit is relevant.";
+    }
 }

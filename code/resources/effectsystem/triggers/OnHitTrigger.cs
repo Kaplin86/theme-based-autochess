@@ -10,4 +10,9 @@ public partial class OnHitTrigger : BaseTrigger
     {
         action.run(input);
     }
+
+    public override string getDescription()
+    {
+        return "Fires when the holder of the chain is hit\n(runs AFTER the unit is hit, but BEFORE the unit dies)\nTrigger Context:\n-'hostUnit' = The Unit holding this trigger.\n-'attackingUnit' = The unit who attacked hostUnit";
+    }
 }

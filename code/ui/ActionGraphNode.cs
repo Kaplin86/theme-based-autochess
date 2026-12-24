@@ -4,7 +4,9 @@ using System;
 using System.Data.SqlTypes;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Numerics;
 using System.Reflection.Metadata;
+using Vector2 = Godot.Vector2;
 
 [GlobalClass]
 public partial class ActionGraphNode : GraphNode
@@ -21,6 +23,30 @@ public partial class ActionGraphNode : GraphNode
     {
         setup();
         Resizable = true;
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        if (associatedResource is EffectSystemResource)
+        {
+            RichTextLabel desc = new RichTextLabel();
+            desc.Text = ((EffectSystemResource)associatedResource).getDescription();
+            AddChild(desc);
+            desc.Modulate = Color.FromHsv(1,0,1,0.5f);
+            desc.FitContent = true;
+            desc.AutowrapMode = TextServer.AutowrapMode.Off;
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            desc.CustomMinimumSize = new Vector2(desc.GetContentWidth() / 2f,-1);
+            desc.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            desc.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
+
+
+            CheckBox box = new CheckBox();
+            box.ButtonPressed = true;
+            GetTitlebarHBox().AddChild(box);
+            box.Toggled += (bool val) => {
+                desc.Visible = val;
+            };
+
+        }
+        Size = new Vector2(0,0);
     }
 
     public void setup()
@@ -120,6 +146,8 @@ public partial class ActionGraphNode : GraphNode
         {
             AddChild(new Control() );
         }
+
+        
     }
 
     public int GetResourceId(StringName name)

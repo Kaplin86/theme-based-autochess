@@ -29,4 +29,9 @@ public partial class GetHolderStat : BaseValueChunk
         return 0;
     }
 
+    public override string getDescription()
+    {
+        return "Returns the value of a specific stat on the unit.\n[treatAsMultiplier] causes the value to become a percentage increase (so 10.0 results in 1.1 with it enabled)";
+    }
+
 }

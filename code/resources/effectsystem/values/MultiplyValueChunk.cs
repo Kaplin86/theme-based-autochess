@@ -16,4 +16,9 @@ public partial class MultiplyValueChunk : BaseValueChunk
         return value2.calculate(triggerData) * value2.calculate(triggerData);
     }
 
+    public override string getDescription()
+    {
+        return "Multiplies two value chunks.";
+    }
+
 }

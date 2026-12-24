@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3 uid="uid://bdfl70gii13nm"]
 
-[ext_resource type="Script" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_ftkc1"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_ypfwc"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_idqhu"]
-[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_euglj"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="1_ftkc1"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="2_ypfwc"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="3_idqhu"]
+[ext_resource type="Script" uid="uid://doou6n0u8ffa2" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="4_euglj"]
 
 [sub_resource type="Resource" id="Resource_63ckw"]
 script = ExtResource("1_ftkc1")

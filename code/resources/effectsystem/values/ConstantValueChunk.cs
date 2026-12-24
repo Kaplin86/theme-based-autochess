@@ -13,4 +13,9 @@ public partial class ConstantValueChunk : BaseValueChunk
         return value;
     }
 
+    public override string getDescription()
+    {
+        return "Returns a constant value.";
+    }
+
 }

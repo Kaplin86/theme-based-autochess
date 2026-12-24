@@ -18,4 +18,9 @@ public partial class MainTargetTarget : TargetingConfig
         }
         return [];
     }
+
+    public override string getDescription()
+    {
+        return "Returns the main target of the host unit of this chain.\nReturns nothing if no host unit is relevant.";
+    }
 }
