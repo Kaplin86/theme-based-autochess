@@ -190,6 +190,7 @@ public partial class MainGraphEdit : GraphEdit
                 newEntry["node"] = newnode;
                 newEntry["from"] = from;
                 newEntry["fromport"] = fromport;
+                newEntry["fromConnections"] = GetConnectionListFromNode(from);
                 addHistoryEntry(newEntry);
 
                 connectMyNodes(from,fromport,newnode.Name,0);
@@ -229,7 +230,7 @@ public partial class MainGraphEdit : GraphEdit
 
     public void undo(Dictionary command)
     {
-        GD.Print(command);
+        
         if ((string)command["type"] == "connection")
         {
             disconnectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
@@ -247,6 +248,36 @@ public partial class MainGraphEdit : GraphEdit
         {
             disconnectALLonnode(((Node)command["node"]).Name);
             RemoveChild((Node)command["node"]);
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["fromConnections"])
+            {
+                connectMyNodes((StringName)subcommand["from_node"], (int)subcommand["from_port"], (StringName)subcommand["to_node"], (int)subcommand["to_port"]);
+            }
+        }
+        if ((string)command["type"] == "massDisconnect")
+        {
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["connections"])
+            {
+                connectMyNodes((StringName)subcommand["from_node"], (int)subcommand["from_port"], (StringName)subcommand["to_node"], (int)subcommand["to_port"]);
+            }
+        }
+        if ((string)command["type"] == "deletenode")
+        {
+            AddChild((Node)command["node"]);
+        }
+        if ((string)command["type"] == "group")
+        {
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["subentries"])
+            {
+                undo(subcommand);
+            }
+        }
+    }
+
+    public void redo(Dictionary command)
+    {
+        if ((string)command["type"] == "connection")
+        {
+            connectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
         }
     }
 
@@ -286,16 +317,34 @@ public partial class MainGraphEdit : GraphEdit
 
     public void _on_delete_nodes_request(Array<StringName> nodes)
     {
+        Dictionary newEntry = [];
+        newEntry["type"] = "group";
+        newEntry["subentries"] = new Array<Dictionary>();
         foreach (StringName node in nodes)
         {
             if (GetConnectionListFromNode(node).Count == 0)
             {
                 ActionGraphNode theNode = (ActionGraphNode)GetNode(new NodePath(node));
-                theNode.QueueFree();
-            }
 
-            disconnectALLonnode(node);
+                Dictionary subentry = [];
+                subentry["type"] = "deletenode";
+                subentry["node"] = theNode;
+                ((Array)newEntry["subentries"]).Add(subentry);
+
+                RemoveChild(theNode);
+            } else
+            {
+                Dictionary subentry = [];
+                subentry["type"] = "massDisconnect";
+                subentry["node"] = node;
+                subentry["connections"] = GetConnectionListFromNode(node);
+                ((Array)newEntry["subentries"]).Add(subentry);
+                
+
+                disconnectALLonnode(node);
+            }
         }
+        addHistoryEntry(newEntry);
     }
 
     public void disconnectALLonnode(StringName node)

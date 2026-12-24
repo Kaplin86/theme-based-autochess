@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="OnHitTrigger" format=3]
+
+[ext_resource type="Script" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="1_tr0im"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/targetingTypes/TriggerHostTarget.cs" id="2_kafhc"]
+[ext_resource type="Script" path="res://code/resources/effectsystem/triggers/OnHitTrigger.cs" id="3_dy7vn"]
+
+[sub_resource type="Resource" id="Resource_bguts"]
+script = ExtResource("2_kafhc")
+
+[sub_resource type="Resource" id="Resource_q2cjh"]
+script = ExtResource("1_tr0im")
+target = SubResource("Resource_bguts")
+
+[resource]
+script = ExtResource("3_dy7vn")
+action = SubResource("Resource_q2cjh")
+metadata/_custom_type_script = "uid://doou6n0u8ffa2"
