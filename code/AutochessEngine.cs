@@ -89,16 +89,20 @@ public partial class AutochessEngine : Node
 
 				int highestTier = synergyRes.floorValueToHighestTier(SynergyToCount[synergy]);
 				
-				Array<BaseTrigger> effects = (Array<BaseTrigger>)synergyRes.synergyProperties[highestTier]["effects"];
-
-				foreach (UnitResource unit in boardState.UnitsOfTeam(team))
+				if (synergyRes.synergyProperties.ContainsKey(highestTier))
 				{
-					foreach (BaseTrigger trigger in effects)
+					Array<BaseTrigger> effects = (Array<BaseTrigger>)synergyRes.synergyProperties[highestTier]["effects"];
+
+					foreach (UnitResource unit in boardState.UnitsOfTeam(team))
 					{
-						unit.addedTriggers.Add(trigger);
+						foreach (BaseTrigger trigger in effects)
+						{
+							unit.addedTriggers.Add(trigger);
+						}
+						
 					}
-					
 				}
+				
 
 			}
 		}

@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://cnwa3kd5xp2xg" path="res://scenes/uiElements/healthbar.tscn" id="12_muem4"]
 [ext_resource type="Texture2D" uid="uid://bwtu42f0nr7o0" path="res://visualAssets/bg2.png" id="12_trceg"]
 [ext_resource type="Texture2D" uid="uid://bbsxomw66tvxe" path="res://visualAssets/treeUI/pointer.png" id="16_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://cc6nr106k4v2a" path="res://visualAssets/treeUI/lockicon.png" id="18_dp3eg"]
 
 [sub_resource type="Resource" id="Resource_8u0jp"]
 script = ExtResource("5_ya4ey")
@@ -294,13 +295,25 @@ beforeBattleState = SubResource("Resource_0ld40")
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
 
-[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator")]
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator", "sidebarLockerNode")]
 script = ExtResource("10_jkv2x")
 engine = NodePath("../Engine")
 boardRenderer = NodePath("../HBoxContainer/VBoxContainer/BoardRenderer")
 sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
 currentThemePack = "shapes"
 indicator = NodePath("../HBoxContainer/Panel/SubViewport/!Indicator")
+sidebarLockerNode = NodePath("../HBoxContainer/Panel/SubViewport/!Blocker")
+
+[node name="BGBG" type="ColorRect" parent="." unique_id=1361014274]
+z_index = -999
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.56, 0.56, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=31144679]
 layout_mode = 1
@@ -315,7 +328,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.1
 
-[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference", "gameloopManager")]
+[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference", "gameloopManager", "extracolor")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -325,6 +338,7 @@ engine = NodePath("../../../Engine")
 boardReference = NodePath("VBoxContainer/BoardRow/BoardPositioner/Placeholder")
 gameloopManager = NodePath("../../../GameloopManager")
 healthBar = ExtResource("12_muem4")
+extracolor = NodePath("../../../BGBG")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer" unique_id=241582393]
@@ -351,6 +365,7 @@ size_flags_vertical = 3
 size_flags_stretch_ratio = 3.59
 
 [node name="Placeholder" type="ColorRect" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/BoardPositioner" unique_id=551583452]
+modulate = Color(1, 1, 1, 0)
 z_index = 4
 layout_mode = 2
 mouse_filter = 2
@@ -486,6 +501,32 @@ grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -1.02)
 texture = ExtResource("16_jbj1t")
+expand_mode = 2
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="!Blocker" type="ColorRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1799962522]
+visible = false
+z_index = 999
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.09, 0.09, 0.94509804)
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Panel/SubViewport/!Blocker" unique_id=1889661122]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.11320755
+anchor_top = 0.25154322
+anchor_right = 0.8995957
+anchor_bottom = 0.69598764
+offset_top = -1.5258789e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("18_dp3eg")
 expand_mode = 2
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true

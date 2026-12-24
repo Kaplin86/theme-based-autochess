@@ -2,15 +2,20 @@ using Godot;
 using Godot.Collections;
 using Microsoft.VisualBasic;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
+
+using Dictionary = Godot.Collections.Dictionary;
 
 [GlobalClass]
 public partial class GlobalAccess : Node
 {
 
-    public Dictionary<string,SynergyResource> addedSynergies = [];
+    public Godot.Collections.Dictionary<string,SynergyResource> addedSynergies = [];
+    public Array<UnitResource> addedUnits = [];
+    public Godot.Collections.Dictionary<string,Dictionary> addedBackgrounds = [];
 
     public string getThemepackFolder(string themepack)
     {
@@ -22,18 +27,27 @@ public partial class GlobalAccess : Node
         return "";
     }
 
-    public Variant getThemepackFileViaLOAD(string themepack, string path, string[] validFileTypes = null)
+    public Resource getThemepackFileViaLOAD(string themepack, string path, Array<string> validFileTypes = null)
     {
         string packPath = getThemepackFolder(themepack);
         if (packPath != "")
         {
+            if (validFileTypes == null)
+            {
+                validFileTypes = new Array<string>();
+            }
             foreach (string type in validFileTypes)
             {
-                var result = GD.Load(packPath + "/" + path + type) ;
-                if (result != null)
+                GD.Print(packPath + "/" + path + type);
+                if (ResourceLoader.Exists(packPath + "/" + path + type))
                 {
-                    return result;
+                    var result = GD.Load(packPath + "/" + path + type) ;
+                    if (result != null)
+                    {
+                        return result;
+                    }
                 }
+                
             }
         }
 
@@ -146,10 +160,36 @@ public partial class GlobalAccess : Node
         throw new NotImplementedException();
     }
 
+    public void implementThemepack(string themepack)
+    {
+        Dictionary config = getThemepackFileAsDictionary(themepack,"meta");
+        foreach (string synergyname in (Array<string>)config.GetValueOrDefault("synergies", new Array<string>()))
+        {
+            var resource = getThemepackFileViaLOAD(themepack,"synergies/"+ synergyname,[".tres",".res"]);
+            if (resource is SynergyResource synergyResource)
+            {
+                addedSynergies[synergyname] = synergyResource;
+            }
+        }
+        foreach (string unitname in (Array<string>)config.GetValueOrDefault("units", new Array<string>()))
+        {
+            var resource = getThemepackFileViaLOAD(themepack,"units/"+ unitname +"/res",[".tres",".res"]);
+            if (resource is UnitResource unitresource)
+            {
+                unitresource.themepack = themepack;
+                addedUnits.Add(unitresource);
+            }
+        }
+        Dictionary background = getThemepackFileAsDictionary(themepack,"stagedata");
+        if (background != default) addedBackgrounds[themepack] = background; 
+    }
+
     public override void _Ready()
     {
-        addedSynergies["spherical"] = (SynergyResource)GD.Load("res://themepacks/shapes/synergies/spherical.tres");
-        addedSynergies["simplistic"] = (SynergyResource)GD.Load("res://themepacks/shapes/synergies/simplistic.tres");
+        implementThemepack("shapes");
+        GD.Print("added synergies", addedSynergies);
+        GD.Print("added units", addedUnits);
+        GD.Print("added backgrounds", addedBackgrounds);
     }
 
 

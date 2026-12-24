@@ -21,6 +21,9 @@ public partial class BoardRenderer : Control
     [Export]
     PackedScene healthBar;
 
+    [Export]
+    ColorRect extracolor;
+
     Vector2I boardSize;
 
     Vector2I boardPos;
@@ -41,7 +44,7 @@ public partial class BoardRenderer : Control
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        makeBG("shapes",0);
+        makeBG("shapes",2);
         boardReference.Resized += updateBoardLayout;
         GetTree().Root.SizeChanged += async () =>
         {
@@ -63,7 +66,7 @@ public partial class BoardRenderer : Control
         boardSize = (Vector2I)sizing.Size;
         boardPos = (Vector2I)sizing.GlobalPosition;
 
-        bgdata = (Dictionary)global.getThemepackFileAsDictionary(themepack,"stagedata")[num.ToString()];
+        bgdata = (Dictionary)global.addedBackgrounds[themepack][num.ToString()];
 
         float horizontalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopX",0) - (float)bgdata.GetValueOrDefault("boardBottomX",0));
         float verticalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopY",0) - (float)bgdata.GetValueOrDefault("boardBottomY",0));
@@ -86,6 +89,8 @@ public partial class BoardRenderer : Control
         bgText.Name = "BG";
         bgText.MouseFilter = MouseFilterEnum.Ignore;
         AddChild(bgText);
+
+        extracolor.Color = Color.FromString((string)bgdata.GetValueOrDefault("extracolor","FFFFFF"),Color.FromHsv(1,0,0,1));
 
     }
 

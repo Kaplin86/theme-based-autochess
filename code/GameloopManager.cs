@@ -35,6 +35,9 @@ public partial class GameloopManager : Node
     [Export]
     public Control indicator;
 
+    [Export]
+    public Control sidebarLockerNode;
+
     const float nodeSizeRatio = 0.08f;
 
     public Array<Array<Button>> rowToNodes = [];
@@ -61,7 +64,18 @@ public partial class GameloopManager : Node
         indicator.Rotation = (float)Math.Sin(dt * 5) * 0.2f;
 
         GD.Print("board renderer says we at ", boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
-
+        sidebarLockerNode.MoveToFront();
+        if (sidebarLockerNode.Visible != (currentState == state.Battle))
+        {
+            sidebarLockerNode.Visible = currentState == state.Battle;
+            if (sidebarLockerNode.Visible == true)
+            {
+                Tween tween = CreateTween();
+                sidebarLockerNode.Modulate = Color.FromHsv(1,0,0,0);
+                tween.TweenProperty(sidebarLockerNode,"modulate",Color.FromHsv(1,0,1,1),0.25);
+            }
+        }
+        
     }
 
     public override void _Input(InputEvent @event)
@@ -279,6 +293,11 @@ public partial class GameloopManager : Node
                 line.AddPoint(source.GlobalPosition + source.Size / 2.0f);
                 line.AddPoint(target.GlobalPosition + target.Size / 2.0f);
                 sideScreen.AddChild(line);
+                GetTree().ProcessFrame += () =>
+                {
+                    line.SetPointPosition(0,source.GlobalPosition + source.Size / 2.0f);
+                    line.SetPointPosition(1,target.GlobalPosition + target.Size / 2.0f);
+                };
             }
         }
     }
@@ -318,13 +337,7 @@ public partial class GameloopManager : Node
 
     public void doTreeNode(Button button)
     {
-        RandomNumberGenerator rng = new RandomNumberGenerator();
-        Vector2I pos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,9));
-        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(true);
-        engine.boardState.synergyUpdateFire();
-        pos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,9));
-        engine.boardState.unitPositioning[pos] = (UnitResource)((UnitResource)GD.Load("res://themepacks/shapes/units/circle/res.tres")).Duplicate(true);
-        engine.boardState.synergyUpdateFire();
+        currentState = state.Battle;
     }
 
 
