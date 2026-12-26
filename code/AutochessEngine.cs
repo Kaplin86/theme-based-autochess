@@ -45,6 +45,17 @@ public partial class AutochessEngine : Node
 
 	}
 
+	public void setupUnitDefaultAbility(UnitResource unit)
+	{
+		unit.ability = null;
+		string key = unit.DefaultAbilityName;
+		var thinkingAbility = global.addedUnitAbilities.GetValueOrDefault(key,null);
+		if (thinkingAbility is UnitAbilityResource unitability)
+		{
+			unit.ability = unitability;
+		}
+	}
+
 	public bool resetAnimNotifier = false;
 
 	public void start()

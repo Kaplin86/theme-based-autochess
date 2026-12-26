@@ -206,6 +206,7 @@ public partial class MainGraphEdit : GraphEdit
     public override void _Process(double delta)
     {
         if (!Engine.IsEditorHint()) {
+            GD.Print(currentHistoryIndex, " vs ", history.Count);
             if (Input.IsActionJustPressed("click"))
             {
                 Control click = GetViewport().GuiGetHoveredControl();
@@ -225,6 +226,17 @@ public partial class MainGraphEdit : GraphEdit
                 }
                 
             }
+            if (Input.IsActionJustPressed("redo") && currentHistoryIndex != history.Count - 1)
+            {
+                currentHistoryIndex += 1;
+                Dictionary command = history[currentHistoryIndex];     
+                
+                GD.Print(command);           
+                if (command != null)
+                {
+                    redo(command);
+                }
+            }
         }
     }
 
@@ -234,9 +246,10 @@ public partial class MainGraphEdit : GraphEdit
         if ((string)command["type"] == "connection")
         {
             disconnectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
+            GD.Print("command is ", command);
             foreach (Dictionary subcommand in (Array<Dictionary>)command["disconnects"])
             {
-                connectMyNodes((StringName)subcommand["from"], (int)subcommand["from_port"], (StringName)subcommand["to"], (int)subcommand["to_port"]);
+                connectMyNodes((StringName)subcommand["from_node"], (int)subcommand["from_port"], (StringName)subcommand["to_node"], (int)subcommand["to_port"]);
             }
             
         }
@@ -279,6 +292,36 @@ public partial class MainGraphEdit : GraphEdit
         {
             connectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
         }
+        if ((string)command["type"] == "disconnect")
+        {
+            disconnectMyNodes((StringName)command["from"], (int)command["fromport"], (StringName)command["to"], (int)command["toport"]);
+        }
+        if ((string)command["type"] == "createNode")
+        {
+            GD.Print("parent is ", ((Node)command["node"] ).GetParent());
+            AddChild((Node)command["node"]);
+            GD.Print("command is ", command);
+            connectMyNodes((StringName)command["from"], (int)command["fromport"], ((Node)command["node"]).Name, 0);
+        }
+        if ((string)command["type"] == "deletenode")
+        {
+            disconnectALLonnode(((Node)command["node"]).Name);
+            RemoveChild((Node)command["node"]);
+        }
+        if ((string)command["type"] == "massDisconnect")
+        {
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["connections"])
+            {
+                disconnectMyNodes((StringName)subcommand["from_node"], (int)subcommand["from_port"], (StringName)subcommand["to_node"], (int)subcommand["to_port"]);
+            }
+        }
+        if ((string)command["type"] == "group")
+        {
+            foreach (Dictionary subcommand in (Array<Dictionary>)command["subentries"])
+            {
+                redo(subcommand);
+            }
+        } 
     }
 
     public int GetResourceId(StringName name)
@@ -320,9 +363,13 @@ public partial class MainGraphEdit : GraphEdit
         Dictionary newEntry = [];
         newEntry["type"] = "group";
         newEntry["subentries"] = new Array<Dictionary>();
+
+        bool deletionmode = true;
+        foreach (StringName node in nodes) if (GetConnectionListFromNode(node).Count != 0) deletionmode = false;
+
         foreach (StringName node in nodes)
         {
-            if (GetConnectionListFromNode(node).Count == 0)
+            if (deletionmode)
             {
                 ActionGraphNode theNode = (ActionGraphNode)GetNode(new NodePath(node));
 

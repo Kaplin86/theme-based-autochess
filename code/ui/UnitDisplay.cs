@@ -61,8 +61,8 @@ public partial class UnitDisplay : PanelContainer
             ((Label)statPanel.GetChild(0).GetChild(1)).Text = Math.Round((double)unit.Get(statPanel.Name),3).ToString();
         }
 
-        abilityName.Text = unit.AbilityName;
-        abilityDescription.Text = unit.AbilityDescription;
+        abilityName.Text = unit.ability.AbilityName;
+        abilityDescription.Text = unit.ability.AbilityDescription;
 
         foreach (Node node in synergyContainer.GetChildren()) node.QueueFree();
 

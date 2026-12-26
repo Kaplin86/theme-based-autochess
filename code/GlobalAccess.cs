@@ -17,6 +17,8 @@ public partial class GlobalAccess : Node
     public Array<UnitResource> addedUnits = [];
     public Godot.Collections.Dictionary<string,Dictionary> addedBackgrounds = [];
 
+    public Godot.Collections.Dictionary<string,UnitAbilityResource> addedUnitAbilities = [];
+
     public string getThemepackFolder(string themepack)
     {
         if (ResourceLoader.ListDirectory("res://themepacks/").Contains(themepack+"/"))
@@ -180,8 +182,17 @@ public partial class GlobalAccess : Node
                 addedUnits.Add(unitresource);
             }
         }
+        foreach (string unitabilityname in (Array<string>)config.GetValueOrDefault("unitAbilities", new Array<string>()))
+        {
+            var resource = getThemepackFileViaLOAD(themepack,"abilities/"+ unitabilityname,[".tres",".res"]);
+            if (resource is UnitAbilityResource unitabilityResource)
+            {
+                addedUnitAbilities[unitabilityResource.UniqueName] = unitabilityResource;
+            }
+        }
         Dictionary background = getThemepackFileAsDictionary(themepack,"stagedata");
         if (background != default) addedBackgrounds[themepack] = background; 
+        
     }
 
     public override void _Ready()
@@ -190,6 +201,7 @@ public partial class GlobalAccess : Node
         GD.Print("added synergies", addedSynergies);
         GD.Print("added units", addedUnits);
         GD.Print("added backgrounds", addedBackgrounds);
+        GD.Print("added unitabilities", addedUnitAbilities);
     }
 
 

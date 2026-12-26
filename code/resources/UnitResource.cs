@@ -13,10 +13,7 @@ public partial class UnitResource : Resource
     public Array<string> Synergies = [];
 
     [Export]
-    public string AbilityName = "";
-
-    [Export(PropertyHint.MultilineText)]
-    public string AbilityDescription = ""; 
+    public string DefaultAbilityName = "";
 
     [Export]
     public string themepack = "";
@@ -70,9 +67,6 @@ public partial class UnitResource : Resource
     public int Range = 3;
 
     [Export]
-    public BaseAction ability;
-
-    [Export]
     public Array<BaseTrigger> addedTriggers = [];
 
     [ExportGroup("Config")]
@@ -105,12 +99,13 @@ public partial class UnitResource : Resource
     [Export]
     public int LDattack_animLength = 1;
 
-
     public UnitResource target;
 
     public enum actionContext {idle, walk, attack, cast}
     public actionContext lastAction = actionContext.idle;
 
+    [Export]
+    public UnitAbilityResource ability;
 
     public void takePhysicalDamage(int amount, UnitResource source)
     {
@@ -135,7 +130,7 @@ public partial class UnitResource : Resource
         {
             TriggerContext context = new TriggerContext();
             context.data["hostUnit"] = this;
-            ability.run(context);
+            ability.AbilityAction.run(context);
         }
         
     }

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="UnitAbilityResource" format=3 uid="uid://dihfr1yo0r8ab"]
+
+[ext_resource type="Script" uid="uid://rr0jr3eur7my" path="res://code/resources/UnitAbilityResource.cs" id="1_1fox3"]
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="1_ghnn2"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="2_rd4fy"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="3_4yy8l"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="4_3ath4"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="5_6six6"]
+
+[sub_resource type="Resource" id="Resource_vagsq"]
+script = ExtResource("2_rd4fy")
+value = 40.0
+
+[sub_resource type="Resource" id="Resource_72wt6"]
+script = ExtResource("3_4yy8l")
+statName = "Walkspeed"
+
+[sub_resource type="Resource" id="Resource_irf7r"]
+script = ExtResource("1_ghnn2")
+value1 = SubResource("Resource_vagsq")
+value2 = SubResource("Resource_72wt6")
+
+[sub_resource type="Resource" id="Resource_xrqg0"]
+script = ExtResource("3_4yy8l")
+statName = "MagicPower"
+treatAsMultiplier = true
+
+[sub_resource type="Resource" id="Resource_15wa4"]
+script = ExtResource("1_ghnn2")
+value1 = SubResource("Resource_irf7r")
+value2 = SubResource("Resource_xrqg0")
+
+[sub_resource type="Resource" id="Resource_xo5a3"]
+script = ExtResource("5_6six6")
+
+[sub_resource type="Resource" id="Resource_ksksw"]
+script = ExtResource("4_3ath4")
+target = SubResource("Resource_xo5a3")
+damage = SubResource("Resource_15wa4")
+
+[resource]
+script = ExtResource("1_1fox3")
+UniqueName = "vanillaRollOver"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal 30 Magic Damage"
+AbilityAction = SubResource("Resource_ksksw")
+metadata/_custom_type_script = "uid://rr0jr3eur7my"
