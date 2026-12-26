@@ -137,4 +137,18 @@ public partial class BoardStateResource : Resource
         }
     }
 
+    public void pruneTeam(int team)
+    {
+        foreach (Vector2I pos in unitPositioning.Keys)
+        {
+            if (unitPositioning[pos] is UnitResource unit)
+            {
+                if (unit.Team == team)
+                {
+                    unitPositioning.Remove(pos);
+                }
+            }
+        }
+    }
+
 }

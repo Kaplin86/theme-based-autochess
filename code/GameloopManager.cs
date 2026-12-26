@@ -4,6 +4,7 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using System.Threading;
 using Vector2 = Godot.Vector2;
@@ -16,6 +17,9 @@ public partial class GameloopManager : Node
 
     [Export]
     BoardRenderer boardRenderer;
+
+    [Export]
+    int coins = 10;
 
     public enum state
     {
@@ -38,6 +42,9 @@ public partial class GameloopManager : Node
     [Export]
     public Control sidebarLockerNode;
 
+    [Export]
+    public Button fightButton;
+
     const float nodeSizeRatio = 0.08f;
 
     public Array<Array<Button>> rowToNodes = [];
@@ -45,6 +52,7 @@ public partial class GameloopManager : Node
     public Dictionary<Button,Array<Button>> treeConnections = [];
 
     public Button currentNode = null;
+    int elapsedNodes = 0;
 
     public override async void _Ready()
     {
@@ -54,6 +62,11 @@ public partial class GameloopManager : Node
         makeTreeConnections(ends[0],ends[1]);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         renderTree();
+        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(0,9),0);
+        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(1,9),0);
+        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(2,9),0);
+        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(3,9),0);
+        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(4,9),0);
     }
 
     double dt = 0.0;
@@ -75,6 +88,8 @@ public partial class GameloopManager : Node
                 tween.TweenProperty(sidebarLockerNode,"modulate",Color.FromHsv(1,0,1,1),0.25);
             }
         }
+
+        fightButton.Disabled = !(currentState == state.Battle);
         
     }
 
@@ -292,6 +307,7 @@ public partial class GameloopManager : Node
                 Line2D line = new Line2D();
                 line.AddPoint(source.GlobalPosition + source.Size / 2.0f);
                 line.AddPoint(target.GlobalPosition + target.Size / 2.0f);
+                line.ZIndex = -1;
                 sideScreen.AddChild(line);
                 GetTree().ProcessFrame += () =>
                 {
@@ -337,7 +353,20 @@ public partial class GameloopManager : Node
 
     public void doTreeNode(Button button)
     {
+        elapsedNodes += 1;
         currentState = state.Battle;
+        int count = elapsedNodes;
+        RandomNumberGenerator rng = new RandomNumberGenerator();
+        while (count > 0)
+        {
+            Vector2I suggestedPos = new Vector2I(rng.RandiRange(0,9),rng.RandiRange(0,3));
+            if (!engine.boardState.unitPositioning.ContainsKey(suggestedPos))
+            {
+                engine.AddUnit(global.addedUnits.PickRandom(),suggestedPos,1);
+                count -= 1;
+            }
+        }
+        
     }
 
 
@@ -348,5 +377,9 @@ public partial class GameloopManager : Node
         {
             heldUnit = unit;
         }
+    }
+
+    public void _on_engine_battle_end() {
+        currentState = state.ChoosingNode;
     }
 }

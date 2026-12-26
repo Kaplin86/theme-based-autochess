@@ -52,5 +52,7 @@ public partial class TeamSynergyDisplay : VBoxContainer
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         engine.boardState.SynergyUpdate += render;
         render();
+        
     }
+
 }

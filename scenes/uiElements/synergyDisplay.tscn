@@ -17,7 +17,7 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="Theme" id="Theme_phhuk"]
-Label/colors/font_color = Color(0.22, 0.22, 0.22, 1)
+Label/colors/font_color = Color(0.7, 0.7, 0.7, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/constants/outline_size = 5
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_6mvdi")
@@ -26,12 +26,13 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_6mvdi")
 texture_filter = 1
 offset_right = 198.0
 offset_bottom = 68.0
+tooltip_text = " "
 theme = SubResource("Theme_phhuk")
 script = ExtResource("1_j81wx")
 synergy = ExtResource("2_5aofw")
 currentTier = 5
 mainColor = Color(1, 1, 1, 1)
-secondaryColor = Color(0.22, 0.22, 0.22, 1)
+secondaryColor = Color(0.7, 0.7, 0.7, 1)
 
 [node name="Central" type="HBoxContainer" parent="." unique_id=196270108]
 layout_mode = 2

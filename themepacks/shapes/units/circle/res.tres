@@ -8,6 +8,7 @@ resource_local_to_scene = true
 script = ExtResource("2_s0jml")
 Name = "Circle"
 Synergies = Array[String](["spherical", "simplistic"])
+DefaultAbilityName = "vanillaRollOver"
 themepack = "shapes"
 baseName = "circle"
 Team = 0

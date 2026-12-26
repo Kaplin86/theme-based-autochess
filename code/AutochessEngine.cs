@@ -30,6 +30,10 @@ public partial class AutochessEngine : Node
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
     }
 
+	[Signal]
+    public delegate void BattleEndEventHandler();
+
+
 
 	public void makeRandom()
 	{
@@ -78,8 +82,10 @@ public partial class AutochessEngine : Node
 	public void finished()
 	{
 		boardState = beforeBattleState;
+		boardState.pruneTeam(1);
 		Godot.Timer timer = (Godot.Timer)GetChild(0);
 		timer.Stop();
+		EmitSignal(SignalName.BattleEnd);
 	}
 
 	public void applySynergys(int team)
@@ -250,6 +256,11 @@ public partial class AutochessEngine : Node
 		}
 
 		Array<Vector2I> path = [];
+
+		if (!pointsChecked.Contains(end))
+		{
+			return path;
+		}
 		Vector2I processingPos = end;
 
 		while (processingPos != start)
@@ -260,5 +271,15 @@ public partial class AutochessEngine : Node
 
 		return path;
 	}
-	
+
+    public void AddUnit(UnitResource unit, Vector2I pos, int team)
+    {
+        UnitResource copy = (UnitResource)unit.Duplicate(true);
+		copy.Team = team;
+		setupUnitDefaultAbility(copy);
+		boardState.unitPositioning[pos] = copy;
+		GD.Print("board state is ",boardState);
+		boardState.synergyUpdateFire();
+    }
+
 }

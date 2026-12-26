@@ -33,6 +33,18 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb6dy"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="Gradient" id="Gradient_a8y0u"]
 offsets = PackedFloat32Array(0.0014450867, 0.54479766, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.54, 0.39258, 0.11880002, 1, 0, 0, 0, 1)
@@ -75,7 +87,7 @@ beforeBattleState = SubResource("Resource_0ld40")
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
 
-[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator", "sidebarLockerNode")]
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator", "sidebarLockerNode", "fightButton")]
 script = ExtResource("10_jkv2x")
 engine = NodePath("../Engine")
 boardRenderer = NodePath("../HBoxContainer/VBoxContainer/BoardRenderer")
@@ -83,6 +95,7 @@ sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
 currentThemePack = "shapes"
 indicator = NodePath("../HBoxContainer/Panel/SubViewport/!Indicator")
 sidebarLockerNode = NodePath("../HBoxContainer/Panel/SubViewport/!Blocker")
+fightButton = NodePath("../HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer/fightbutton")
 
 [node name="BGBG" type="ColorRect" parent="." unique_id=1361014274]
 z_index = -999
@@ -177,8 +190,36 @@ theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_bottom = 3
 
-[node name="Panel" type="Panel" parent="HBoxContainer/VBoxContainer/Panel" unique_id=322626714]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel" unique_id=950132826]
 layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1699071319]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel" unique_id=892497642]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel2" type="PanelContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1378703477]
+custom_minimum_size = Vector2(187.955, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.28
+theme_override_styles/panel = SubResource("StyleBoxFlat_eb6dy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2" unique_id=713011754]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer" unique_id=376620843]
+layout_mode = 2
+text = "coins - 40"
+
+[node name="fightbutton" type="Button" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer" unique_id=1408826318]
+layout_mode = 2
+text = "start fight"
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="SubViewportContainer" parent="HBoxContainer" unique_id=331238447]
 layout_mode = 2
@@ -191,6 +232,7 @@ size = Vector2i(371, 648)
 render_target_update_mode = 4
 
 [node name="BG" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=1184619419]
+z_index = -2
 material = SubResource("ShaderMaterial_jkv2x")
 anchors_preset = 15
 anchor_right = 1.0
@@ -311,15 +353,7 @@ expand_mode = 2
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="Button" type="Button" parent="." unique_id=1408826318]
-layout_mode = 0
-anchor_left = 0.18489583
-anchor_top = 0.8132716
-anchor_right = 0.3559028
-anchor_bottom = 0.8611111
-text = "start fight button (temp)"
-metadata/_edit_use_anchors_ = true
-
+[connection signal="BattleEnd" from="Engine" to="GameloopManager" method="_on_engine_battle_end"]
 [connection signal="timeout" from="Engine/Timer" to="Engine" method="tick"]
 [connection signal="unitClicked" from="HBoxContainer/VBoxContainer/BoardRenderer" to="GameloopManager" method="_on_board_renderer_unit_clicked"]
-[connection signal="pressed" from="Button" to="Engine" method="start"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer/fightbutton" to="Engine" method="start"]
