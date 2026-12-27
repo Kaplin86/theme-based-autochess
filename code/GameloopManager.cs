@@ -45,6 +45,9 @@ public partial class GameloopManager : Node
     [Export]
     public Button fightButton;
 
+    [Export]
+    public Label coinLabel;
+
     const float nodeSizeRatio = 0.08f;
 
     public Array<Array<Button>> rowToNodes = [];
@@ -56,7 +59,12 @@ public partial class GameloopManager : Node
 
     public override async void _Ready()
     {
-        global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
+       dotreesetup();
+    }
+
+    public async void dotreesetup()
+    {
+         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         Array<Button> ends = makeTree();
         currentNode = ends[0];
         makeTreeConnections(ends[0],ends[1]);
@@ -65,8 +73,8 @@ public partial class GameloopManager : Node
         engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(0,9),0);
         engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(1,9),0);
         engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(2,9),0);
-        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(3,9),0);
-        engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(4,9),0);
+        //engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(3,9),0);
+        //engine.AddUnit(global.addedUnits.PickRandom(),new Vector2I(4,9),0);
     }
 
     double dt = 0.0;
@@ -76,7 +84,6 @@ public partial class GameloopManager : Node
         dt += delta;
         indicator.Rotation = (float)Math.Sin(dt * 5) * 0.2f;
 
-        GD.Print("board renderer says we at ", boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
         sidebarLockerNode.MoveToFront();
         if (sidebarLockerNode.Visible != (currentState == state.Battle))
         {
@@ -121,10 +128,11 @@ public partial class GameloopManager : Node
         root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
         root.ExpandIcon = true;
 
-        int count = 3;
+        int count = 1;
         int maxwidth = 3;
 
         float currentY = 0.9f;
+        rowToNodes = [];
 
         for (int row = 0; row < count; row++)
         {
@@ -159,8 +167,9 @@ public partial class GameloopManager : Node
 
 
         Button end = makeTreeNode(new Vector2(0.5f,0.1f));
-        root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
-        root.ExpandIcon = true;
+        end.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
+        end.ExpandIcon = true;
+        end.SetMeta("end",true);
         return [root,end];
     }
 
@@ -191,6 +200,7 @@ public partial class GameloopManager : Node
         {
             startNodes.Add(button);
         }
+        treeConnections = [];
         treeConnections[start] = startNodes;
         
 
@@ -201,7 +211,6 @@ public partial class GameloopManager : Node
 
         for (int row = 0; row < rowToNodes.Count - 1;row++)
         {
-            GD.Print("im doing row ", row, " which has a count of ", rowToNodes[row].Count, rowToNodes);
             int columnCountAfter = rowToNodes[row + 1].Count;
             int columnCountNow = rowToNodes[row].Count;
 
@@ -311,6 +320,15 @@ public partial class GameloopManager : Node
                 sideScreen.AddChild(line);
                 GetTree().ProcessFrame += () =>
                 {
+                    if (!IsInstanceValid(source) || !IsInstanceValid(target))
+                    {
+                        if (!IsInstanceValid(line))
+                        {
+                            return;
+                        }
+                        line.QueueFree();
+                        return;
+                    }
                     line.SetPointPosition(0,source.GlobalPosition + source.Size / 2.0f);
                     line.SetPointPosition(1,target.GlobalPosition + target.Size / 2.0f);
                 };
@@ -327,7 +345,6 @@ public partial class GameloopManager : Node
         {
             if (targetRow == currentRow + 1)
             {
-                GD.Print(treeConnections, currentNode);
                 if (treeConnections[currentNode].Contains(button))
                 {
                     currentNode = button;
@@ -353,6 +370,11 @@ public partial class GameloopManager : Node
 
     public void doTreeNode(Button button)
     {
+        if (button.HasMeta("end"))
+        {
+            dotreesetup();
+            return;
+        }
         elapsedNodes += 1;
         currentState = state.Battle;
         int count = elapsedNodes;

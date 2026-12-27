@@ -99,7 +99,6 @@ public partial class BoardRenderer : Control
         Control sizing = boardReference;
         boardSize = (Vector2I)sizing.Size;
         boardPos = (Vector2I)sizing.GlobalPosition;
-        GD.Print(boardPos);
         
         float horizontalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopX",0) - (float)bgdata.GetValueOrDefault("boardBottomX",0));
         float verticalImageSize = Math.Abs((float)bgdata.GetValueOrDefault("boardTopY",0) - (float)bgdata.GetValueOrDefault("boardBottomY",0));
@@ -157,7 +156,6 @@ public partial class BoardRenderer : Control
                         var data = global.getThemepackVisualAsset(unit.themepack,"units/"+unit.baseName+"/assets/"+visual.GetMeta("toPlay","idle"),2);
                         if (data == default)
                         {
-                            GD.Print("couldnt find", unit.GetMeta("toPlay","idle"));
                             visual.SetMeta("toPlay",visual.GetMeta("currentLoaded"));
                             return;
                         }
@@ -241,7 +239,6 @@ public partial class BoardRenderer : Control
                     vis.SetMeta("restartLoop",true);
                 }
 
-                GD.Print("playing", finalAnim, " attack", " with a framecount of ", frames);
             }
 
         }

@@ -33,6 +33,13 @@ public partial class AutochessEngine : Node
 	[Signal]
     public delegate void BattleEndEventHandler();
 
+	[Signal]
+    public delegate void SynergyUpdateEventHandler();
+
+	public void fireSynergyUpdate()
+	{
+		EmitSignal(SignalName.SynergyUpdate);
+	}
 
 
 	public void makeRandom()
@@ -158,13 +165,11 @@ public partial class AutochessEngine : Node
 			{
 				if (unit.Mana == unit.MaxMana && IsInstanceValid(unit.ability))
 				{
-					GD.Print(unit.ResourceName, " casted their ability on ", unit.target);
 					unit.lastAction = UnitResource.actionContext.cast;
 					unit.useAbility(unit.target);
 					
 				} else
 				{
-					GD.Print(unit.ResourceName, " attacked ", unit.target.ResourceName);
 					unit.basicAttack(unit.target);
 					unit.lastAction = UnitResource.actionContext.attack;
 				}
@@ -177,7 +182,6 @@ public partial class AutochessEngine : Node
 			if (unit.HP <= 0)
 			{
 				boardState.removeUnit(unit);
-				GD.Print("unit ", unit.ResourceName, " died");
 			}
 		}
 
@@ -272,13 +276,22 @@ public partial class AutochessEngine : Node
 		return path;
 	}
 
-    public void AddUnit(UnitResource unit, Vector2I pos, int team)
+	public void rebindBoardStateSynergyConnection()
+	{
+		if (!boardState.IsConnected("SynergyUpdate",Callable.From(EmitSignalSynergyUpdate)))
+		{
+			boardState.SynergyUpdate += EmitSignalSynergyUpdate;
+		}
+	}
+
+    public async void  AddUnit(UnitResource unit, Vector2I pos, int team)
     {
         UnitResource copy = (UnitResource)unit.Duplicate(true);
 		copy.Team = team;
 		setupUnitDefaultAbility(copy);
 		boardState.unitPositioning[pos] = copy;
-		GD.Print("board state is ",boardState);
+		rebindBoardStateSynergyConnection();
+		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 		boardState.synergyUpdateFire();
     }
 

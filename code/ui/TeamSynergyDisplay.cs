@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 
 [GlobalClass]
 public partial class TeamSynergyDisplay : VBoxContainer
@@ -50,7 +51,7 @@ public partial class TeamSynergyDisplay : VBoxContainer
     public override void _Ready()
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
-        engine.boardState.SynergyUpdate += render;
+        engine.SynergyUpdate += render;
         render();
         
     }
