@@ -22,7 +22,9 @@ public partial class ActionGraphExport : Button
     {
         if (asUnitAbility)
         {
-            ResourceSaver.Save(((BaseTrigger)root.associatedResource).action,path);
+            UnitAbilityResource newResource = new UnitAbilityResource();
+            newResource.AbilityAction = ((BaseTrigger)root.associatedResource).action;
+            ResourceSaver.Save(newResource,path);
         } else
         {
             ResourceSaver.Save(root.associatedResource,path);

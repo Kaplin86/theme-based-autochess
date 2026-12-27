@@ -1,6 +1,8 @@
 using Godot;
+using Godot.Collections;
 using System;
 using System.ComponentModel;
+using System.Linq;
 using System.Numerics;
 using Range = Godot.Range;
 using Vector2 = Godot.Vector2;
@@ -62,7 +64,16 @@ public partial class UnitDisplay : PanelContainer
         }
 
         abilityName.Text = unit.ability.AbilityName;
-        abilityDescription.Text = unit.ability.AbilityDescription;
+        abilityDescription.Text = getUnitDescriptionProper(unit.ability,unit);
+        if (!Input.IsActionPressed("showCalculations"))
+        {
+            if (unit.ability.calculationHints.Count != 0)
+            {
+                abilityDescription.Text += "\n" + "(Hold shift to see calculation)";
+            }
+            
+        }
+
 
         foreach (Node node in synergyContainer.GetChildren()) node.QueueFree();
 
@@ -82,6 +93,74 @@ public partial class UnitDisplay : PanelContainer
             }
         }
         
+    }
+
+    public string getUnitDescriptionProper(UnitAbilityResource abilityResource,UnitResource source)
+    {
+        BaseAction baseAction = abilityResource.AbilityAction;
+        
+        if (Input.IsActionPressed("showCalculations"))
+        {
+            string theDesc = abilityResource.AbilityDescription;
+            foreach (string key in abilityResource.calculationHints.Keys)
+            {
+                theDesc = theDesc.Replace(key,abilityResource.calculationHints[key]);
+            }
+            return theDesc;
+        }
+        
+        Array<Resource> checkingResource = [baseAction];
+        Array<Resource> foundResource = [];
+        Array<ReporterValueChunk> importantResources = [];
+
+        while (checkingResource.Count != 0)
+        {
+            Resource inspectingResource = checkingResource.First();
+            checkingResource.RemoveAt(0);
+
+            foreach (Dictionary value in inspectingResource.GetPropertyList())
+            {
+                if ((int)value["type"] == (int)Variant.Type.Object)
+                {
+                    var val = inspectingResource.Get((StringName)value["name"]);
+                    if (val.VariantType != Variant.Type.Nil)
+                    {
+                        if (inspectingResource.Get((StringName)value["name"]).AsGodotObject() is Resource newres)
+                        {
+                            if (!checkingResource.Contains(newres) && !foundResource.Contains(newres))
+                            {
+                                checkingResource.Add(newres);
+                                if (newres is ReporterValueChunk repval)
+                                {
+                                    importantResources.Add(repval);
+                                }
+                            }
+                        }
+                    }
+                    
+                }
+            }
+
+            foundResource.Add(inspectingResource);
+
+        }
+
+        GD.Print(importantResources);
+        Dictionary<string,string> keytoval = [];
+        TriggerContext context = new TriggerContext();
+        context.addData("hostUnit",source);
+        foreach (ReporterValueChunk repval in importantResources)
+        {
+            keytoval[repval.key] = ((int)repval.calculate(context)).ToString();
+        }
+
+        string finalDesc = abilityResource.AbilityDescription;
+        foreach (string key in keytoval.Keys)
+        {
+            finalDesc = finalDesc.Replace(key,keytoval[key]);
+        }
+
+        return finalDesc;
     }
 
     public override async void _Process(double delta)

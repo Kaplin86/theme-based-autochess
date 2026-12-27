@@ -47,9 +47,16 @@ offset_top = 90.0
 offset_right = 1036.0
 offset_bottom = 373.0
 text = "Hi guys its me kaplin. 
-Third week of the project, still very tech demo-y but now theres the really cool path tree on the right in the
-main gameplay!! yay!! that is how you will go between fights :)
-Also added things such as synergy and unit displays so you can see the individual numbers and such"
+Fourth week of the project, but now theres a gameplay loop! On the rightside of the demonstration, you click
+through nodes to progress. Once you reach the top, it generates a new floor.
+(since i only have one theme pack developed, i havent added the choose-new-themepack prompt)
+
+protip: For testing reasons, you also gain 3 new units in the bottom left of your board when traversing floors,
+so make sure to move your units away from their starting position so you can get new units. 
+
+Pro tip 2: Since i added dynamic ability descriptions, you can hold shift to see the calculation. The current ability
+for the only unit benefits from high movement speed, which is gained from spherical synergy, so make sure
+to do pro tip 1!!!!"
 
 [node name="Button2" type="Button" parent="." unique_id=409400105]
 offset_left = 758.0

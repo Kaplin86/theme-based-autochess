@@ -13,7 +13,7 @@ public partial class MultiplyValueChunk : BaseValueChunk
 
     public override float calculate(TriggerContext triggerData)
     {
-        return value2.calculate(triggerData) * value2.calculate(triggerData);
+        return value1.calculate(triggerData) * value2.calculate(triggerData);
     }
 
     public override string getDescription()

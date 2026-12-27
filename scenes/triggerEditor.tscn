@@ -43,7 +43,7 @@ type_names = {
 }
 minimap_enabled = false
 script = ExtResource("1_jfc3c")
-filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/actions/StatChangeAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/targetingTypes/TriggerHostTarget.cs", "res://code/resources/effectsystem/triggers/OnCombatStart.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/GetHolderStat.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs"])
+filepaths = Array[String](["res://code/resources/effectsystem/actions/DamageAction.cs", "res://code/resources/effectsystem/actions/MultiAction.cs", "res://code/resources/effectsystem/actions/StatChangeAction.cs", "res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs", "res://code/resources/effectsystem/targetingTypes/TriggerHostTarget.cs", "res://code/resources/effectsystem/triggers/OnCombatStart.cs", "res://code/resources/effectsystem/triggers/OnHitTrigger.cs", "res://code/resources/effectsystem/values/AddValueChunk.cs", "res://code/resources/effectsystem/values/ConstantValueChunk.cs", "res://code/resources/effectsystem/values/GetHolderStat.cs", "res://code/resources/effectsystem/values/MultiplyValueChunk.cs", "res://code/resources/effectsystem/values/ReporterValueChunk.cs"])
 
 [node name="GraphNode" type="GraphNode" parent="GraphEdit" unique_id=1021437241]
 layout_mode = 0
@@ -142,6 +142,7 @@ anchor_left = 0.8081597
 anchor_top = 0.0061728396
 anchor_right = 0.9887153
 anchor_bottom = 0.054012347
+tooltip_text = "(It will export it like a normal chain with a trigger)"
 text = "EXPORT (as trigger-based)"
 script = ExtResource("5_jgdop")
 root = NodePath("../GraphEdit/GraphNode")
@@ -159,7 +160,8 @@ anchor_left = 0.8246528
 anchor_top = 0.061728396
 anchor_right = 0.9869792
 anchor_bottom = 0.1095679
-text = "EXPORT (as unit-based)"
+tooltip_text = "(It will export it like a blank unit ability)"
+text = "EXPORT (as unit-ability)"
 script = ExtResource("5_jgdop")
 root = NodePath("../GraphEdit/GraphNode")
 fileDialog = NodePath("FileDialog")

@@ -40,7 +40,7 @@ damage = SubResource("Resource_15wa4")
 
 [resource]
 script = ExtResource("1_1fox3")
-UniqueName = "vanillaRollOver"
+UniqueName = "vanillaRollOverBeforeProcedural"
 AbilityName = "Roll Over"
 AbilityDescription = "Deal 30 Magic Damage"
 AbilityAction = SubResource("Resource_ksksw")

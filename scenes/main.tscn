@@ -21,30 +21,6 @@ metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 script = ExtResource("2_sugp2")
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8y0u"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb6dy"]
-content_margin_left = 3.0
-content_margin_top = 3.0
-content_margin_right = 3.0
-content_margin_bottom = 3.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
 [sub_resource type="Gradient" id="Gradient_a8y0u"]
 offsets = PackedFloat32Array(0.0014450867, 0.54479766, 1)
 colors = PackedColorArray(0, 0, 0, 1, 0.54, 0.39258, 0.11880002, 1, 0, 0, 0, 1)
@@ -168,7 +144,6 @@ color = Color(0.14117648, 0.14117648, 1, 0.47843137)
 z_index = 2
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_a8y0u")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow/Control" unique_id=731674525]
 layout_mode = 2
@@ -206,7 +181,7 @@ custom_minimum_size = Vector2(187.955, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.28
-theme_override_styles/panel = SubResource("StyleBoxFlat_eb6dy")
+theme_type_variation = &"controlscheme"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2" unique_id=713011754]
 layout_mode = 2
@@ -299,16 +274,6 @@ offset_top = 89.0
 offset_right = 213.0
 offset_bottom = 133.0
 text = "Spot 1"
-
-[node name="Label" type="Label" parent="HBoxContainer/Panel/SubViewport" unique_id=2066483322]
-offset_left = 47.0
-offset_top = 140.99997
-offset_right = 263.0
-offset_bottom = 215.99997
-scale = Vector2(1.1963865, 1.8823503)
-text = "this space right here doesnt
-work this ship.
-Q_Q"
 
 [node name="!Indicator" type="TextureRect" parent="HBoxContainer/Panel/SubViewport" unique_id=2000504101]
 z_index = 2

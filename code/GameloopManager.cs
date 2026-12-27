@@ -128,7 +128,7 @@ public partial class GameloopManager : Node
         root.Icon = (Texture2D)GD.Load("visualAssets/treeUI/attackNode.png");
         root.ExpandIcon = true;
 
-        int count = 1;
+        int count = 3;
         int maxwidth = 3;
 
         float currentY = 0.9f;

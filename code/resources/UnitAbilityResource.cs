@@ -18,4 +18,7 @@ public partial class UnitAbilityResource : Resource
 
     [Export]
     public BaseAction AbilityAction;
+
+    [Export]
+    public Dictionary<string,string> calculationHints = [];
 }

@@ -41,6 +41,10 @@ public partial class BoardStateResource : Resource
                 }
             }
         }
+        if (foundTeams.Count == 0)
+        {
+            return 0;
+        }
         return foundTeams[0];
     }
 

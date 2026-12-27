@@ -1,5 +1,5 @@
 {
 	"units": ["circle"],
-	"unitAbilities": ["rollover"],
+	"unitAbilities": ["rollover2"],
 	"synergies": ["spherical","simplistic"]
 }

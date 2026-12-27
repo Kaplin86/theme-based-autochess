@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="UnitAbilityResource" format=3 uid="uid://b086x8plpm63h"]
+
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="1_m6bc4"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="2_td7oq"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="3_dfgxn"]
+[ext_resource type="Script" uid="uid://dmexwshvmphlk" path="res://code/resources/effectsystem/values/ReporterValueChunk.cs" id="4_so3yy"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="5_nwt2l"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="6_dcdk2"]
+[ext_resource type="Script" uid="uid://rr0jr3eur7my" path="res://code/resources/UnitAbilityResource.cs" id="7_eaft8"]
+
+[sub_resource type="Resource" id="Resource_i15ge"]
+script = ExtResource("2_td7oq")
+statName = "MagicPower"
+treatAsMultiplier = true
+
+[sub_resource type="Resource" id="Resource_xrr6g"]
+script = ExtResource("3_dfgxn")
+value = 35.0
+
+[sub_resource type="Resource" id="Resource_3j1xu"]
+script = ExtResource("2_td7oq")
+statName = "Walkspeed"
+
+[sub_resource type="Resource" id="Resource_wvsr2"]
+script = ExtResource("1_m6bc4")
+value1 = SubResource("Resource_xrr6g")
+value2 = SubResource("Resource_3j1xu")
+
+[sub_resource type="Resource" id="Resource_ieo4d"]
+script = ExtResource("1_m6bc4")
+value1 = SubResource("Resource_i15ge")
+value2 = SubResource("Resource_wvsr2")
+
+[sub_resource type="Resource" id="Resource_4rnuy"]
+script = ExtResource("4_so3yy")
+reported = SubResource("Resource_ieo4d")
+
+[sub_resource type="Resource" id="Resource_mbxvb"]
+script = ExtResource("6_dcdk2")
+
+[sub_resource type="Resource" id="Resource_ps115"]
+script = ExtResource("5_nwt2l")
+target = SubResource("Resource_mbxvb")
+damage = SubResource("Resource_4rnuy")
+
+[resource]
+script = ExtResource("7_eaft8")
+UniqueName = "vanillaRollOver"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal !1 Magic Damage"
+AbilityAction = SubResource("Resource_ps115")
+calculationHints = Dictionary[String, String]({
+"!1": "(35.0 * Movespeed) * MagicPowerBuff"
+})
+metadata/_custom_type_script = "uid://rr0jr3eur7my"

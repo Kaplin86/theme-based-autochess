@@ -20,9 +20,11 @@ public partial class GetHolderStat : BaseValueChunk
         {
             if (treatAsMultiplier)
             {
+                GD.Print("magic power is giving", 1 + ((float)value / 100.0f));
                 return 1 + ((float)value / 100.0f);
             } else
             {
+                GD.Print("im getting the basevalue of ", statName);
                 return (float)value;
             }
         }
