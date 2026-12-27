@@ -43,8 +43,8 @@ public partial class BoardRenderer : Control
     {
         global = GetNode<GlobalAccess>("/root/GlobalAccessNode");
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-
-        makeBG("shapes",2);
+        RandomNumberGenerator random = new RandomNumberGenerator();
+        makeBG("shapes",random.RandiRange(0,2));
         boardReference.Resized += updateBoardLayout;
         GetTree().Root.SizeChanged += async () =>
         {
