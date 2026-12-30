@@ -117,6 +117,16 @@ public partial class BoardStateResource : Resource
         return false;
     }
 
+    public bool moveUnitToPointFromBench(UnitResource unit,Vector2I target) //does NOT remove the unit from bench!
+    {
+        if (unitPositioning.GetValueOrDefault(target,null) != null)
+        {
+            return false;
+        }
+        unitPositioning[target] = unit;
+        return true;
+    }
+
     public bool attackerInRangeOfDefender(UnitResource attacker, UnitResource defender)
     {
         Vector2I attackerPos = PositionOfUnit(attacker);

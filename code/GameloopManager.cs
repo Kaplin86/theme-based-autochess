@@ -19,7 +19,13 @@ public partial class GameloopManager : Node
     BoardRenderer boardRenderer;
 
     [Export]
-    int coins = 10;
+    public int coins = 10;
+
+    [Export]
+    public int benchsize = 7;
+
+    [Export]
+    public Array<UnitResource> bench = [];
 
     public enum state
     {
@@ -106,8 +112,32 @@ public partial class GameloopManager : Node
         {
             if (heldUnit != null)
             {
-                engine.boardState.moveUnitToPoint(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
-                heldUnit = null;
+                if (bench.Contains(heldUnit))
+                {
+                    if (!boardRenderer.isGlobalOutOfBoard(boardRenderer.GetGlobalMousePosition()))
+                    {
+                        if (engine.boardState.moveUnitToPointFromBench(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition())))
+                        {
+                            bench.Remove(heldUnit);
+                        }
+                        
+                    }
+                    heldUnit = null;
+
+                } else {
+                    int benchslot = boardRenderer.globalPositionToBenchSlot(boardRenderer.GetGlobalMousePosition());
+                    if (benchslot == -1)
+                    {
+                        engine.boardState.moveUnitToPoint(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
+                    } else if (bench.Count != benchsize)
+                    {
+                        engine.boardState.removeUnit(heldUnit);
+                        bench.Insert(benchslot,heldUnit);
+                    }
+                    heldUnit = null;
+                    
+                }
+                
             }
         }
     }

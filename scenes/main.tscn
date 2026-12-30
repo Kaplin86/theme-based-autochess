@@ -3,10 +3,18 @@
 [ext_resource type="Script" uid="uid://dom5nhqxfrb77" path="res://code/AutochessEngine.cs" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://dcwedl4ftcu8" path="res://code/resources/BoardStateResource.cs" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="3_jyhfs"]
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="5_a8y0u"]
 [ext_resource type="Script" uid="uid://dr25yus4d3syl" path="res://code/boardrelating/BoardRenderer.cs" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://cyw126wcaecld" path="res://code/resources/effectsystem/values/MultiplyValueChunk.cs" id="5_yc10j"]
+[ext_resource type="Script" uid="uid://dbvppeca1oyjl" path="res://code/resources/effectsystem/values/GetHolderStat.cs" id="6_jscy8"]
+[ext_resource type="Script" uid="uid://dg5kpcgyl4y1b" path="res://code/resources/effectsystem/values/ConstantValueChunk.cs" id="7_pm3ni"]
+[ext_resource type="Script" uid="uid://dmexwshvmphlk" path="res://code/resources/effectsystem/values/ReporterValueChunk.cs" id="8_y6deb"]
+[ext_resource type="Script" uid="uid://da1dlo6641w68" path="res://code/resources/effectsystem/actions/DamageAction.cs" id="9_og1vs"]
+[ext_resource type="Script" uid="uid://dtck20rn0ft4j" path="res://code/resources/effectsystem/targetingTypes/MainTargetTarget.cs" id="10_2wyq8"]
 [ext_resource type="Script" uid="uid://cp5td46vxvhjp" path="res://code/GameloopManager.cs" id="10_jkv2x"]
 [ext_resource type="Script" uid="uid://ldsddhfh2q1v" path="res://code/ui/TeamSynergyDisplay.cs" id="11_a8y0u"]
 [ext_resource type="Shader" uid="uid://dc573l1uwqygq" path="res://visualAssets/shaders/earthbound.gdshader" id="11_eb6dy"]
+[ext_resource type="Script" uid="uid://rr0jr3eur7my" path="res://code/resources/UnitAbilityResource.cs" id="11_vxglm"]
 [ext_resource type="PackedScene" uid="uid://pd1xdd3nrlm4" path="res://scenes/uiElements/synergyDisplay.tscn" id="12_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://cnwa3kd5xp2xg" path="res://scenes/uiElements/healthbar.tscn" id="12_muem4"]
 [ext_resource type="Texture2D" uid="uid://bwtu42f0nr7o0" path="res://visualAssets/bg2.png" id="12_trceg"]
@@ -20,6 +28,80 @@ metadata/_custom_type_script = "uid://dcwedl4ftcu8"
 [sub_resource type="Resource" id="Resource_0ld40"]
 script = ExtResource("2_sugp2")
 metadata/_custom_type_script = "uid://dcwedl4ftcu8"
+
+[sub_resource type="Resource" id="Resource_i15ge"]
+script = ExtResource("6_jscy8")
+statName = "MagicPower"
+treatAsMultiplier = true
+
+[sub_resource type="Resource" id="Resource_xrr6g"]
+script = ExtResource("7_pm3ni")
+value = 35.0
+
+[sub_resource type="Resource" id="Resource_3j1xu"]
+script = ExtResource("6_jscy8")
+statName = "Walkspeed"
+
+[sub_resource type="Resource" id="Resource_wvsr2"]
+script = ExtResource("5_yc10j")
+value1 = SubResource("Resource_xrr6g")
+value2 = SubResource("Resource_3j1xu")
+
+[sub_resource type="Resource" id="Resource_ieo4d"]
+script = ExtResource("5_yc10j")
+value1 = SubResource("Resource_i15ge")
+value2 = SubResource("Resource_wvsr2")
+
+[sub_resource type="Resource" id="Resource_4rnuy"]
+script = ExtResource("8_y6deb")
+reported = SubResource("Resource_ieo4d")
+
+[sub_resource type="Resource" id="Resource_mbxvb"]
+script = ExtResource("10_2wyq8")
+
+[sub_resource type="Resource" id="Resource_ps115"]
+script = ExtResource("9_og1vs")
+target = SubResource("Resource_mbxvb")
+damage = SubResource("Resource_4rnuy")
+
+[sub_resource type="Resource" id="Resource_2f3dj"]
+script = ExtResource("11_vxglm")
+UniqueName = "vanillaRollOver"
+AbilityName = "Roll Over"
+AbilityDescription = "Deal !1 Magic Damage"
+AbilityAction = SubResource("Resource_ps115")
+calculationHints = Dictionary[String, String]({
+"!1": "(35.0 * Movespeed) * MagicPowerBuff"
+})
+metadata/_custom_type_script = "uid://rr0jr3eur7my"
+
+[sub_resource type="Resource" id="Resource_jkv2x"]
+resource_local_to_scene = true
+script = ExtResource("3_jyhfs")
+Name = "Circle"
+Synergies = Array[String](["spherical", "simplistic"])
+DefaultAbilityName = "vanillaRollOver"
+themepack = "shapes"
+baseName = "circle"
+Team = 0
+HP = 65
+MaxHP = 65
+Mana = 80
+MaxMana = 80
+PhysicalDamageStat = 2
+PhysicalDefenseStat = 4
+Range = 1
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
+ability = SubResource("Resource_2f3dj")
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
 
 [sub_resource type="Gradient" id="Gradient_a8y0u"]
 offsets = PackedFloat32Array(0.0014450867, 0.54479766, 1)
@@ -63,15 +145,17 @@ beforeBattleState = SubResource("Resource_0ld40")
 [node name="Timer" type="Timer" parent="Engine" unique_id=940175402]
 wait_time = 0.5
 
-[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator", "sidebarLockerNode", "fightButton")]
+[node name="GameloopManager" type="Node" parent="." unique_id=2026786606 node_paths=PackedStringArray("engine", "boardRenderer", "sideScreen", "indicator", "sidebarLockerNode", "fightButton", "coinLabel")]
 script = ExtResource("10_jkv2x")
 engine = NodePath("../Engine")
 boardRenderer = NodePath("../HBoxContainer/VBoxContainer/BoardRenderer")
+bench = Array[ExtResource("3_jyhfs")]([SubResource("Resource_jkv2x")])
 sideScreen = NodePath("../HBoxContainer/Panel/SubViewport")
 currentThemePack = "shapes"
 indicator = NodePath("../HBoxContainer/Panel/SubViewport/!Indicator")
 sidebarLockerNode = NodePath("../HBoxContainer/Panel/SubViewport/!Blocker")
 fightButton = NodePath("../HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer/fightbutton")
+coinLabel = NodePath("../HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel2/VBoxContainer/Label")
 
 [node name="BGBG" type="ColorRect" parent="." unique_id=1361014274]
 z_index = -999
@@ -97,7 +181,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.1
 
-[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference", "gameloopManager", "extracolor")]
+[node name="BoardRenderer" type="Control" parent="HBoxContainer/VBoxContainer" unique_id=283201172 node_paths=PackedStringArray("engine", "boardReference", "gameloopManager", "extracolor", "benchContainer")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -108,6 +192,7 @@ boardReference = NodePath("VBoxContainer/BoardRow/BoardPositioner/Placeholder")
 gameloopManager = NodePath("../../../GameloopManager")
 healthBar = ExtResource("12_muem4")
 extracolor = NodePath("../../../BGBG")
+benchContainer = NodePath("../Panel/HBoxContainer/Panel/HBoxContainer")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer" unique_id=241582393]
@@ -161,20 +246,24 @@ synergyDisplay = ExtResource("12_jkv2x")
 [node name="Panel" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=160297650]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/margin_left = 3
 theme_override_constants/margin_top = 3
 theme_override_constants/margin_bottom = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel" unique_id=950132826]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Panel" type="PanelContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1699071319]
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel" unique_id=892497642]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer/Panel" unique_id=1810399464]
 layout_mode = 2
-size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 3
 
 [node name="Panel2" type="PanelContainer" parent="HBoxContainer/VBoxContainer/Panel/HBoxContainer" unique_id=1378703477]
 custom_minimum_size = Vector2(187.955, 0)

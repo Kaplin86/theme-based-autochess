@@ -24,6 +24,9 @@ public partial class BoardRenderer : Control
     [Export]
     ColorRect extracolor;
 
+    [Export]
+    Control benchContainer;
+
     Vector2I boardSize;
 
     Vector2I boardPos;
@@ -57,6 +60,50 @@ public partial class BoardRenderer : Control
     public override void _Process(double delta)
     {
         runUnitRender();
+        runBenchRender();
+    }
+
+    public void runBenchRender()
+    {
+        if (benchContainer.GetChildCount() != gameloopManager.benchsize)
+        {
+            foreach (Node child in benchContainer.GetChildren()) child.QueueFree();
+            for (int i = 0; i < gameloopManager.benchsize; i++)
+            {
+                TextureRect newnode = new TextureRect();
+                newnode.Texture = (Texture2D)GD.Load("res://visualAssets/benchslot.png");
+                newnode.ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize;
+                newnode.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
+                newnode.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
+
+                AspectRatioContainer aspectRatio = new AspectRatioContainer();
+                aspectRatio.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                aspectRatio.MouseBehaviorRecursive = MouseBehaviorRecursiveEnum.Disabled;
+                benchContainer.AddChild(aspectRatio);
+                aspectRatio.AddChild(newnode);
+            }
+        }
+
+        int index = -1;
+        foreach (UnitResource unit in gameloopManager.bench)
+        {
+            index += 1;
+            if (!boardResToNode.ContainsKey(unit))
+            {
+                setupUnitTexture(unit);
+            }
+            UnitBoardTextureRect visual = (UnitBoardTextureRect)boardResToNode[unit];
+            if (gameloopManager.heldUnit == unit)
+            {
+                visual.GlobalPosition = visual.GlobalPosition.Lerp(GetGlobalMousePosition() - visual.Size / 2.0f,0.5f);
+            } else
+            {
+                Control targetControl = (Control)benchContainer.GetChildren()[index].GetChildren()[0];
+                visual.GlobalPosition = visual.GlobalPosition.Lerp(targetControl.GlobalPosition - (visual.Size / 2.0f) +  (targetControl.Size/2.0f),0.5f);
+                visual.ZIndex = 2;
+            }
+           
+        }
     }
 
 
@@ -123,6 +170,70 @@ public partial class BoardRenderer : Control
         return pos;
     }
 
+    public bool isGlobalOutOfBoard(Vector2 Gposition)
+    {
+        Vector2 distFromTopLeft = Gposition - boardPos;
+
+        Vector2 cellSize = (Vector2)boardSize / 10f;
+        Vector2I pos = new Vector2I((int)Math.Floor(distFromTopLeft.X / cellSize.X), (int)Math.Floor(distFromTopLeft.Y / cellSize.Y));
+        if (pos.X < 0 || pos.X > 9)
+        {
+            return true;
+        }
+        if (pos.Y < 0 || pos.Y > 9)
+        {
+            return true;
+        }
+
+
+        return false;
+    }
+
+    public int globalPositionToBenchSlot(Vector2 Gposition)
+    {
+        int index = -1;
+        foreach (AspectRatioContainer aspect in benchContainer.GetChildren())
+        {
+            index += 1;
+            Control properBox = aspect.GetChild<Control>(0);
+            if (Gposition > properBox.GlobalPosition && Gposition < (properBox.GlobalPosition + properBox.Scale) )
+            {
+                return index;
+            }
+        }
+        return -1;
+    }
+
+    public UnitBoardTextureRect setupUnitTexture(UnitResource unit, bool addchild=true)
+    {
+        UnitBoardTextureRect visual = new UnitBoardTextureRect();
+        visual.global = global;
+        visual.associatedUnit = unit;
+        visual.MouseFilter = MouseFilterEnum.Stop;
+        if(addchild) AddChild(visual);
+        
+
+        visual.SetMeta("currentLoaded","");
+        visual.SetMeta("toPlay","idle");
+        visual.SetMeta("imageData","");
+        visual.SetMeta("loop",true);
+        visual.SetMeta("restartLoop",true);
+        visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
+        visual.Size = boardSize / 15;
+        //visual.OffsetTransformEnabled = true;
+        //visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
+        boardResToNode[unit] = visual;
+        UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
+        newHPBar.bindedUnit = unit;
+        visual.AddChild(newHPBar);
+
+        visual.clicked += () => {
+            EmitSignal(SignalName.unitClicked,unit);
+        };
+
+        return visual;
+    }
+
     public void runUnitRender()
     {
         Array<UnitResource> unseenUnits = (Array<UnitResource>)boardResToNode.Keys;
@@ -136,49 +247,7 @@ public partial class BoardRenderer : Control
 
             if (!boardResToNode.ContainsKey(unit))
             {
-                visual = new UnitBoardTextureRect();
-                visual.associatedUnit = unit;
-                visual.MouseFilter = MouseFilterEnum.Stop;
-                AddChild(visual);
-                
-
-                visual.SetMeta("currentLoaded","");
-                visual.SetMeta("toPlay","idle");
-                visual.SetMeta("imageData","");
-                visual.SetMeta("loop",true);
-                visual.SetMeta("restartLoop",true);
-                GetTree().ProcessFrame += () =>
-                {
-                    if (!IsInstanceValid(visual)) return;
-                    if ((string)visual.GetMeta("currentLoaded") != (string)visual.GetMeta("toPlay"))
-                    {
-                        
-                        var data = global.getThemepackVisualAsset(unit.themepack,"units/"+unit.baseName+"/assets/"+visual.GetMeta("toPlay","idle"),2);
-                        if (data == default)
-                        {
-                            visual.SetMeta("toPlay",visual.GetMeta("currentLoaded"));
-                            return;
-                        }
-                        visual.SetMeta("imageData",data);
-                        visual.SetMeta("currentLoaded",visual.GetMeta("toPlay"));
-                    }
-
-                    visual.Texture = global.extractTextureFromThemepackFile((Resource)visual.GetMeta("imageData"), (bool)visual.GetMeta("loop"), (bool)visual.GetMeta("restartLoop"),unit.FPS);
-                    visual.SetMeta("restartLoop",false);
-                };
-
-                visual.StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered;
-                visual.Size = boardSize / 15;
-                //visual.OffsetTransformEnabled = true;
-                //visual.OffsetTransformPositionRatio = -Vector2.One * 0.5f;
-                boardResToNode[unit] = visual;
-                UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
-                newHPBar.bindedUnit = unit;
-                visual.AddChild(newHPBar);
-
-                visual.clicked += () => {
-                    EmitSignal(SignalName.unitClicked,unit);
-                };
+                visual = setupUnitTexture(unit);
             }
 
             Vector2 cellSize = (Vector2)boardSize / 10f;
@@ -192,6 +261,11 @@ public partial class BoardRenderer : Control
             } else
             {
                 vis.GlobalPosition = vis.GlobalPosition.Lerp(realPos - vis.Size / 2.0f,0.5f);
+            }
+
+            if (gameloopManager.bench.Contains(unit))
+            {
+                GD.Print("bench guy is in unit render...");
             }
             
             if (unseenUnits.Contains(unit)) unseenUnits.Remove(unit);
@@ -245,6 +319,7 @@ public partial class BoardRenderer : Control
         engine.resetAnimNotifier = false;
         foreach (UnitResource unit in unseenUnits)
         {
+            if (gameloopManager.bench.Contains(unit)) continue;
             if (boardResToNode.ContainsKey(unit))
             {
                 boardResToNode[unit].QueueFree();

@@ -40,7 +40,6 @@ public partial class GlobalAccess : Node
             }
             foreach (string type in validFileTypes)
             {
-                GD.Print(packPath + "/" + path + type);
                 if (ResourceLoader.Exists(packPath + "/" + path + type))
                 {
                     var result = GD.Load(packPath + "/" + path + type) ;
@@ -139,7 +138,6 @@ public partial class GlobalAccess : Node
             if (reset)
             {
                 resource.SetMeta("start",Time.GetTicksUsec());
-                GD.Print("reseting it");
             }
             ulong dist = Time.GetTicksUsec() - (ulong)resource.GetMeta("start");
             float seconds = dist / 1000000f;

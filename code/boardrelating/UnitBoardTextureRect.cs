@@ -12,6 +12,8 @@ public partial class UnitBoardTextureRect : TextureRect
     [Signal]
     public delegate void clickedEventHandler();
 
+    public GlobalAccess global;
+
     public override void _Ready()
     {
         base._Ready();
@@ -37,5 +39,25 @@ public partial class UnitBoardTextureRect : TextureRect
             AcceptEvent();
         }
     }
+
+    public override void _Process(double delta)
+    {
+        if ((string)GetMeta("currentLoaded") != (string)GetMeta("toPlay"))
+        {
+            
+            var data = global.getThemepackVisualAsset(associatedUnit.themepack,"units/"+associatedUnit.baseName+"/assets/"+GetMeta("toPlay","idle"),2);
+            if (data == default)
+            {
+                SetMeta("toPlay",GetMeta("currentLoaded"));
+                return;
+            }
+            SetMeta("imageData",data);
+            SetMeta("currentLoaded",GetMeta("toPlay"));
+        }
+
+        Texture = global.extractTextureFromThemepackFile((Resource)GetMeta("imageData"), (bool)GetMeta("loop"), (bool)GetMeta("restartLoop"),associatedUnit.FPS);
+        SetMeta("restartLoop",false);
+    }
+
 
 }
