@@ -119,6 +119,7 @@ public partial class GameloopManager : Node
                         if (engine.boardState.moveUnitToPointFromBench(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition())))
                         {
                             bench.Remove(heldUnit);
+                            engine.fireSynergyUpdate();
                         }
                         
                     }
@@ -126,13 +127,23 @@ public partial class GameloopManager : Node
 
                 } else {
                     int benchslot = boardRenderer.globalPositionToBenchSlot(boardRenderer.GetGlobalMousePosition());
+                    GD.Print("proposed bench slot is ", benchslot);
                     if (benchslot == -1)
                     {
                         engine.boardState.moveUnitToPoint(heldUnit,boardRenderer.getTileFromGlobal(boardRenderer.GetGlobalMousePosition()));
+                        engine.fireSynergyUpdate();
                     } else if (bench.Count != benchsize)
                     {
                         engine.boardState.removeUnit(heldUnit);
-                        bench.Insert(benchslot,heldUnit);
+                        if (bench.Count > benchslot)
+                        {
+                            bench.Insert(benchslot,heldUnit);   
+                        } else
+                        {
+                            bench.Add(heldUnit);
+                        }
+                        engine.fireSynergyUpdate();
+                       
                     }
                     heldUnit = null;
                     

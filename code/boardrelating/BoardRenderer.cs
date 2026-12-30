@@ -196,9 +196,13 @@ public partial class BoardRenderer : Control
         {
             index += 1;
             Control properBox = aspect.GetChild<Control>(0);
-            if (Gposition > properBox.GlobalPosition && Gposition < (properBox.GlobalPosition + properBox.Scale) )
+            if (Gposition > properBox.GlobalPosition && Gposition < (properBox.GlobalPosition + properBox.Size) )
             {
-                return index;
+                if (Gposition.Y > properBox.GlobalPosition.Y)
+                {
+                    return index;
+                }
+                
             }
         }
         return -1;
@@ -226,6 +230,7 @@ public partial class BoardRenderer : Control
         UnitStatbar newHPBar = (UnitStatbar)healthBar.Instantiate();
         newHPBar.bindedUnit = unit;
         visual.AddChild(newHPBar);
+        visual.ZIndex = 2;
 
         visual.clicked += () => {
             EmitSignal(SignalName.unitClicked,unit);

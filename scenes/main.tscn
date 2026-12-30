@@ -227,6 +227,7 @@ color = Color(0.14117648, 0.14117648, 1, 0.47843137)
 
 [node name="Control" type="PanelContainer" parent="HBoxContainer/VBoxContainer/BoardRenderer/VBoxContainer/BoardRow" unique_id=894184414]
 z_index = 2
+custom_minimum_size = Vector2(187.955, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
