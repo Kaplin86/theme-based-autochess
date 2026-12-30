@@ -6,9 +6,16 @@ A Godot 4.7 CSharp auto chess game where, over a match, random theme packs are t
 
 ## Controls
 Cool Autochess Engine Demonstration:
-- Nothing! Automatic.
+- Press battles on the right side to progress up the tree
+- Drag units to move
+
 Action tree Editor:
-- Drag out from right slots on nodes - Creates a new node or attaches it to another
+- Drag out from right slots on nodes => Creates a new node or attaches it to another
+- Drag nodes to move
+- Delete key to remove all connections on nodes
+- Delete key on connectionless nodes to fully delete
+- Ctrl + Z for undo
+- Ctrl + Y for redo
 
 ## Design wise for abilities, items, and synergys
 Abilities, item effects, and synergys are / will be designed to use Godot Resources rather than being hardcoded, that way it lowers the bar-of-entry for user-made theme packs for future versions.
