@@ -37,6 +37,9 @@ public partial class UnitDisplay : PanelContainer
     [Export]
     public RichTextLabel abilityDescription;
 
+    [Export]
+    public TextureRect unitIcon;
+
     public GlobalAccess global;
 
     public override void _Ready()
@@ -49,6 +52,16 @@ public partial class UnitDisplay : PanelContainer
     {
         nameLabel.Text = unit.Name;
         rarityLabel.Text = "no raritys yet";
+
+        var supposedTexture = global.getThemepackFileViaLOAD(unit.themepack,"/units/"+unit.baseName+"/assets/portrait",[".png",".jpg",".svg"]);
+        if (supposedTexture != default)
+        {
+            if (supposedTexture is Texture2D)
+            {
+                unitIcon.Texture = (Texture2D)supposedTexture;
+            }
+            
+        }
 
         hpBar.Value = unit.HP;
         hpBar.MaxValue = unit.MaxHP;

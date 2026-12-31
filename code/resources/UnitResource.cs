@@ -56,7 +56,7 @@ public partial class UnitResource : Resource
 
     // The base damage the unit deals for spells
     [Export]
-    public int MagicPower = 25;
+    public int MagicPower = 0;
 
     // The defensive shield of the unit
     [Export]

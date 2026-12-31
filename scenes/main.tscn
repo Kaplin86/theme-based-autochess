@@ -86,7 +86,6 @@ baseName = "circle"
 Team = 0
 HP = 65
 MaxHP = 65
-Mana = 80
 MaxMana = 80
 PhysicalDamageStat = 2
 PhysicalDefenseStat = 4

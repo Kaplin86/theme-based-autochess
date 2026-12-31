@@ -31,7 +31,7 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_b1y2g"]
 gradient = SubResource("Gradient_i7vuq")
 
-[node name="Control" type="PanelContainer" unique_id=363300231 node_paths=PackedStringArray("nameLabel", "rarityLabel", "hpBar", "manaBar", "miscStatContainer", "synergyContainer", "abilityName", "abilityDescription")]
+[node name="Control" type="PanelContainer" unique_id=363300231 node_paths=PackedStringArray("nameLabel", "rarityLabel", "hpBar", "manaBar", "miscStatContainer", "synergyContainer", "abilityName", "abilityDescription", "unitIcon")]
 texture_filter = 1
 custom_minimum_size = Vector2(264.015, 0)
 anchors_preset = -1
@@ -50,6 +50,7 @@ miscStatContainer = NodePath("VBoxContainer/StatArea/GridContainer")
 synergyContainer = NodePath("VBoxContainer/TitleArea/VBoxContainer/Synergy")
 abilityName = NodePath("VBoxContainer/AbilityName")
 abilityDescription = NodePath("VBoxContainer/Description")
+unitIcon = NodePath("VBoxContainer/TitleArea/TextureRect")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=551477240]

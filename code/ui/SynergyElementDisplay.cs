@@ -57,8 +57,9 @@ public partial class SynergyElementDisplay : PanelContainer
         }
 
         Theme.SetColor("font_color","Label",secondaryColor);
-        StyleBoxFlat box = (StyleBoxFlat)Theme.GetStylebox("panel","PanelContainer");
+        StyleBoxFlat box = (StyleBoxFlat)Theme.GetStylebox("panel","PanelContainer").Duplicate();
         box.BgColor = mainColor;
+        AddThemeStyleboxOverride("panel",box);
     }
 
     public override GodotObject _MakeCustomTooltip(string forText)

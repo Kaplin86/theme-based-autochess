@@ -2,6 +2,7 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Reflection;
 
 [GlobalClass]
@@ -31,6 +32,7 @@ public partial class TeamSynergyDisplay : VBoxContainer
             }
         }
 
+        SynergyToCount.ToImmutableSortedDictionary();
 
         foreach (string synergy in SynergyToCount.Keys)
         {

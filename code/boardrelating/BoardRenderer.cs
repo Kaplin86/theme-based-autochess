@@ -57,8 +57,10 @@ public partial class BoardRenderer : Control
         ((Control)boardReference.GetParent()).Resized += updateBoardLayout;
     }
 
+    double dt = 0.0f;
     public override void _Process(double delta)
     {
+        dt += delta;
         runUnitRender();
         runBenchRender();
     }
@@ -103,6 +105,17 @@ public partial class BoardRenderer : Control
                 visual.ZIndex = 2;
             }
            
+        }
+
+        int offset = 1;
+        foreach (Node child in benchContainer.GetChildren())
+        {
+            offset += 1;
+            Control box = child.GetChild<Control>(0);
+            box. OffsetTransformEnabled = true;
+            box.OffsetTransformVisualOnly = false;
+            box.OffsetTransformPositionRatio = new Vector2(0, (float)Math.Sin(dt * 2f + offset) * 0.12f);
+
         }
     }
 

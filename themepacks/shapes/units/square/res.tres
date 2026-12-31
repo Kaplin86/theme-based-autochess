@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="UnitResource" format=3 uid="uid://d4ix7i5iaqx1n"]
+
+[ext_resource type="Script" uid="uid://c3ask202kvbxp" path="res://code/resources/effectsystem/BaseTrigger.cs" id="1_6pkf5"]
+[ext_resource type="Script" uid="uid://t7e2o4gcfny7" path="res://code/resources/UnitResource.cs" id="2_wjkgb"]
+
+[resource]
+script = ExtResource("2_wjkgb")
+Name = "Square"
+Synergies = Array[String](["simplistic"])
+DefaultAbilityName = "vanillaRollOver"
+themepack = "shapes"
+baseName = "square"
+HP = 80
+MaxHP = 80
+MaxMana = 100
+Walkspeed = 0.3
+PhysicalDamageStat = 3
+PhysicalDefenseStat = 5
+MagicPower = 0
+MagicDefenseStat = 6
+Range = 1
+idle_animLength = 2
+Lattack_animLength = 2
+LUattack_animLength = 0
+Uattack_animLength = 2
+RUattack_animLength = 0
+Rattack_animLength = 2
+RDattack_animLength = 0
+Dattack_animLength = 2
+LDattack_animLength = 0
+metadata/_custom_type_script = "uid://t7e2o4gcfny7"
